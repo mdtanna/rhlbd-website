@@ -56,9 +56,7 @@ export type PropertyFormOptions = {
     categories: { id: number; name: string }[];
     areas: { id: number; name: string }[];
     features: { id: number; name: string }[];
-    listingTypes: Option[];
     statuses: Option[];
-    pricePeriods: Option[];
 };
 
 type Props = PropertyFormOptions & {
@@ -94,9 +92,7 @@ export function PropertyForm({
     categories,
     areas,
     features,
-    listingTypes,
     statuses,
-    pricePeriods,
     storeUrl,
     updateUrl,
     backHref,
@@ -110,9 +106,12 @@ export function PropertyForm({
         title: property?.title ?? '',
         category_id: String(property?.category_id ?? ''),
         area_id: String(property?.area_id ?? ''),
-        listing_type: property?.listing_type ?? 'rent',
+        // The website is sale-only, so there is no "Listing type" field any more:
+        // new properties are always for sale. Older rent listings keep their type.
+        listing_type: property?.listing_type ?? 'sale',
         price: String(property?.price ?? ''),
-        price_period: property?.price_period ?? 'month',
+        // A sale price is a one-time total, not "per month".
+        price_period: property?.price_period ?? 'total',
         bedrooms: String(property?.bedrooms ?? 0),
         bathrooms: String(property?.bathrooms ?? 0),
         parking: String(property?.parking ?? 0),
@@ -346,19 +345,6 @@ export function PropertyForm({
                                     ))}
                                 </NativeSelect>
                             </FormField>
-                            <FormField
-                                id="listing_type"
-                                label="Listing type"
-                                error={form.errors.listing_type}
-                            >
-                                <NativeSelect {...bind('listing_type')}>
-                                    {listingTypes.map((o) => (
-                                        <option key={o.value} value={o.value}>
-                                            {o.label}
-                                        </option>
-                                    ))}
-                                </NativeSelect>
-                            </FormField>
                             {isAdmin && (
                                 <FormField
                                     id="code"
@@ -386,19 +372,6 @@ export function PropertyForm({
                                     min={0}
                                     required
                                 />
-                            </FormField>
-                            <FormField
-                                id="price_period"
-                                label="Per"
-                                error={form.errors.price_period}
-                            >
-                                <NativeSelect {...bind('price_period')}>
-                                    {pricePeriods.map((o) => (
-                                        <option key={o.value} value={o.value}>
-                                            {o.label}
-                                        </option>
-                                    ))}
-                                </NativeSelect>
                             </FormField>
                             <FormField
                                 id="size_sqft"
@@ -599,6 +572,13 @@ export function PropertyForm({
                                                 {o.label}
                                             </option>
                                         ))}
+                                        {/* "Rented" is no longer offered, but an old
+                                            listing that is already Rented keeps it. */}
+                                        {property?.status === 'rented' && (
+                                            <option value="rented">
+                                                Rented
+                                            </option>
+                                        )}
                                     </NativeSelect>
                                 </FormField>
                                 <label className="flex items-center gap-3 text-sm">

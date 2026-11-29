@@ -2,8 +2,6 @@
 
 namespace App\Http\Controllers\Concerns;
 
-use App\Enums\ListingType;
-use App\Enums\PricePeriod;
 use App\Enums\PropertyStatus;
 use App\Models\Area;
 use App\Models\Category;
@@ -115,10 +113,21 @@ trait HandlesPropertyForm
             'categories' => Category::orderBy('sort_order')->get(['id', 'name']),
             'areas' => Area::orderBy('name')->get(['id', 'name']),
             'features' => Feature::orderBy('name')->get(['id', 'name']),
-            'listingTypes' => $this->enumOptions(ListingType::cases()),
-            'statuses' => $this->enumOptions(PropertyStatus::cases()),
-            'pricePeriods' => $this->enumOptions(PricePeriod::cases()),
+            'statuses' => $this->statusOptions(),
         ];
+    }
+
+    /**
+     * Status choices for the admin. The website is sale-only, so "Rented" is left out.
+     * (Old listings already marked Rented keep that status; the form shows it for them.)
+     *
+     * @return array<int, array{value: string, label: string}>
+     */
+    protected function statusOptions(): array
+    {
+        $cases = array_filter(PropertyStatus::cases(), fn (PropertyStatus $status) => $status !== PropertyStatus::Rented);
+
+        return $this->enumOptions(array_values($cases));
     }
 
     /**

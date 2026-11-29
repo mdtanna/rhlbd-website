@@ -59,7 +59,7 @@ class PropertyController extends Controller
         return Inertia::render('admin/properties/index', [
             'properties' => $properties,
             'filters' => ['search' => $search, 'status' => $status],
-            'statuses' => $this->enumOptions(PropertyStatus::cases()),
+            'statuses' => $this->statusOptions(),
             'pendingCount' => Property::where('status', PropertyStatus::Pending)->count(),
         ]);
     }
