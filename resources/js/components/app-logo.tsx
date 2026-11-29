@@ -1,23 +1,8 @@
-import { usePage } from '@inertiajs/react';
-
-import AppLogoIcon from '@/components/app-logo-icon';
+import SiteLogo from '@/components/site-logo';
 
 /**
- * Logo + site name, used in the dashboard / admin sidebar.
+ * Site logo, used in the dashboard / admin sidebar and header.
  */
 export default function AppLogo() {
-    const { name } = usePage().props;
-
-    return (
-        <>
-            <div className="flex aspect-square size-8 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
-                <AppLogoIcon className="size-5 text-white dark:text-black" />
-            </div>
-            <div className="ml-1 grid flex-1 text-left text-sm">
-                <span className="mb-0.5 truncate leading-tight font-semibold">
-                    {name}
-                </span>
-            </div>
-        </>
-    );
+    return <SiteLogo className="h-7 max-w-full" />;
 }

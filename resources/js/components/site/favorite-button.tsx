@@ -2,6 +2,7 @@ import { Heart } from 'lucide-react';
 import type { MouseEvent } from 'react';
 import { toast } from 'sonner';
 import { useFavorites } from '@/hooks/use-favorites';
+import { useT } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
 type Props = {
@@ -19,6 +20,7 @@ type Props = {
 export function FavoriteButton({ propertyId, className }: Props) {
     const { isSaved, toggle } = useFavorites();
     const saved = isSaved(propertyId);
+    const { t } = useT();
 
     const handleClick = (event: MouseEvent) => {
         // The button sits inside a card link: don't open the property
@@ -27,8 +29,8 @@ export function FavoriteButton({ propertyId, className }: Props) {
 
         toast.success(
             toggle(propertyId)
-                ? 'Saved to your favourites.'
-                : 'Removed from your favourites.',
+                ? t('Saved to your favourites.')
+                : t('Removed from your favourites.'),
         );
     };
 
@@ -36,7 +38,9 @@ export function FavoriteButton({ propertyId, className }: Props) {
         <button
             type="button"
             onClick={handleClick}
-            aria-label={saved ? 'Remove from favourites' : 'Save to favourites'}
+            aria-label={
+                saved ? t('Remove from favourites') : t('Save to favourites')
+            }
             aria-pressed={saved}
             className={cn(
                 'flex size-9 items-center justify-center rounded-full bg-white/90 text-foreground shadow-sm backdrop-blur transition hover:scale-110',

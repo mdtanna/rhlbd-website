@@ -1,5 +1,6 @@
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
+import { useT } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
 type Props = {
@@ -15,6 +16,7 @@ type Props = {
 export function PropertyGallery({ images, title }: Props) {
     // Index of the photo shown in the lightbox, or null when closed
     const [openIndex, setOpenIndex] = useState<number | null>(null);
+    const { t, num } = useT();
 
     const close = () => setOpenIndex(null);
     const next = useCallback(
@@ -76,8 +78,8 @@ export function PropertyGallery({ images, title }: Props) {
                         className="aspect-[4/3] size-full object-cover transition-transform duration-500 group-hover:scale-105 md:aspect-auto md:h-[460px]"
                     />
                     <span className="absolute right-4 bottom-4 flex items-center gap-2 rounded-full bg-black/60 px-4 py-2 text-sm font-medium text-white backdrop-blur">
-                        <Expand className="size-4" /> View {images.length}{' '}
-                        photos
+                        <Expand className="size-4" />{' '}
+                        {t('View {count} photos', { count: images.length })}
                     </span>
                 </button>
 
@@ -104,20 +106,20 @@ export function PropertyGallery({ images, title }: Props) {
                     className="fixed inset-0 z-[100] flex animate-in items-center justify-center bg-black/95 duration-200 fade-in"
                     role="dialog"
                     aria-modal="true"
-                    aria-label="Photo viewer"
+                    aria-label={t('Photo viewer')}
                     onClick={close}
                 >
                     <button
                         type="button"
                         onClick={close}
                         className="absolute top-5 right-5 rounded-full bg-white/10 p-2.5 text-white hover:bg-white/20"
-                        aria-label="Close"
+                        aria-label={t('Close')}
                     >
                         <X className="size-5" />
                     </button>
 
                     <p className="absolute top-6 left-6 text-sm text-white/70">
-                        {openIndex + 1} / {images.length}
+                        {num(openIndex + 1)} / {num(images.length)}
                     </p>
 
                     <img
@@ -147,6 +149,7 @@ function LightboxArrow({
     onClick: () => void;
 }) {
     const Icon = side === 'left' ? ChevronLeft : ChevronRight;
+    const { t } = useT();
 
     return (
         <button
@@ -159,7 +162,7 @@ function LightboxArrow({
                 'absolute top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-3 text-white hover:bg-white/20',
                 side === 'left' ? 'left-4' : 'right-4',
             )}
-            aria-label={side === 'left' ? 'Previous photo' : 'Next photo'}
+            aria-label={side === 'left' ? t('Previous photo') : t('Next photo')}
         >
             <Icon className="size-6" />
         </button>

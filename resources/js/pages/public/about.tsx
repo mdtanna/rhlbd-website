@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { SectionHeading } from '@/components/site/section-heading';
 import { Button } from '@/components/ui/button';
+import { useT } from '@/lib/i18n';
 import { show as contact } from '@/routes/contact';
 import { index as properties } from '@/routes/properties';
 
@@ -39,30 +40,30 @@ const VALUES = [
  * Static "About us" page ( /about ).
  */
 export default function About() {
+    const { t } = useT();
+
     return (
         <>
-            <Head title="About us" />
+            <Head title={t('About us')} />
 
             {/* Intro */}
             <section className="container-page grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
                 <div>
                     <p className="text-sm font-semibold tracking-[0.2em] text-gold uppercase">
-                        About us
+                        {t('About us')}
                     </p>
                     <h1 className="mt-3 text-4xl font-bold tracking-tight md:text-5xl">
-                        Your trusted partner for property in Dhaka
+                        {t('Your trusted partner for property in Dhaka')}
                     </h1>
                     <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                        We help families, expatriates and companies find the
-                        right place to live and work. Whether you want to rent,
-                        buy or list a property, our local team makes the process
-                        transparent and stress-free across Gulshan, Banani,
-                        Baridhara and nearby areas.
+                        {t(
+                            'We help families, expatriates and companies find the right place to live and work. Whether you want to rent, buy or list a property, our local team makes the process transparent and stress-free across Gulshan, Banani, Baridhara and nearby areas.',
+                        )}
                     </p>
                     <div className="mt-8 flex flex-wrap gap-3">
                         <Button asChild size="lg" className="rounded-full">
                             <Link href={properties()}>
-                                Browse properties{' '}
+                                {t('Browse properties')}{' '}
                                 <ArrowRight className="size-4" />
                             </Link>
                         </Button>
@@ -72,7 +73,7 @@ export default function About() {
                             variant="outline"
                             className="rounded-full"
                         >
-                            <Link href={contact()}>Contact us</Link>
+                            <Link href={contact()}>{t('Contact us')}</Link>
                         </Button>
                     </div>
                 </div>
@@ -96,8 +97,8 @@ export default function About() {
             <section className="bg-secondary/60 py-20 dark:bg-card/40">
                 <div className="container-page">
                     <SectionHeading
-                        eyebrow="Why choose us"
-                        title="What we stand for"
+                        eyebrow={t('Why choose us')}
+                        title={t('What we stand for')}
                         align="center"
                     />
                     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -110,10 +111,10 @@ export default function About() {
                                     <Icon className="size-6" />
                                 </span>
                                 <h3 className="mt-5 text-lg font-semibold">
-                                    {title}
+                                    {t(title)}
                                 </h3>
                                 <p className="mt-2 text-sm text-muted-foreground">
-                                    {text}
+                                    {t(text)}
                                 </p>
                             </div>
                         ))}

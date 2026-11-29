@@ -1,7 +1,14 @@
 import { Link, usePage } from '@inertiajs/react';
-import { Heart, KeyRound, LayoutDashboard, Menu, Phone } from 'lucide-react';
+import {
+    ChevronDown,
+    Heart,
+    KeyRound,
+    LayoutDashboard,
+    Menu,
+    Phone,
+} from 'lucide-react';
 import { useEffect, useState } from 'react';
-import AppLogoIcon from '@/components/app-logo-icon';
+import SiteLogo from '@/components/site-logo';
 import { Button } from '@/components/ui/button';
 import {
     Sheet,
@@ -10,26 +17,51 @@ import {
     SheetTitle,
     SheetTrigger,
 } from '@/components/ui/sheet';
+import { LanguageSwitch } from '@/components/site/language-switch';
+import { useT } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { useFavorites } from '@/hooks/use-favorites';
-import { about, dashboard, home, owners } from '@/routes';
+import { about, dashboard, home, management, ourStory, owners } from '@/routes';
 import { show as contact } from '@/routes/contact';
+import * as projects from '@/routes/projects';
 import { index as properties, saved } from '@/routes/properties';
 
-/** Main menu links, in display order. */
-const NAV_LINKS = [
+type NavLink = {
+    label: string;
+    href: string;
+    /** Optional drop-down items shown under this link */
+    children?: { label: string; href: string }[];
+};
+
+/** Main menu links, in display order. Labels are English; t() translates them. */
+const NAV_LINKS: NavLink[] = [
     { label: 'Home', href: home.url() },
-    { label: 'Properties', href: properties.url() },
-    { label: 'For Rent', href: properties.url({ query: { type: 'rent' } }) },
     { label: 'For Sale', href: properties.url({ query: { type: 'sale' } }) },
-    { label: 'About', href: about.url() },
+    {
+        label: 'Projects',
+        href: projects.index.url(),
+        children: [
+            { label: 'All Projects', href: projects.index.url() },
+            { label: 'Upcoming', href: projects.upcoming.url() },
+            { label: 'Ongoing', href: projects.ongoing.url() },
+            { label: 'Completed', href: projects.completed.url() },
+        ],
+    },
+    {
+        label: 'About',
+        href: about.url(),
+        children: [
+            { label: 'Our Story', href: ourStory.url() },
+            { label: 'Management', href: management.url() },
+        ],
+    },
     { label: 'Contact', href: contact.url() },
 ];
 
 type Props = {
     /**
-     * When true the header starts transparent with white text (used on top of
-     * the home page hero image) and turns solid once the visitor scrolls.
+     * When true the header starts transparent (used on top of the light
+     * home page cover) and turns solid once the visitor scrolls.
      */
     transparent?: boolean;
 };
@@ -42,6 +74,7 @@ export function SiteHeader({ transparent = false }: Props) {
     const { auth, name, site } = page.props;
     const [scrolled, setScrolled] = useState(false);
     const { ids: savedIds } = useFavorites();
+    const { t } = useT();
 
     // Switch to the solid style after scrolling 40px
     useEffect(() => {
@@ -70,49 +103,79 @@ export function SiteHeader({ transparent = false }: Props) {
                     className="flex items-center gap-2.5"
                     prefetch
                 >
-                    <span
-                        className={cn(
-                            'flex size-9 items-center justify-center rounded-xl transition-colors',
-                            solid
-                                ? 'bg-primary text-primary-foreground'
-                                : 'bg-white/15 text-white ring-1 ring-white/30 backdrop-blur',
-                        )}
-                    >
-                        <AppLogoIcon className="size-5" />
-                    </span>
-                    <span
-                        className={cn(
-                            'text-lg font-bold tracking-tight',
-                            solid ? 'text-foreground' : 'text-white',
-                        )}
-                    >
-                        {name}
-                    </span>
+                    <SiteLogo variant="auto" className="h-7 lg:h-8" />
                 </Link>
 
                 {/* Desktop menu */}
                 <nav className="hidden items-center gap-1 lg:flex">
                     {NAV_LINKS.map((link) => {
                         // Exact match so "/properties" and "/properties?type=rent" highlight separately
-                        const active = page.url === link.href;
+                        const active =
+                            page.url === link.href ||
+                            !!link.children?.some((c) => page.url === c.href);
+
+                        const linkClass = cn(
+                            'rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors xl:px-4',
+                            solid
+                                ? 'text-foreground/70 hover:bg-secondary hover:text-foreground'
+                                : 'text-foreground/75 hover:bg-foreground/5 hover:text-foreground',
+                            active &&
+                                (solid
+                                    ? 'bg-secondary text-foreground'
+                                    : 'bg-foreground/5 text-foreground'),
+                        );
+
+                        if (link.children) {
+                            // Drop-down: opens on mouse hover or keyboard focus
+                            return (
+                                <div
+                                    key={link.label}
+                                    className="group relative"
+                                >
+                                    <Link
+                                        href={link.href}
+                                        prefetch
+                                        aria-haspopup="true"
+                                        className={cn(
+                                            linkClass,
+                                            'inline-flex items-center gap-1',
+                                        )}
+                                    >
+                                        {t(link.label)}
+                                        <ChevronDown className="size-3.5 transition-transform group-focus-within:rotate-180 group-hover:rotate-180" />
+                                    </Link>
+                                    {/* pt-2 bridges the gap so the menu stays open while moving the mouse down */}
+                                    <div className="invisible absolute top-full left-0 z-50 pt-2 opacity-0 transition-all duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                                        <div className="min-w-48 rounded-xl border bg-popover p-1.5 text-popover-foreground shadow-lg">
+                                            {link.children.map((child) => (
+                                                <Link
+                                                    key={child.label}
+                                                    href={child.href}
+                                                    prefetch
+                                                    className={cn(
+                                                        'block rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-secondary hover:text-gold-foreground dark:hover:text-gold',
+                                                        page.url ===
+                                                            child.href &&
+                                                            'bg-secondary',
+                                                    )}
+                                                >
+                                                    {t(child.label)}
+                                                </Link>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
+                            );
+                        }
 
                         return (
                             <Link
                                 key={link.label}
                                 href={link.href}
                                 prefetch
-                                className={cn(
-                                    'rounded-full px-4 py-2 text-sm font-medium transition-colors',
-                                    solid
-                                        ? 'text-foreground/70 hover:bg-secondary hover:text-foreground'
-                                        : 'text-white/85 hover:bg-white/10 hover:text-white',
-                                    active &&
-                                        (solid
-                                            ? 'bg-secondary text-foreground'
-                                            : 'bg-white/15 text-white'),
-                                )}
+                                className={linkClass}
                             >
-                                {link.label}
+                                {t(link.label)}
                             </Link>
                         );
                     })}
@@ -124,22 +187,25 @@ export function SiteHeader({ transparent = false }: Props) {
                         href={`tel:${site.phone}`}
                         className={cn(
                             'hidden items-center gap-2 text-sm font-semibold xl:flex',
-                            solid ? 'text-foreground' : 'text-white',
+                            'text-foreground',
                         )}
                     >
                         <Phone className="size-4 text-gold" />
                         {site.phone}
                     </a>
 
+                    {/* English / Bangla switch */}
+                    <LanguageSwitch />
+
                     {/* Saved homes (kept in this browser, no login needed) */}
                     <Link
                         href={saved()}
-                        aria-label={`Saved homes (${savedIds.length})`}
+                        aria-label={`${t('Saved homes')} (${savedIds.length})`}
                         className={cn(
                             'relative flex size-9 items-center justify-center rounded-full transition-colors',
                             solid
                                 ? 'text-foreground hover:bg-secondary'
-                                : 'text-white hover:bg-white/10',
+                                : 'text-foreground hover:bg-foreground/5',
                         )}
                     >
                         <Heart className="size-5" />
@@ -157,11 +223,21 @@ export function SiteHeader({ transparent = false }: Props) {
                                 size="sm"
                                 className="rounded-full bg-gold text-gold-foreground hover:bg-gold/90"
                             >
-                                <Link href={dashboard()}>
+                                <Link
+                                    href={dashboard()}
+                                    title={
+                                        auth.user.is_admin
+                                            ? t('Admin')
+                                            : t('My properties')
+                                    }
+                                >
                                     <LayoutDashboard className="size-4" />
-                                    {auth.user.is_admin
-                                        ? 'Admin'
-                                        : 'My properties'}
+                                    {/* Icon only on medium screens, where the menu needs the room */}
+                                    <span className="lg:max-xl:sr-only">
+                                        {auth.user.is_admin
+                                            ? t('Admin')
+                                            : t('My properties')}
+                                    </span>
                                 </Link>
                             </Button>
                         ) : (
@@ -173,9 +249,16 @@ export function SiteHeader({ transparent = false }: Props) {
                                 size="sm"
                                 className="rounded-full bg-gold text-gold-foreground hover:bg-gold/90"
                             >
-                                <Link href={owners()} prefetch>
-                                    <KeyRound className="size-4" /> Property
-                                    owner?
+                                <Link
+                                    href={owners()}
+                                    prefetch
+                                    title={t('Property owner?')}
+                                >
+                                    <KeyRound className="size-4" />
+                                    {/* Icon only on medium screens, where the menu needs the room */}
+                                    <span className="lg:max-xl:sr-only">
+                                        {t('Property owner?')}
+                                    </span>
                                 </Link>
                             </Button>
                         )}
@@ -190,9 +273,9 @@ export function SiteHeader({ transparent = false }: Props) {
                                 className={cn(
                                     'lg:hidden',
                                     !solid &&
-                                        'text-white hover:bg-white/10 hover:text-white',
+                                        'text-foreground hover:bg-foreground/5',
                                 )}
-                                aria-label="Open menu"
+                                aria-label={t('Open menu')}
                             >
                                 <Menu className="size-5" />
                             </Button>
@@ -200,33 +283,45 @@ export function SiteHeader({ transparent = false }: Props) {
                         <SheetContent side="right" className="w-72">
                             <SheetHeader>
                                 <SheetTitle className="text-left">
-                                    {name}
+                                    <SiteLogo className="h-6" />
+                                    <span className="sr-only">{name}</span>
                                 </SheetTitle>
                             </SheetHeader>
                             <nav className="flex flex-col gap-1 px-4">
                                 {NAV_LINKS.map((link) => (
-                                    <Link
-                                        key={link.label}
-                                        href={link.href}
-                                        className="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-secondary"
-                                    >
-                                        {link.label}
-                                    </Link>
+                                    <div key={link.label}>
+                                        <Link
+                                            href={link.href}
+                                            className="block rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-secondary"
+                                        >
+                                            {t(link.label)}
+                                        </Link>
+                                        {/* Drop-down items, indented under their parent */}
+                                        {link.children?.map((child) => (
+                                            <Link
+                                                key={child.label}
+                                                href={child.href}
+                                                className="ml-3 block rounded-lg border-l px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"
+                                            >
+                                                {t(child.label)}
+                                            </Link>
+                                        ))}
+                                    </div>
                                 ))}
                             </nav>
                             <div className="mt-auto flex flex-col gap-2 p-4">
                                 <Button asChild variant="outline">
                                     <Link href={saved()}>
-                                        <Heart className="size-4" /> Saved homes
-                                        ({savedIds.length})
+                                        <Heart className="size-4" />{' '}
+                                        {t('Saved homes')} ({savedIds.length})
                                     </Link>
                                 </Button>
                                 {auth.user ? (
                                     <Button asChild>
                                         <Link href={dashboard()}>
                                             {auth.user.is_admin
-                                                ? 'Admin panel'
-                                                : 'My properties'}
+                                                ? t('Admin panel')
+                                                : t('My properties')}
                                         </Link>
                                     </Button>
                                 ) : (
@@ -235,14 +330,14 @@ export function SiteHeader({ transparent = false }: Props) {
                                         className="bg-gold text-gold-foreground hover:bg-gold/90"
                                     >
                                         <Link href={owners()}>
-                                            <KeyRound className="size-4" /> Are
-                                            you a property owner?
+                                            <KeyRound className="size-4" />{' '}
+                                            {t('Are you a property owner?')}
                                         </Link>
                                     </Button>
                                 )}
                                 <Button asChild variant="secondary">
                                     <a href={`tel:${site.phone}`}>
-                                        <Phone className="size-4" /> Call{' '}
+                                        <Phone className="size-4" /> {t('Call')}{' '}
                                         {site.phone}
                                     </a>
                                 </Button>

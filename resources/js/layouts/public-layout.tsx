@@ -1,4 +1,5 @@
 import { usePage } from '@inertiajs/react';
+import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import { SiteFooter } from '@/components/site/site-footer';
 import { SiteHeader } from '@/components/site/site-header';
@@ -12,7 +13,15 @@ import { WhatsappButton } from '@/components/site/whatsapp-button';
  * every other page gets a solid header and top padding so content is not hidden.
  */
 export default function PublicLayout({ children }: { children: ReactNode }) {
-    const isHome = usePage().component === 'public/home';
+    const page = usePage();
+    const isHome = page.component === 'public/home';
+    const locale = page.props.locale;
+
+    // Keep <html lang="..."> right after switching language without a full
+    // reload (screen readers, browser translation and fonts rely on it).
+    useEffect(() => {
+        document.documentElement.lang = locale;
+    }, [locale]);
 
     return (
         <div className="flex min-h-dvh flex-col bg-background">

@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { toBanglaDigits, useT } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import type { PaginationLink } from '@/types';
 
@@ -14,6 +15,8 @@ type Props = {
  * Uses Inertia links, so changing page does not reload the whole site.
  */
 export function Pagination({ links, className }: Props) {
+    const { t, locale } = useT();
+
     // Nothing to show when everything fits on one page ("Previous", "1", "Next")
     if (links.length <= 3) {
         return null;
@@ -25,7 +28,7 @@ export function Pagination({ links, className }: Props) {
                 'flex flex-wrap items-center justify-center gap-1.5',
                 className,
             )}
-            aria-label="Pagination"
+            aria-label={t('Pagination')}
         >
             {links.map((link, index) => {
                 // Laravel labels the first/last links "&laquo; Previous" / "Next &raquo;"
@@ -35,6 +38,8 @@ export function Pagination({ links, className }: Props) {
                     <ChevronLeft className="size-4" />
                 ) : isNext ? (
                     <ChevronRight className="size-4" />
+                ) : locale === 'bn' ? (
+                    toBanglaDigits(link.label)
                 ) : (
                     link.label
                 );

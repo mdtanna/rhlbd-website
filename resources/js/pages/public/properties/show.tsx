@@ -28,6 +28,7 @@ import {
     formatPrice,
     whatsappLink,
 } from '@/lib/format';
+import { useT } from '@/lib/i18n';
 import { home } from '@/routes';
 import { show as areaPage } from '@/routes/areas';
 import { index as properties } from '@/routes/properties';
@@ -53,6 +54,7 @@ export default function PropertyShow({
 }: Props) {
     const { site } = usePage().props;
     const phone = property.contact_phone || site.phone;
+    const { t, num } = useT();
 
     // Native share sheet on phones; falls back to copying the link
     const share = async () => {
@@ -64,21 +66,23 @@ export default function PropertyShow({
                 .catch(() => undefined);
         } else {
             await navigator.clipboard.writeText(url);
-            toast.success('Link copied to clipboard');
+            toast.success(t('Link copied to clipboard'));
         }
     };
 
     const facts = [
-        { icon: BedDouble, label: 'Bedrooms', value: property.bedrooms },
-        { icon: Bath, label: 'Bathrooms', value: property.bathrooms },
+        { icon: BedDouble, label: 'Bedrooms', value: num(property.bedrooms) },
+        { icon: Bath, label: 'Bathrooms', value: num(property.bathrooms) },
         {
             icon: Maximize,
             label: 'Size',
-            value: `${formatNumber(property.size_sqft)} sqft`,
+            value: t('{size} sqft', {
+                size: formatNumber(property.size_sqft),
+            }),
         },
-        { icon: Car, label: 'Parking', value: property.parking },
-        { icon: Layers, label: 'Floor', value: property.floor ?? '-' },
-        { icon: Eye, label: 'Views', value: formatNumber(property.views) },
+        { icon: Car, label: 'Parking', value: num(property.parking) },
+        { icon: Layers, label: 'Floor', value: num(property.floor ?? '-') },
+        { icon: Eye, label: 'Views', value: num(formatNumber(property.views)) },
     ];
 
     return (
@@ -98,21 +102,21 @@ export default function PropertyShow({
                 {/* Breadcrumbs */}
                 <nav
                     className="mb-6 flex flex-wrap items-center gap-1 text-sm text-muted-foreground"
-                    aria-label="Breadcrumb"
+                    aria-label={t('Breadcrumb')}
                 >
                     <Link href={home()} className="hover:text-foreground">
-                        Home
+                        {t('Home')}
                     </Link>
                     <ChevronRight className="size-4" />
                     <Link href={properties()} className="hover:text-foreground">
-                        Properties
+                        {t('Properties')}
                     </Link>
                     <ChevronRight className="size-4" />
                     <Link
                         href={areaPage(property.area.slug)}
                         className="hover:text-foreground"
                     >
-                        {property.area.name}
+                        {t(property.area.name)}
                     </Link>
                     <ChevronRight className="size-4" />
                     <span className="line-clamp-1 text-foreground">
@@ -125,14 +129,14 @@ export default function PropertyShow({
                     <div>
                         <div className="mb-3 flex flex-wrap gap-2">
                             <span className="rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
-                                {property.listing_label}
+                                {t(property.listing_label)}
                             </span>
                             <span className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold">
-                                {property.category.name}
+                                {t(property.category.name)}
                             </span>
                             {property.is_featured && (
                                 <span className="rounded-full bg-gold px-3 py-1 text-xs font-semibold text-gold-foreground">
-                                    Featured
+                                    {t('Featured')}
                                 </span>
                             )}
                         </div>
@@ -149,7 +153,7 @@ export default function PropertyShow({
                             size="icon"
                             className="rounded-full"
                             onClick={share}
-                            aria-label="Share"
+                            aria-label={t('Share')}
                         >
                             <Share2 className="size-4" />
                         </Button>
@@ -181,7 +185,7 @@ export default function PropertyShow({
                                     </span>
                                     <div>
                                         <p className="text-xs text-muted-foreground">
-                                            {label}
+                                            {t(label)}
                                         </p>
                                         <p className="font-semibold">{value}</p>
                                     </div>
@@ -189,7 +193,7 @@ export default function PropertyShow({
                             ))}
                         </div>
 
-                        <Block title="About this property">
+                        <Block title={t('About this property')}>
                             {/* whitespace-pre-line keeps the paragraphs typed by the admin */}
                             <p className="leading-relaxed whitespace-pre-line text-muted-foreground">
                                 {property.description}
@@ -197,29 +201,29 @@ export default function PropertyShow({
                             <dl className="mt-6 grid gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
                                 {property.code && (
                                     <Detail
-                                        label="Property ID"
+                                        label={t('Property ID')}
                                         value={property.code}
                                     />
                                 )}
                                 {property.building_name && (
                                     <Detail
-                                        label="Building"
+                                        label={t('Building')}
                                         value={property.building_name}
                                     />
                                 )}
                                 <Detail
-                                    label="Area"
-                                    value={`${property.area.name}, ${property.area.city}`}
+                                    label={t('Area')}
+                                    value={`${t(property.area.name)}, ${t(property.area.city)}`}
                                 />
                                 <Detail
-                                    label="Listed on"
-                                    value={formatDate(property.listed_at)}
+                                    label={t('Listed on')}
+                                    value={num(formatDate(property.listed_at))}
                                 />
                             </dl>
                         </Block>
 
                         {property.features.length > 0 && (
-                            <Block title="Features & amenities">
+                            <Block title={t('Features & amenities')}>
                                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                                     {property.features.map((feature) => (
                                         <div
@@ -230,7 +234,7 @@ export default function PropertyShow({
                                                 name={feature.icon}
                                                 className="size-4 text-gold"
                                             />
-                                            {feature.name}
+                                            {t(feature.name)}
                                         </div>
                                     ))}
                                 </div>
@@ -238,7 +242,7 @@ export default function PropertyShow({
                         )}
 
                         {property.nearby.length > 0 && (
-                            <Block title="What's nearby">
+                            <Block title={t("What's nearby")}>
                                 <div className="grid gap-3 sm:grid-cols-3">
                                     {property.nearby.map((place) => (
                                         <div
@@ -259,10 +263,12 @@ export default function PropertyShow({
                         )}
 
                         {property.map_embed_url && (
-                            <Block title="Location">
+                            <Block title={t('Location')}>
                                 <iframe
                                     src={property.map_embed_url}
-                                    title={`Map of ${property.title}`}
+                                    title={t('Map of {title}', {
+                                        title: property.title,
+                                    })}
                                     loading="lazy"
                                     referrerPolicy="no-referrer-when-downgrade"
                                     className="h-80 w-full rounded-2xl border"
@@ -277,17 +283,19 @@ export default function PropertyShow({
                             <div>
                                 <p className="text-sm text-muted-foreground">
                                     {property.listing_type === 'rent'
-                                        ? 'Rent'
-                                        : 'Price'}
+                                        ? t('Rent')
+                                        : t('Price')}
                                 </p>
                                 <p className="text-3xl font-extrabold text-primary dark:text-gold">
-                                    {formatPrice(
-                                        property.price,
-                                        property.listing_type === 'sale',
+                                    {num(
+                                        formatPrice(
+                                            property.price,
+                                            property.listing_type === 'sale',
+                                        ),
                                     )}
                                     <span className="text-base font-medium text-muted-foreground">
                                         {' '}
-                                        {property.price_suffix}
+                                        {t(property.price_suffix)}
                                     </span>
                                 </p>
                             </div>
@@ -299,7 +307,7 @@ export default function PropertyShow({
                                     className="h-11"
                                 >
                                     <a href={`tel:${phone}`}>
-                                        <Phone className="size-4" /> Call
+                                        <Phone className="size-4" /> {t('Call')}
                                     </a>
                                 </Button>
                                 <Button
@@ -309,21 +317,27 @@ export default function PropertyShow({
                                     <a
                                         href={whatsappLink(
                                             site.whatsapp,
-                                            `Hello! I'm interested in "${property.title}" (${window.location.href})`,
+                                            t(
+                                                'Hello! I\'m interested in "{title}" ({url})',
+                                                {
+                                                    title: property.title,
+                                                    url: window.location.href,
+                                                },
+                                            ),
                                         )}
                                         target="_blank"
                                         rel="noreferrer"
                                     >
                                         <MessageCircle className="size-4" />{' '}
-                                        WhatsApp
+                                        {t('WhatsApp')}
                                     </a>
                                 </Button>
                             </div>
 
                             <div className="border-t pt-5">
                                 <p className="mb-3 flex items-center gap-2 font-semibold">
-                                    <Building className="size-4" /> Request
-                                    details or a visit
+                                    <Building className="size-4" />{' '}
+                                    {t('Request details or a visit')}
                                 </p>
                                 <InquiryForm
                                     propertyId={property.id}
@@ -338,8 +352,8 @@ export default function PropertyShow({
                 {related.data.length > 0 && (
                     <section className="mt-20">
                         <SectionHeading
-                            eyebrow="You may also like"
-                            title="Similar properties"
+                            eyebrow={t('You may also like')}
+                            title={t('Similar properties')}
                         />
                         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                             {related.data.map((item) => (

@@ -21,9 +21,9 @@ return [
     // WhatsApp number in international format WITHOUT "+" or spaces (used in wa.me links)
     'whatsapp' => env('SITE_WHATSAPP', '8801343227711'),
 
-    'email' => env('SITE_EMAIL', 'hello@example.com'),
+    'email' => env('SITE_EMAIL', 'radienthousing@gmail.com'),
 
-    'address' => env('SITE_ADDRESS', 'Gulshan, Dhaka, Bangladesh'),
+    'address' => env('SITE_ADDRESS', '137, Nobel House, Shantinagar, Dhaka-1217, Bangladesh'),
 
     // Social media pages shown as icons in the footer.
     // Leave a value empty in .env and its icon is still shown, but not clickable.

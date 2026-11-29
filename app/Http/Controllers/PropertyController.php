@@ -25,12 +25,13 @@ class PropertyController extends Controller
     private const PER_PAGE = 12;
 
     /**
-     * GET /properties — search page with filters in the query string.
-     * Example: /properties?type=rent&area=gulshan&bedrooms=3&sort=price_asc
+     * GET /properties — search page with filters in the query string
+     * (properties for sale only).
+     * Example: /properties?area=gulshan&bedrooms=3&sort=price_asc
      */
     public function index(Request $request): Response
     {
-        return $this->renderListing($request, heading: 'All Properties');
+        return $this->renderListing($request, heading: 'Properties for sale');
     }
 
     /**
@@ -107,8 +108,10 @@ class PropertyController extends Controller
 
         $property->load(['images', 'features', 'area', 'category', 'coverImage']);
 
-        // Similar listings: same area or same category, excluding this one
+        // Similar listings: same area or same category, excluding this one.
+        // Only sale listings, like the rest of the public website.
         $related = Property::published()
+            ->where('listing_type', ListingType::Sale)
             ->whereKeyNot($property->id)
             ->where(fn ($q) => $q->where('area_id', $property->area_id)->orWhere('category_id', $property->category_id))
             ->with(['coverImage', 'area', 'category'])
@@ -147,6 +150,10 @@ class PropertyController extends Controller
             'max_size' => ['nullable', 'integer', 'min:0'],
             'sort' => ['nullable', Rule::in(Property::SORT_OPTIONS)],
         ])->valid();
+
+        // The public website only shows properties for sale (rent listings
+        // stay in the database and admin panel, but are not listed here).
+        $preset['type'] = ListingType::Sale->value;
 
         // Values coming from the URL path always win over the query string
         $filters = [...$filters, ...$preset];

@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { PropertyCard } from '@/components/site/property-card';
 import { Button } from '@/components/ui/button';
 import { useFavorites } from '@/hooks/use-favorites';
+import { useT } from '@/lib/i18n';
 import { index as properties, saved } from '@/routes/properties';
 import type { PropertyCard as PropertyCardType, ResourceList } from '@/types';
 
@@ -24,6 +25,7 @@ type Props = {
 export default function Saved({ properties: list, requested }: Props) {
     const { ids } = useFavorites();
     const idList = ids.join(',');
+    const { t } = useT();
 
     // Ask the server for the cards whenever the saved list changes
     useEffect(() => {
@@ -44,22 +46,23 @@ export default function Saved({ properties: list, requested }: Props) {
 
     return (
         <>
-            <Head title="Saved homes" />
+            <Head title={t('Saved homes')} />
 
             <section className="container-page py-12 lg:py-16">
                 <div className="mb-8">
                     <h1 className="flex items-center gap-2 text-3xl font-bold tracking-tight">
                         <Heart className="size-7 fill-rose-500 text-rose-500" />
-                        Saved homes
+                        {t('Saved homes')}
                     </h1>
                     <p className="mt-1 text-muted-foreground">
-                        Homes you saved on this device. Tap the ♡ on any listing
-                        to add it here.
+                        {t(
+                            'Homes you saved on this device. Tap the ♡ on any listing to add it here.',
+                        )}
                     </p>
                 </div>
 
                 {loading ? (
-                    <p className="text-muted-foreground">Loading…</p>
+                    <p className="text-muted-foreground">{t('Loading…')}</p>
                 ) : cards.length > 0 ? (
                     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                         {cards.map((property) => (
@@ -72,11 +75,12 @@ export default function Saved({ properties: list, requested }: Props) {
                 ) : (
                     <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed p-12 text-center">
                         <p className="text-muted-foreground">
-                            You haven't saved any homes yet.
+                            {t("You haven't saved any homes yet.")}
                         </p>
                         <Button asChild>
                             <Link href={properties()}>
-                                <Search className="size-4" /> Browse properties
+                                <Search className="size-4" />{' '}
+                                {t('Browse properties')}
                             </Link>
                         </Button>
                     </div>

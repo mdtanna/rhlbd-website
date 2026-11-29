@@ -11,11 +11,13 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { FormEvent } from 'react';
-import AppLogoIcon from '@/components/app-logo-icon';
+import SiteLogo from '@/components/site-logo';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { about, home } from '@/routes';
+import { useT } from '@/lib/i18n';
+import { about, home, management, ourStory } from '@/routes';
+import { index as projectsIndex } from '@/routes/projects';
 import { show as areaPage } from '@/routes/areas';
 import { show as contact } from '@/routes/contact';
 import { index as properties } from '@/routes/properties';
@@ -39,6 +41,7 @@ const SOCIAL_LINKS: {
  */
 export function SiteFooter() {
     const { name, site, footerAreas } = usePage().props;
+    const { t } = useT();
 
     // Newsletter form state (Inertia's useForm handles errors & loading state)
     const form = useForm({ email: '' });
@@ -58,11 +61,12 @@ export function SiteFooter() {
                 <div className="container-page flex flex-col items-start justify-between gap-6 py-12 lg:flex-row lg:items-center">
                     <div>
                         <h3 className="text-2xl font-bold">
-                            Get new listings in your inbox
+                            {t('Get new listings in your inbox')}
                         </h3>
                         <p className="mt-1 text-sm text-white/70">
-                            Be the first to know about verified properties in
-                            Dhaka.
+                            {t(
+                                'Be the first to know about verified properties in Dhaka.',
+                            )}
                         </p>
                     </div>
                     <form onSubmit={submit} className="w-full max-w-md">
@@ -70,7 +74,7 @@ export function SiteFooter() {
                             <Input
                                 type="email"
                                 required
-                                placeholder="Your e-mail address"
+                                placeholder={t('Your e-mail address')}
                                 value={form.data.email}
                                 onChange={(e) =>
                                     form.setData('email', e.target.value)
@@ -82,7 +86,7 @@ export function SiteFooter() {
                                 disabled={form.processing}
                                 className="h-11 bg-gold px-5 text-gold-foreground hover:bg-gold/90"
                             >
-                                Subscribe
+                                {t('Subscribe')}
                             </Button>
                         </div>
                         <InputError
@@ -96,16 +100,13 @@ export function SiteFooter() {
             {/* Link columns */}
             <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
                 <div>
-                    <Link href={home()} className="flex items-center gap-2.5">
-                        <span className="flex size-9 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/20">
-                            <AppLogoIcon className="size-5" />
-                        </span>
-                        <span className="text-lg font-bold">{name}</span>
+                    <Link href={home()} className="inline-flex items-center">
+                        <SiteLogo variant="light" className="h-9" />
                     </Link>
                     <p className="mt-4 text-sm leading-relaxed text-white/70">
-                        Trusted rental and real estate support in Dhaka.
-                        Verified properties, expert guidance and hassle-free
-                        renting.
+                        {t(
+                            'Trusted rental and real estate support in Dhaka. Verified properties, expert guidance and hassle-free renting.',
+                        )}
                     </p>
                     {/* Social media icons (URLs come from SITE_*_URL in .env) */}
                     <div className="mt-5 flex gap-2">
@@ -139,39 +140,42 @@ export function SiteFooter() {
                     </div>
                 </div>
 
-                <FooterColumn title="Explore">
-                    <FooterLink href={properties.url()}>
-                        All properties
-                    </FooterLink>
-                    <FooterLink
-                        href={properties.url({ query: { type: 'rent' } })}
-                    >
-                        Properties for rent
-                    </FooterLink>
+                <FooterColumn title={t('Explore')}>
                     <FooterLink
                         href={properties.url({ query: { type: 'sale' } })}
                     >
-                        Properties for sale
+                        {t('Properties for sale')}
                     </FooterLink>
-                    <FooterLink href={about.url()}>About us</FooterLink>
-                    <FooterLink href={contact.url()}>Contact</FooterLink>
+                    <FooterLink href={projectsIndex.url()}>
+                        {t('Projects')}
+                    </FooterLink>
+                    <FooterLink href={about.url()}>{t('About us')}</FooterLink>
+                    <FooterLink href={ourStory.url()}>
+                        {t('Our Story')}
+                    </FooterLink>
+                    <FooterLink href={management.url()}>
+                        {t('Management')}
+                    </FooterLink>
+                    <FooterLink href={contact.url()}>{t('Contact')}</FooterLink>
                 </FooterColumn>
 
-                <FooterColumn title="Popular areas">
+                <FooterColumn title={t('Popular areas')}>
                     {footerAreas.map((area) => (
                         <FooterLink
                             key={area.slug}
                             href={areaPage.url(area.slug)}
                         >
-                            Apartments in {area.name}
+                            {t('Apartments in {area}', {
+                                area: t(area.name),
+                            })}
                         </FooterLink>
                     ))}
                 </FooterColumn>
 
-                <FooterColumn title="Contact">
+                <FooterColumn title={t('Contact')}>
                     <li className="flex gap-3 text-sm text-white/70">
                         <MapPin className="mt-0.5 size-4 shrink-0 text-gold" />
-                        {site.address}
+                        {t(site.address)}
                     </li>
                     <li>
                         <a
@@ -197,10 +201,10 @@ export function SiteFooter() {
             <div className="border-t border-white/10">
                 <div className="container-page flex flex-col justify-between gap-2 py-6 text-xs text-white/60 sm:flex-row">
                     <p>
-                        © {new Date().getFullYear()} {name}. All rights
-                        reserved.
+                        © {new Date().getFullYear()} {name}.{' '}
+                        {t('All rights reserved.')}
                     </p>
-                    <p>Made with care in Dhaka</p>
+                    <p>{t('Made with care in Dhaka')}</p>
                 </div>
             </div>
         </footer>

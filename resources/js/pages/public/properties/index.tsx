@@ -8,6 +8,7 @@ import type { Filters } from '@/components/site/property-filters';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { NativeSelect } from '@/components/ui/native-select';
+import { useT } from '@/lib/i18n';
 import {
     Sheet,
     SheetContent,
@@ -55,6 +56,7 @@ export default function PropertiesIndex({
     const [filters, setFilters] = useState<Filters>(initialFilters);
     const [keyword, setKeyword] = useState(initialFilters.q ?? '');
     const isFirstRender = useRef(true);
+    const { t } = useT();
 
     // Current path without the query string, e.g. "/areas/gulshan"
     const path = page.url.split('?')[0];
@@ -117,20 +119,20 @@ export default function PropertiesIndex({
 
     return (
         <>
-            <Head title={heading} />
+            <Head title={t(heading)} />
 
             {/* Page header */}
             <section className="border-b bg-gradient-to-b from-secondary to-background">
                 <div className="container-page py-12">
                     <p className="text-sm font-semibold tracking-[0.2em] text-gold uppercase">
-                        Properties
+                        {t('Properties')}
                     </p>
                     <h1 className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">
-                        {heading}
+                        {t(heading)}
                     </h1>
                     {description && (
                         <p className="mt-3 max-w-2xl text-muted-foreground">
-                            {description}
+                            {t(description)}
                         </p>
                     )}
                 </div>
@@ -149,7 +151,9 @@ export default function PropertiesIndex({
                     <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
                         <Input
                             type="search"
-                            placeholder="Search by title, building or road…"
+                            placeholder={t(
+                                'Search by title, building or road…',
+                            )}
                             value={keyword}
                             onChange={(e) => setKeyword(e.target.value)}
                             className="h-11 sm:max-w-sm"
@@ -162,7 +166,7 @@ export default function PropertiesIndex({
                                         className="h-11 lg:hidden"
                                     >
                                         <SlidersHorizontal className="size-4" />{' '}
-                                        Filters
+                                        {t('Filters')}
                                     </Button>
                                 </SheetTrigger>
                                 <SheetContent
@@ -170,7 +174,7 @@ export default function PropertiesIndex({
                                     className="w-80 overflow-y-auto"
                                 >
                                     <SheetHeader>
-                                        <SheetTitle>Filters</SheetTitle>
+                                        <SheetTitle>{t('Filters')}</SheetTitle>
                                     </SheetHeader>
                                     <div className="px-4 pb-6">
                                         {filterPanel}
@@ -178,7 +182,7 @@ export default function PropertiesIndex({
                                 </SheetContent>
                             </Sheet>
                             <NativeSelect
-                                aria-label="Sort by"
+                                aria-label={t('Sort by')}
                                 value={filters.sort ?? 'newest'}
                                 onChange={(e) =>
                                     updateFilter('sort', e.target.value)
@@ -190,7 +194,7 @@ export default function PropertiesIndex({
                                         key={option.value}
                                         value={option.value}
                                     >
-                                        {option.label}
+                                        {t(option.label)}
                                     </option>
                                 ))}
                             </NativeSelect>
@@ -199,8 +203,12 @@ export default function PropertiesIndex({
 
                     <p className="mb-4 text-sm text-muted-foreground">
                         {properties.meta.total === 0
-                            ? 'No properties found'
-                            : `Showing ${properties.meta.from}–${properties.meta.to} of ${properties.meta.total} properties`}
+                            ? t('No properties found')
+                            : t('Showing {from}–{to} of {total} properties', {
+                                  from: properties.meta.from ?? 0,
+                                  to: properties.meta.to ?? 0,
+                                  total: properties.meta.total,
+                              })}
                     </p>
 
                     {properties.data.length > 0 ? (
@@ -217,15 +225,16 @@ export default function PropertiesIndex({
                             <SearchX className="size-10 text-muted-foreground" />
                             <div>
                                 <p className="font-semibold">
-                                    No properties match your filters
+                                    {t('No properties match your filters')}
                                 </p>
                                 <p className="text-sm text-muted-foreground">
-                                    Try removing a filter or searching another
-                                    area.
+                                    {t(
+                                        'Try removing a filter or searching another area.',
+                                    )}
                                 </p>
                             </div>
                             <Button variant="outline" onClick={resetFilters}>
-                                Reset filters
+                                {t('Reset filters')}
                             </Button>
                         </div>
                     )}

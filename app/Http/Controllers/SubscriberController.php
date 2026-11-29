@@ -21,7 +21,7 @@ class SubscriberController extends Controller
         // firstOrCreate: subscribing twice is harmless, no duplicate rows
         Subscriber::firstOrCreate(['email' => strtolower($validated['email'])]);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Subscribed! Watch your inbox for new listings.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('Subscribed! Watch your inbox for new listings.')]);
 
         return back();
     }

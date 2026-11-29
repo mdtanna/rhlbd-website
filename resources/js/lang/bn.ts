@@ -1,0 +1,745 @@
+/**
+ * Bangla translations for the public website.
+ *
+ * Key   = the exact English text used in the code (inside t('...') or in the
+ *         data lists in lib/services.ts, lib/projects.ts and the pages).
+ * Value = the Bangla text shown when a visitor picks "বাং" in the top menu.
+ *
+ * A sentence that is missing here simply shows in English.
+ * {name}-style placeholders must be kept as they are.
+ * People's names and brand names (Radient Housing Limited, Friend's Park) are
+ * intentionally left in English.
+ */
+export const bn: Record<string, string> = {
+    // ───────────── Menu & header ─────────────
+    Home: 'হোম',
+    Properties: 'প্রপার্টি',
+    'For Sale': 'বিক্রয়',
+    Projects: 'প্রকল্প',
+    'All Projects': 'সকল প্রকল্প',
+    Upcoming: 'আসন্ন',
+    Ongoing: 'চলমান',
+    Completed: 'সম্পন্ন',
+    About: 'আমাদের সম্পর্কে',
+    'Our Story': 'আমাদের গল্প',
+    Management: 'ব্যবস্থাপনা',
+    Contact: 'যোগাযোগ',
+    'Saved homes': 'সংরক্ষিত বাড়ি',
+    Admin: 'অ্যাডমিন',
+    'Admin panel': 'অ্যাডমিন প্যানেল',
+    'My properties': 'আমার প্রপার্টি',
+    'Property owner?': 'প্রপার্টির মালিক?',
+    'Are you a property owner?': 'আপনি কি প্রপার্টির মালিক?',
+    'Open menu': 'মেনু খুলুন',
+    Call: 'কল করুন',
+
+    // ───────────── Footer ─────────────
+    'Get new listings in your inbox': 'নতুন প্রপার্টির খবর ইনবক্সে পান',
+    'Be the first to know about verified properties in Dhaka.':
+        'ঢাকার যাচাইকৃত প্রপার্টির খবর সবার আগে জানুন।',
+    'Your e-mail address': 'আপনার ইমেইল ঠিকানা',
+    Subscribe: 'সাবস্ক্রাইব',
+    'Trusted rental and real estate support in Dhaka. Verified properties, expert guidance and hassle-free renting.':
+        'ঢাকায় বিশ্বস্ত ভাড়া ও রিয়েল এস্টেট সহায়তা। যাচাইকৃত প্রপার্টি, অভিজ্ঞ পরামর্শ এবং ঝামেলাহীন ভাড়া।',
+    Explore: 'ঘুরে দেখুন',
+    'All properties': 'সকল প্রপার্টি',
+    'Properties for rent': 'ভাড়ার প্রপার্টি',
+    'Properties for sale': 'বিক্রয়ের প্রপার্টি',
+    'About us': 'আমাদের সম্পর্কে',
+    'Popular areas': 'জনপ্রিয় এলাকা',
+    'Apartments in {area}': '{area}-এ অ্যাপার্টমেন্ট',
+    'All rights reserved.': 'সর্বস্বত্ব সংরক্ষিত।',
+    'Made with care in Dhaka': 'ঢাকায় যত্নের সাথে তৈরি',
+    Facebook: 'ফেসবুক',
+    Instagram: 'ইনস্টাগ্রাম',
+    YouTube: 'ইউটিউব',
+    LinkedIn: 'লিংকডইন',
+
+    // ───────────── Shared bits ─────────────
+    'Saved to your favourites.': 'আপনার পছন্দের তালিকায় যোগ হয়েছে।',
+    'Removed from your favourites.': 'আপনার পছন্দের তালিকা থেকে সরানো হয়েছে।',
+    'Remove from favourites': 'পছন্দের তালিকা থেকে সরান',
+    'Save to favourites': 'পছন্দের তালিকায় রাখুন',
+    'Hello! I found you on your website and need help finding a property.':
+        'হ্যালো! আপনাদের ওয়েবসাইট দেখে যোগাযোগ করছি, একটি প্রপার্টি খুঁজতে সাহায্য প্রয়োজন।',
+    'Chat with us on WhatsApp': 'হোয়াটসঅ্যাপে আমাদের সাথে চ্যাট করুন',
+    'Chat with us': 'চ্যাট করুন',
+    Pagination: 'পৃষ্ঠা নম্বর',
+    'View all': 'সব দেখুন',
+    'Learn more': 'আরও জানুন',
+    'View details': 'বিস্তারিত দেখুন',
+    'Contact us': 'যোগাযোগ করুন',
+    'Call us': 'কল করুন',
+    WhatsApp: 'হোয়াটসঅ্যাপ',
+    'Send a message': 'বার্তা পাঠান',
+    'Back to home': 'হোমে ফিরে যান',
+    'Loading…': 'লোড হচ্ছে…',
+
+    // ───────────── Search box & filters ─────────────
+    Rent: 'ভাড়া',
+    Buy: 'কিনুন',
+    Location: 'অবস্থান',
+    'All areas': 'সকল এলাকা',
+    'Property type': 'প্রপার্টির ধরন',
+    'Any type': 'যেকোনো ধরন',
+    'Max budget': 'সর্বোচ্চ বাজেট',
+    'No limit': 'সীমা নেই',
+    'Up to {amount}': '{amount} পর্যন্ত',
+    Search: 'খুঁজুন',
+    'Looking to': 'আপনি চান',
+    Any: 'যেকোনো',
+    'Price (৳)': 'মূল্য (৳)',
+    Min: 'সর্বনিম্ন',
+    Max: 'সর্বোচ্চ',
+    Bedrooms: 'বেডরুম',
+    Bathrooms: 'বাথরুম',
+    'Size (sqft)': 'আয়তন (বর্গফুট)',
+    'Reset filters': 'ফিল্টার মুছুন',
+    'Search by title, building or road…': 'শিরোনাম, ভবন বা রাস্তার নাম দিয়ে খুঁজুন…',
+    Filters: 'ফিল্টার',
+    'Sort by': 'সাজান',
+    'Newest first': 'নতুনগুলো আগে',
+    'Price: low to high': 'মূল্য: কম থেকে বেশি',
+    'Price: high to low': 'মূল্য: বেশি থেকে কম',
+    'Largest first': 'বড়গুলো আগে',
+    'No properties found': 'কোনো প্রপার্টি পাওয়া যায়নি',
+    'Showing {from}–{to} of {total} properties':
+        'মোট {total}টি প্রপার্টির মধ্যে {from}–{to} দেখানো হচ্ছে',
+    'No properties match your filters': 'আপনার ফিল্টারের সাথে কোনো প্রপার্টি মেলেনি',
+    'Try removing a filter or searching another area.':
+        'একটি ফিল্টার সরিয়ে দেখুন অথবা অন্য এলাকায় খুঁজুন।',
+    'All Properties': 'সকল প্রপার্টি',
+
+    // ───────────── Property cards & detail page ─────────────
+    Featured: 'বিশেষ',
+    'For Rent': 'ভাড়া',
+    '/day': '/দিন',
+    '/week': '/সপ্তাহ',
+    '/month': '/মাস',
+    '/year': '/বছর',
+    '{count} Beds': '{count} বেড',
+    '{count} Baths': '{count} বাথ',
+    '{size} sqft': '{size} বর্গফুট',
+    'View {count} photos': '{count}টি ছবি দেখুন',
+    'Photo viewer': 'ছবি দেখার জানালা',
+    Close: 'বন্ধ করুন',
+    'Previous photo': 'আগের ছবি',
+    'Next photo': 'পরের ছবি',
+    'Link copied to clipboard': 'লিংক কপি হয়েছে',
+    Breadcrumb: 'পথনির্দেশ',
+    Share: 'শেয়ার করুন',
+    Size: 'আয়তন',
+    Parking: 'পার্কিং',
+    Floor: 'তলা',
+    Views: 'দেখা হয়েছে',
+    'About this property': 'এই প্রপার্টি সম্পর্কে',
+    'Property ID': 'প্রপার্টি আইডি',
+    Building: 'ভবন',
+    Area: 'এলাকা',
+    'Listed on': 'তালিকাভুক্তির তারিখ',
+    'Features & amenities': 'সুবিধাসমূহ',
+    "What's nearby": 'আশেপাশে যা আছে',
+    'Map of {title}': '{title}-এর মানচিত্র',
+    Price: 'মূল্য',
+    'Request details or a visit': 'বিস্তারিত জানতে বা দেখতে অনুরোধ করুন',
+    'You may also like': 'আপনার পছন্দ হতে পারে',
+    'Similar properties': 'একই রকম প্রপার্টি',
+    'Hello! I\'m interested in "{title}" ({url})':
+        'হ্যালো! আমি "{title}" প্রপার্টিটিতে আগ্রহী ({url})',
+
+    // Inquiry form
+    'Hi, I am interested in "{title}". Please contact me with more details.':
+        'হ্যালো, আমি "{title}" প্রপার্টিটিতে আগ্রহী। বিস্তারিত জানাতে অনুগ্রহ করে আমার সাথে যোগাযোগ করুন।',
+    'Your name': 'আপনার নাম',
+    'Phone number': 'ফোন নম্বর',
+    'E-mail address': 'ইমেইল ঠিকানা',
+    'Send inquiry': 'অনুসন্ধান পাঠান',
+
+    // Features (from the database)
+    Wifi: 'ওয়াই-ফাই',
+    'Swimming Pool': 'সুইমিং পুল',
+    Balcony: 'বারান্দা',
+    'Rooftop Garden': 'ছাদ বাগান',
+    '24/7 Security': '২৪/৭ নিরাপত্তা',
+    Gym: 'জিম',
+    'Air Conditioning': 'এয়ার কন্ডিশনিং',
+    Lift: 'লিফট',
+    'Generator Backup': 'জেনারেটর ব্যাকআপ',
+    CCTV: 'সিসিটিভি',
+    'Pets Allowed': 'পোষা প্রাণী রাখা যাবে',
+    'Gas Connection': 'গ্যাস সংযোগ',
+    'Servant Room': 'কাজের লোকের রুম',
+
+    // Areas, city and categories (from the database)
+    Dhaka: 'ঢাকা',
+    Gulshan: 'গুলশান',
+    Banani: 'বনানী',
+    Baridhara: 'বারিধারা',
+    'Bashundhara R/A': 'বসুন্ধরা আ/এ',
+    Dhanmondi: 'ধানমন্ডি',
+    Uttara: 'উত্তরা',
+    'Mirpur DOHS': 'মিরপুর ডিওএইচএস',
+    Badda: 'বাড্ডা',
+    'Aftab Nagar': 'আফতাব নগর',
+    'Properties in Gulshan': 'গুলশানে প্রপার্টি',
+    'Properties in Banani': 'বনানীতে প্রপার্টি',
+    'Properties in Baridhara': 'বারিধারায় প্রপার্টি',
+    'Properties in Bashundhara R/A': 'বসুন্ধরা আ/এ-তে প্রপার্টি',
+    'Properties in Dhanmondi': 'ধানমন্ডিতে প্রপার্টি',
+    'Properties in Uttara': 'উত্তরায় প্রপার্টি',
+    'Properties in Mirpur DOHS': 'মিরপুর ডিওএইচএস-এ প্রপার্টি',
+    'Properties in Badda': 'বাড্ডায় প্রপার্টি',
+    'Properties in Aftab Nagar': 'আফতাব নগরে প্রপার্টি',
+    "Dhaka's premier diplomatic and business district, home to embassies, fine dining and luxury apartments.":
+        'ঢাকার প্রধান কূটনৈতিক ও ব্যবসায়িক এলাকা, যেখানে রয়েছে দূতাবাস, অভিজাত রেস্তোরাঁ ও বিলাসবহুল অ্যাপার্টমেন্ট।',
+    'A vibrant neighbourhood with modern apartments, cafés and easy access to Gulshan and the airport road.':
+        'আধুনিক অ্যাপার্টমেন্ট, ক্যাফে এবং গুলশান ও এয়ারপোর্ট রোডে সহজ যাতায়াতসহ একটি প্রাণবন্ত এলাকা।',
+    'Quiet, green and secure: the diplomatic zone favoured by families and expatriates.':
+        'শান্ত, সবুজ ও নিরাপদ: পরিবার ও প্রবাসীদের পছন্দের কূটনৈতিক এলাকা।',
+    'A planned residential area with wide roads, universities, hospitals and the largest shopping mall nearby.':
+        'প্রশস্ত রাস্তা, বিশ্ববিদ্যালয়, হাসপাতাল এবং কাছেই সবচেয়ে বড় শপিং মলসহ একটি পরিকল্পিত আবাসিক এলাকা।',
+    'A classic residential area around the lake, close to schools, hospitals and restaurants.':
+        'লেকের চারপাশে একটি পুরনো ও জনপ্রিয় আবাসিক এলাকা, স্কুল, হাসপাতাল ও রেস্তোরাঁর কাছে।',
+    'A well-planned suburb near the airport with spacious family apartments.':
+        'বিমানবন্দরের কাছে প্রশস্ত পারিবারিক অ্যাপার্টমেন্টসহ একটি সুপরিকল্পিত উপশহর।',
+    "A secure, well-maintained defence officers' housing area.":
+        'একটি নিরাপদ ও সুরক্ষিত প্রতিরক্ষা কর্মকর্তাদের আবাসিক এলাকা।',
+    'An affordable and fast-growing area next to Gulshan.':
+        'গুলশানের পাশে একটি সাশ্রয়ী ও দ্রুত বেড়ে ওঠা এলাকা।',
+    'A calm residential project with budget-friendly options.':
+        'সাশ্রয়ী বিকল্পসহ একটি শান্ত আবাসিক প্রকল্প।',
+    'Furnished Apartment': 'ফার্নিশড অ্যাপার্টমেন্ট',
+    'Residential Apartment': 'আবাসিক অ্যাপার্টমেন্ট',
+    'Luxury Apartment': 'বিলাসবহুল অ্যাপার্টমেন্ট',
+    'Commercial Space': 'বাণিজ্যিক স্পেস',
+    'Office Space': 'অফিস স্পেস',
+    'Duplex & Penthouse': 'ডুপ্লেক্স ও পেন্টহাউস',
+    'Full Building': 'সম্পূর্ণ ভবন',
+    'Browse verified Furnished Apartment listings in the best neighbourhoods of Dhaka.':
+        'ঢাকার সেরা এলাকাগুলোতে যাচাইকৃত ফার্নিশড অ্যাপার্টমেন্ট দেখুন।',
+    'Browse verified Residential Apartment listings in the best neighbourhoods of Dhaka.':
+        'ঢাকার সেরা এলাকাগুলোতে যাচাইকৃত আবাসিক অ্যাপার্টমেন্ট দেখুন।',
+    'Browse verified Luxury Apartment listings in the best neighbourhoods of Dhaka.':
+        'ঢাকার সেরা এলাকাগুলোতে যাচাইকৃত বিলাসবহুল অ্যাপার্টমেন্ট দেখুন।',
+    'Browse verified Commercial Space listings in the best neighbourhoods of Dhaka.':
+        'ঢাকার সেরা এলাকাগুলোতে যাচাইকৃত বাণিজ্যিক স্পেস দেখুন।',
+    'Browse verified Office Space listings in the best neighbourhoods of Dhaka.':
+        'ঢাকার সেরা এলাকাগুলোতে যাচাইকৃত অফিস স্পেস দেখুন।',
+    'Browse verified Duplex & Penthouse listings in the best neighbourhoods of Dhaka.':
+        'ঢাকার সেরা এলাকাগুলোতে যাচাইকৃত ডুপ্লেক্স ও পেন্টহাউস দেখুন।',
+    'Browse verified Full Building listings in the best neighbourhoods of Dhaka.':
+        'ঢাকার সেরা এলাকাগুলোতে যাচাইকৃত সম্পূর্ণ ভবন দেখুন।',
+
+    // Office address (config/site.php)
+    '137, Nobel House, Shantinagar, Dhaka-1217, Bangladesh':
+        '১৩৭, নোবেল হাউজ, শান্তিনগর, ঢাকা-১২১৭, বাংলাদেশ',
+
+    // ───────────── Home page ─────────────
+    'Find your next home in Dhaka': 'ঢাকায় আপনার নতুন বাড়ি খুঁজুন',
+    '{count}+ verified properties in Dhaka': 'ঢাকায় {count}+ যাচাইকৃত প্রপার্টি',
+    'Find a home that': 'খুঁজে নিন',
+    'fits your life.': 'আপনার মনের মতো বাড়ি।',
+    'Luxury apartments, furnished homes and office spaces in Gulshan, Banani, Baridhara and beyond, all verified by our local experts.':
+        'গুলশান, বনানী, বারিধারা ও আশেপাশের এলাকায় বিলাসবহুল অ্যাপার্টমেন্ট, ফার্নিশড বাড়ি ও অফিস স্পেস, সবই আমাদের স্থানীয় বিশেষজ্ঞদের দ্বারা যাচাইকৃত।',
+    'Areas covered': 'এলাকা',
+    Support: 'সহায়তা',
+    'What we do': 'আমরা যা করি',
+    'Our Services': 'আমাদের সেবাসমূহ',
+    'Beyond rentals, our team supports you from design and construction to marketing.':
+        'ভাড়ার বাইরেও, নকশা ও নির্মাণ থেকে শুরু করে মার্কেটিং পর্যন্ত আমাদের টিম আপনার পাশে আছে।',
+    'What we build': 'আমরা যা নির্মাণ করি',
+    'Our Projects': 'আমাদের প্রকল্পসমূহ',
+    'Residential and commercial developments by Radient Housing Limited across Dhaka.':
+        'ঢাকা জুড়ে Radient Housing Limited-এর আবাসিক ও বাণিজ্যিক প্রকল্প।',
+    Handpicked: 'বাছাইকৃত',
+    'Featured properties': 'বিশেষ প্রপার্টি',
+    'Buy a property': 'প্রপার্টি কিনুন',
+    'Apartments, penthouses and properties for sale across Dhaka, checked by our team.':
+        'ঢাকা জুড়ে বিক্রয়ের জন্য অ্যাপার্টমেন্ট, পেন্টহাউস ও প্রপার্টি, আমাদের টিম দ্বারা যাচাইকৃত।',
+    "Our team's favourite listings this week.":
+        'এই সপ্তাহে আমাদের টিমের পছন্দের প্রপার্টি।',
+    'Bright modern living room': 'উজ্জ্বল আধুনিক বসার ঘর',
+    '10+ yrs': '১০+ বছর',
+    'helping families in Dhaka': 'ঢাকায় পরিবারগুলোর পাশে',
+    'Why choose us': 'কেন আমাদের বেছে নেবেন',
+    'Renting made simple, safe and fast': 'সহজ, নিরাপদ ও দ্রুত ভাড়া',
+    'We combine local knowledge with a modern, transparent process so you can focus on moving in.':
+        'আমরা স্থানীয় অভিজ্ঞতা ও আধুনিক, স্বচ্ছ প্রক্রিয়া একসাথে কাজে লাগাই, যাতে আপনি নিশ্চিন্তে নতুন বাড়িতে উঠতে পারেন।',
+    'Verified listings': 'যাচাইকৃত প্রপার্টি',
+    'Every property is checked by our team before it goes online.':
+        'অনলাইনে প্রকাশের আগে প্রতিটি প্রপার্টি আমাদের টিম যাচাই করে।',
+    'Safe & transparent': 'নিরাপদ ও স্বচ্ছ',
+    'Clear prices, no hidden fees and honest advice at every step.':
+        'স্পষ্ট মূল্য, কোনো লুকানো খরচ নেই এবং প্রতিটি ধাপে সৎ পরামর্শ।',
+    'Fast move-in': 'দ্রুত বসবাস শুরু',
+    'Furnished homes ready to move in, often within the same week.':
+        'ফার্নিশড বাড়ি, প্রায়ই একই সপ্তাহে ওঠার জন্য প্রস্তুত।',
+    '24/7 support': '২৪/৭ সহায়তা',
+    'Talk to a real property expert by phone or WhatsApp any time.':
+        'যেকোনো সময় ফোন বা হোয়াটসঅ্যাপে একজন প্রপার্টি বিশেষজ্ঞের সাথে কথা বলুন।',
+    Locations: 'এলাকাসমূহ',
+    'Explore popular areas': 'জনপ্রিয় এলাকাগুলো ঘুরে দেখুন',
+    "Find properties in Dhaka's most sought-after neighbourhoods.":
+        'ঢাকার সবচেয়ে চাহিদাসম্পন্ন এলাকাগুলোতে প্রপার্টি খুঁজুন।',
+    '{count} properties': '{count}টি প্রপার্টি',
+    'Just listed': 'সদ্য যুক্ত',
+    'Latest properties': 'সর্বশেষ প্রপার্টি',
+    'Need help?': 'সাহায্য প্রয়োজন?',
+    'Talk to a property expert today': 'আজই একজন প্রপার্টি বিশেষজ্ঞের সাথে কথা বলুন',
+    "Tell us what you need and we'll shortlist the best options for you, free of charge. Own a property?":
+        'আপনার প্রয়োজন জানান, আমরা বিনামূল্যে আপনার জন্য সেরা বিকল্পগুলো বাছাই করে দেব। আপনার কি প্রপার্টি আছে?',
+    'Post it on our website': 'আমাদের ওয়েবসাইটে পোস্ট করুন',
+    'and our team will review it.': 'এবং আমাদের টিম তা যাচাই করবে।',
+    'Chat on WhatsApp': 'হোয়াটসঅ্যাপে চ্যাট করুন',
+    'Send us a message': 'আমাদের বার্তা পাঠান',
+    'Trusted & certified': 'বিশ্বস্ত ও স্বীকৃত',
+    'Registered Accountable': 'নিবন্ধিত ও দায়বদ্ধ',
+    Enlisted: 'তালিকাভুক্ত',
+    Member: 'সদস্য',
+    RAJUK: 'রাজউক',
+    REHAB: 'রিহ্যাব',
+    'Capital Development Authority': 'রাজধানী উন্নয়ন কর্তৃপক্ষ',
+    'Real Estate & Housing Association': 'রিয়েল এস্টেট অ্যান্ড হাউজিং অ্যাসোসিয়েশন',
+
+    // ───────────── Services ─────────────
+    'Architectural & Engineering': 'স্থাপত্য ও প্রকৌশল',
+    'Private & Government Construction Consulting':
+        'বেসরকারি ও সরকারি নির্মাণ পরামর্শ',
+    'Home Interior & Design': 'হোম ইন্টেরিয়র ও ডিজাইন',
+    'Construction Material Supply': 'নির্মাণ সামগ্রী সরবরাহ',
+    'Digital Marketing': 'ডিজিটাল মার্কেটিং',
+    'Project Estimate & Profile': 'প্রকল্প প্রাক্কলন ও প্রোফাইল',
+    'Structural & Electrical Design': 'স্ট্রাকচারাল ও ইলেকট্রিক্যাল ডিজাইন',
+    'Service not found': 'সেবাটি পাওয়া যায়নি',
+    'This service page does not exist yet.': 'এই সেবার পৃষ্ঠাটি এখনও তৈরি হয়নি।',
+    'Hello, I would like to know more about your {service} services.':
+        'হ্যালো, আমি আপনাদের {service} সেবা সম্পর্কে আরও জানতে চাই।',
+    'Our services': 'আমাদের সেবা',
+    'Part {number}': 'অংশ {number}',
+    'What we offer': 'আমরা যা দিই',
+    'Our services include': 'আমাদের সেবার মধ্যে রয়েছে',
+    'Planning a project?': 'কোনো প্রকল্পের পরিকল্পনা করছেন?',
+    'Tell us about your land and your ideas. Our team will get back to you with advice and a free first consultation.':
+        'আপনার জমি ও পরিকল্পনার কথা আমাদের জানান। আমাদের টিম পরামর্শ ও বিনামূল্যে প্রথম কনসালটেশনসহ আপনার সাথে যোগাযোগ করবে।',
+
+    // Architectural & Engineering
+    'From the first sketch to the final drawings, our architects and engineers design buildings that are safe, practical and beautiful. We plan every project around your land, your budget and the way you want to live or work.':
+        'প্রথম স্কেচ থেকে চূড়ান্ত নকশা পর্যন্ত, আমাদের স্থপতি ও প্রকৌশলীরা নিরাপদ, কার্যকর ও সুন্দর ভবন ডিজাইন করেন। আপনার জমি, বাজেট এবং আপনি যেভাবে থাকতে বা কাজ করতে চান, তা মাথায় রেখে আমরা প্রতিটি প্রকল্প পরিকল্পনা করি।',
+    'Architectural Planning': 'স্থাপত্য পরিকল্পনা',
+    'We study your land, needs and budget and turn them into a clear building plan that meets RAJUK and local building rules.':
+        'আপনার জমি, প্রয়োজন ও বাজেট বিশ্লেষণ করে আমরা রাজউক ও স্থানীয় ইমারত বিধিমালা মেনে একটি স্পষ্ট ভবন পরিকল্পনা তৈরি করি।',
+    'Residential Building Design': 'আবাসিক ভবন ডিজাইন',
+    'Comfortable, well-lit homes with smart room layouts, good airflow and efficient use of every square foot.':
+        'বুদ্ধিদীপ্ত রুম বিন্যাস, ভালো বায়ু চলাচল এবং প্রতিটি বর্গফুটের সঠিক ব্যবহারসহ আরামদায়ক ও আলো-ঝলমলে বাড়ি।',
+    'Commercial Building Design': 'বাণিজ্যিক ভবন ডিজাইন',
+    'Offices, shops and mixed-use buildings designed for easy movement of people, strong branding and long-term value.':
+        'মানুষের সহজ চলাচল, শক্তিশালী ব্র্যান্ডিং ও দীর্ঘমেয়াদী মূল্যের কথা ভেবে ডিজাইন করা অফিস, দোকান ও মিশ্র ব্যবহারের ভবন।',
+    'Apartment Building Design': 'অ্যাপার্টমেন্ট ভবন ডিজাইন',
+    'Multi-storey apartment buildings with practical unit plans, parking, lifts, stairs and shared spaces planned together.':
+        'কার্যকর ইউনিট প্ল্যান, পার্কিং, লিফট, সিঁড়ি ও সাধারণ জায়গা একসাথে পরিকল্পিত বহুতল অ্যাপার্টমেন্ট ভবন।',
+    'Duplex & Luxury House Design': 'ডুপ্লেক্স ও বিলাসবহুল বাড়ির ডিজাইন',
+    'Elegant duplexes and luxury homes with open living areas, premium finishes and spaces made around your lifestyle.':
+        'খোলামেলা বসার জায়গা, প্রিমিয়াম ফিনিশিং এবং আপনার জীবনধারা অনুযায়ী তৈরি স্পেসসহ রুচিশীল ডুপ্লেক্স ও বিলাসবহুল বাড়ি।',
+    'Landscape Design': 'ল্যান্ডস্কেপ ডিজাইন',
+    'Gardens, rooftops, courtyards and walkways that add greenery, shade and a welcoming look to your property.':
+        'বাগান, ছাদ, উঠান ও হাঁটার পথ, যা আপনার প্রপার্টিতে সবুজ, ছায়া ও আকর্ষণীয় রূপ যোগ করে।',
+    'Elevation Design': 'এলিভেশন ডিজাইন',
+    'Modern, eye-catching front elevations that give your building a strong identity while staying practical to build.':
+        'আধুনিক ও দৃষ্টিনন্দন সম্মুখভাগ, যা নির্মাণে সহজ থেকেও আপনার ভবনকে একটি স্বতন্ত্র পরিচয় দেয়।',
+    '3D Architectural Visualization': 'থ্রিডি স্থাপত্য ভিজ্যুয়ালাইজেশন',
+    'Realistic 3D views and walkthroughs so you can see your building, inside and out, before construction begins.':
+        'বাস্তবসম্মত থ্রিডি ভিউ ও ওয়াকথ্রু, যাতে নির্মাণ শুরুর আগেই আপনি ভবনের ভেতর ও বাইরে দেখতে পারেন।',
+    'Renovation & Remodeling Design': 'সংস্কার ও পুনর্নির্মাণ ডিজাইন',
+    'Fresh designs for existing homes and offices: new layouts, extensions and upgrades that give old spaces new life.':
+        'বিদ্যমান বাড়ি ও অফিসের জন্য নতুন ডিজাইন: নতুন বিন্যাস, সম্প্রসারণ ও আপগ্রেড, যা পুরনো জায়গায় নতুন প্রাণ আনে।',
+    'Master Plan Design': 'মাস্টার প্ল্যান ডিজাইন',
+    'Long-term plans for housing projects and large sites, organising buildings, roads, open spaces and utilities.':
+        'আবাসন প্রকল্প ও বড় জায়গার জন্য দীর্ঘমেয়াদী পরিকল্পনা, যেখানে ভবন, রাস্তা, খোলা জায়গা ও ইউটিলিটি সুবিন্যস্ত করা হয়।',
+    'Site Planning & Layout Design': 'সাইট পরিকল্পনা ও লেআউট ডিজাইন',
+    'The best position for buildings, access roads, parking and green areas on your land, based on a careful site study.':
+        'সতর্ক সাইট সমীক্ষার ভিত্তিতে আপনার জমিতে ভবন, প্রবেশপথ, পার্কিং ও সবুজ এলাকার সর্বোত্তম অবস্থান নির্ধারণ।',
+
+    // Construction consulting
+    'We provide comprehensive Private and Government Construction Consulting services, offering professional solutions for residential, commercial, industrial and public infrastructure development projects. Our expertise includes project planning, feasibility studies, tender and procurement consultancy, cost estimation, BOQ preparation, engineering design coordination, construction supervision, quality control, contract administration and regulatory approval assistance. We are committed to ensuring project efficiency, transparency, quality, safety and cost-effectiveness from project inception to completion.':
+        'আমরা বেসরকারি ও সরকারি নির্মাণ খাতে পূর্ণাঙ্গ পরামর্শ সেবা প্রদান করি, যেখানে আবাসিক, বাণিজ্যিক, শিল্প এবং গণঅবকাঠামো উন্নয়ন প্রকল্পের জন্য পেশাদার সমাধান দেওয়া হয়। আমাদের দক্ষতার মধ্যে রয়েছে প্রকল্প পরিকল্পনা, সম্ভাব্যতা যাচাই, টেন্ডার ও ক্রয় পরামর্শ, ব্যয় প্রাক্কলন, BOQ প্রস্তুতি, প্রকৌশল নকশা সমন্বয়, নির্মাণ তত্ত্বাবধান, মান নিয়ন্ত্রণ, চুক্তি ব্যবস্থাপনা এবং নিয়ন্ত্রক অনুমোদনে সহায়তা। প্রকল্পের শুরু থেকে সমাপ্তি পর্যন্ত দক্ষতা, স্বচ্ছতা, মান, নিরাপত্তা ও ব্যয়-সাশ্রয় নিশ্চিত করতে আমরা প্রতিশ্রুতিবদ্ধ।',
+    'Private Construction Consultancy': 'বেসরকারি নির্মাণ পরামর্শ',
+    'Residential Construction Consultancy': 'আবাসিক নির্মাণ পরামর্শ',
+    'Commercial Building Consultancy': 'বাণিজ্যিক ভবন পরামর্শ',
+    'Apartment Project Consultancy': 'অ্যাপার্টমেন্ট প্রকল্প পরামর্শ',
+    'Industrial Construction Consultancy': 'শিল্প নির্মাণ পরামর্শ',
+    'Office & Corporate Building Consultancy': 'অফিস ও কর্পোরেট ভবন পরামর্শ',
+    'Shopping Mall & Market Consultancy': 'শপিং মল ও মার্কেট পরামর্শ',
+    'Hospital & Healthcare Project Consultancy': 'হাসপাতাল ও স্বাস্থ্যসেবা প্রকল্প পরামর্শ',
+    'Educational Institution Consultancy': 'শিক্ষাপ্রতিষ্ঠান পরামর্শ',
+    'Warehouse & Factory Consultancy': 'গুদাম ও কারখানা পরামর্শ',
+    'Government Construction Consultancy': 'সরকারি নির্মাণ পরামর্শ',
+    'Government Building Project Consultancy': 'সরকারি ভবন প্রকল্প পরামর্শ',
+    'Public Infrastructure Consultancy': 'গণঅবকাঠামো পরামর্শ',
+    'Road & Highway Project Consultancy': 'সড়ক ও মহাসড়ক প্রকল্প পরামর্শ',
+    'Bridge & Culvert Project Consultancy': 'সেতু ও কালভার্ট প্রকল্প পরামর্শ',
+    'Government Housing Project Consultancy': 'সরকারি আবাসন প্রকল্প পরামর্শ',
+    'School & College Construction Consultancy': 'স্কুল ও কলেজ নির্মাণ পরামর্শ',
+    'Hospital & Medical College Project Consultancy':
+        'হাসপাতাল ও মেডিকেল কলেজ প্রকল্প পরামর্শ',
+    'Public Utility Project Consultancy': 'জনসেবামূলক ইউটিলিটি প্রকল্প পরামর্শ',
+    'Drainage & Sewerage Project Consultancy': 'ড্রেনেজ ও পয়ঃনিষ্কাশন প্রকল্প পরামর্শ',
+    'Municipal Development Consultancy': 'পৌর উন্নয়ন পরামর্শ',
+
+    // Home interior & design
+    'We design interiors that feel like home: comfortable, practical and beautiful. From a single room to a complete apartment, our designers plan the layout, colours, lighting, furniture and finishing details around your taste, your space and your budget.':
+        'আমরা এমন ইন্টেরিয়র ডিজাইন করি যা সত্যিকারের ঘরের অনুভূতি দেয়: আরামদায়ক, কার্যকর ও সুন্দর। একটি রুম থেকে পুরো অ্যাপার্টমেন্ট পর্যন্ত, আমাদের ডিজাইনাররা আপনার রুচি, জায়গা ও বাজেট অনুযায়ী বিন্যাস, রং, আলো, আসবাব ও ফিনিশিং পরিকল্পনা করেন।',
+    'Living Room Interior Design': 'বসার ঘরের ইন্টেরিয়র ডিজাইন',
+    'Welcoming living rooms with smart furniture layouts, comfortable seating and a style that suits how your family relaxes and entertains.':
+        'বুদ্ধিদীপ্ত আসবাব বিন্যাস, আরামদায়ক বসার ব্যবস্থা এবং আপনার পরিবারের অবসর ও আতিথেয়তার সাথে মানানসই স্টাইলের বসার ঘর।',
+    'Bedroom Interior Design': 'বেডরুম ইন্টেরিয়র ডিজাইন',
+    'Calm, restful bedrooms with built-in wardrobes, good storage, soft lighting and colours that help you unwind.':
+        'বিল্ট-ইন ওয়ার্ডরোব, পর্যাপ্ত স্টোরেজ, নরম আলো ও প্রশান্তিদায়ক রঙে সাজানো শান্ত ও আরামদায়ক বেডরুম।',
+    'Kitchen Interior Design': 'কিচেন ইন্টেরিয়র ডিজাইন',
+    'Modern, easy-to-clean kitchens with efficient cabinet layouts, durable countertops and plenty of storage.':
+        'কার্যকর কেবিনেট বিন্যাস, টেকসই কাউন্টারটপ ও প্রচুর স্টোরেজসহ আধুনিক ও সহজে পরিষ্কারযোগ্য রান্নাঘর।',
+    'Dining Room Interior Design': 'ডাইনিং রুম ইন্টেরিয়র ডিজাইন',
+    'Dining spaces sized for your family and guests, with the right table, lighting and decor for everyday meals and special occasions.':
+        'আপনার পরিবার ও অতিথিদের উপযোগী ডাইনিং স্পেস, প্রতিদিনের খাবার ও বিশেষ উপলক্ষের জন্য মানানসই টেবিল, আলো ও সাজসজ্জাসহ।',
+    'Bathroom & Washroom Interior Design': 'বাথরুম ও ওয়াশরুম ইন্টেরিয়র ডিজাইন',
+    'Clean, functional bathrooms with quality fittings, waterproof finishes, smart storage and a fresh, modern look.':
+        'মানসম্মত ফিটিংস, ওয়াটারপ্রুফ ফিনিশিং, বুদ্ধিদীপ্ত স্টোরেজ ও আধুনিক চেহারার পরিচ্ছন্ন ও কার্যকর বাথরুম।',
+    'Ceiling & Lighting Design': 'সিলিং ও লাইটিং ডিজাইন',
+    'False ceilings, cove lighting and light fittings planned together to create the right mood in every room.':
+        'প্রতিটি রুমে সঠিক পরিবেশ তৈরি করতে ফলস সিলিং, কোভ লাইটিং ও লাইট ফিটিংস একসাথে পরিকল্পনা।',
+    'Wall & Floor Decoration': 'দেয়াল ও মেঝে সাজসজ্জা',
+    'Paint, wallpaper, wall panels, tiles and flooring chosen to match your style and stand up to daily use.':
+        'আপনার রুচির সাথে মানানসই ও প্রতিদিনের ব্যবহারে টেকসই রং, ওয়ালপেপার, ওয়াল প্যানেল, টাইলস ও ফ্লোরিং।',
+    'Custom Furniture Design': 'কাস্টম আসবাব ডিজাইন',
+    'Furniture made to measure for your space, from TV units and wardrobes to sofas, beds and study tables.':
+        'আপনার জায়গার মাপে তৈরি আসবাব: টিভি ইউনিট ও ওয়ার্ডরোব থেকে সোফা, খাট ও পড়ার টেবিল পর্যন্ত।',
+    'Full Home Interior Design': 'সম্পূর্ণ বাড়ির ইন্টেরিয়র ডিজাইন',
+    'A complete, coordinated design for your whole home, handled by one team from concept to handover.':
+        'ধারণা থেকে হস্তান্তর পর্যন্ত একটি টিমের তত্ত্বাবধানে পুরো বাড়ির জন্য সমন্বিত ও পূর্ণাঙ্গ ডিজাইন।',
+    '3D Interior Visualization & Design': 'থ্রিডি ইন্টেরিয়র ভিজ্যুয়ালাইজেশন ও ডিজাইন',
+    'Realistic 3D views of your rooms so you can see colours, furniture and lighting before any work starts.':
+        'আপনার রুমের বাস্তবসম্মত থ্রিডি ভিউ, যাতে কাজ শুরুর আগেই রং, আসবাব ও আলো দেখে নিতে পারেন।',
+    'Home Decoration & Accessories': 'গৃহসজ্জা ও অ্যাক্সেসরিজ',
+    'Curtains, rugs, artwork, plants and accessories that add the finishing touch and personality to your home.':
+        'পর্দা, কার্পেট, শিল্পকর্ম, গাছ ও অ্যাক্সেসরিজ, যা আপনার বাড়িতে শেষ ছোঁয়া ও স্বকীয়তা যোগ করে।',
+    'Interior Renovation & Remodeling': 'ইন্টেরিয়র সংস্কার ও পুনর্নির্মাণ',
+    'Give an older home a fresh new look with updated layouts, finishes, fittings and furniture.':
+        'হালনাগাদ বিন্যাস, ফিনিশিং, ফিটিংস ও আসবাব দিয়ে পুরনো বাড়িকে দিন নতুন রূপ।',
+
+    // Construction material supply
+    'We supply quality construction materials for homes, apartments, commercial buildings and public projects. From cement and steel to finishing materials and machinery, we source from trusted brands and manufacturers and deliver to your site on time, at fair prices.':
+        'বাড়ি, অ্যাপার্টমেন্ট, বাণিজ্যিক ভবন ও সরকারি প্রকল্পের জন্য আমরা মানসম্মত নির্মাণ সামগ্রী সরবরাহ করি। সিমেন্ট ও রড থেকে শুরু করে ফিনিশিং সামগ্রী ও যন্ত্রপাতি পর্যন্ত, বিশ্বস্ত ব্র্যান্ড ও প্রস্তুতকারকের কাছ থেকে সংগ্রহ করে ন্যায্য মূল্যে সময়মতো আপনার সাইটে পৌঁছে দিই।',
+    'Cement Supply': 'সিমেন্ট সরবরাহ',
+    'Quality cement from trusted brands for foundations, structures, plastering and finishing work.':
+        'ভিত্তি, কাঠামো, প্লাস্টার ও ফিনিশিং কাজের জন্য বিশ্বস্ত ব্র্যান্ডের মানসম্মত সিমেন্ট।',
+    'Steel & Rod Supply': 'স্টিল ও রড সরবরাহ',
+    'Deformed bars and structural steel of the right grade and size, as specified in your structural design.':
+        'আপনার স্ট্রাকচারাল ডিজাইন অনুযায়ী সঠিক গ্রেড ও মাপের রড ও স্ট্রাকচারাল স্টিল।',
+    'Sand, Stone & Aggregate Supply': 'বালু, পাথর ও অ্যাগ্রিগেট সরবরাহ',
+    'Sylhet sand, local sand, stone chips and other aggregates, screened and delivered in the quantity you need.':
+        'সিলেট বালু, লোকাল বালু, পাথরের চিপস ও অন্যান্য অ্যাগ্রিগেট, ছেঁকে প্রয়োজনীয় পরিমাণে সরবরাহ।',
+    'Brick & Block Supply': 'ইট ও ব্লক সরবরাহ',
+    'First-class bricks, concrete blocks and hollow blocks for strong, well-finished walls.':
+        'মজবুত ও সুন্দর দেয়ালের জন্য প্রথম শ্রেণির ইট, কংক্রিট ব্লক ও হলো ব্লক।',
+    'Plumbing & Sanitary Materials Supply': 'প্লাম্বিং ও স্যানিটারি সামগ্রী সরবরাহ',
+    'Pipes, fittings, valves, water tanks and sanitary fixtures for kitchens, bathrooms and the whole building.':
+        'রান্নাঘর, বাথরুম ও পুরো ভবনের জন্য পাইপ, ফিটিংস, ভালভ, পানির ট্যাংক ও স্যানিটারি ফিক্সচার।',
+    'Electrical Materials Supply': 'ইলেকট্রিক্যাল সামগ্রী সরবরাহ',
+    'Cables, wires, switches, sockets, distribution boards and light fittings from reliable brands.':
+        'নির্ভরযোগ্য ব্র্যান্ডের ক্যাবল, তার, সুইচ, সকেট, ডিস্ট্রিবিউশন বোর্ড ও লাইট ফিটিংস।',
+    'Tiles, Marble & Flooring Materials Supply':
+        'টাইলস, মার্বেল ও ফ্লোরিং সামগ্রী সরবরাহ',
+    'Floor and wall tiles, marble, granite and other flooring materials in a wide range of styles.':
+        'বিভিন্ন ডিজাইনের ফ্লোর ও ওয়াল টাইলস, মার্বেল, গ্রানাইট ও অন্যান্য ফ্লোরিং সামগ্রী।',
+    'Paint, Putty & Chemical Materials Supply': 'রং, পুটি ও কেমিক্যাল সামগ্রী সরবরাহ',
+    'Interior and exterior paint, putty, primers, waterproofing and other construction chemicals.':
+        'ভেতর ও বাইরের রং, পুটি, প্রাইমার, ওয়াটারপ্রুফিং ও অন্যান্য নির্মাণ কেমিক্যাল।',
+    'Glass, Aluminum & Door-Window Materials Supply':
+        'গ্লাস, অ্যালুমিনিয়াম ও দরজা-জানালা সামগ্রী সরবরাহ',
+    'Glass, aluminium sections, thai aluminium frames, doors, windows and their fittings.':
+        'গ্লাস, অ্যালুমিনিয়াম সেকশন, থাই অ্যালুমিনিয়াম ফ্রেম, দরজা, জানালা ও এগুলোর ফিটিংস।',
+    'Interior & Decoration Materials Supply': 'ইন্টেরিয়র ও সাজসজ্জা সামগ্রী সরবরাহ',
+    'Boards, laminates, wall panels, wallpaper and decorative materials for modern interiors.':
+        'আধুনিক ইন্টেরিয়রের জন্য বোর্ড, ল্যামিনেট, ওয়াল প্যানেল, ওয়ালপেপার ও সাজসজ্জার সামগ্রী।',
+    'Roofing & Ceiling Materials Supply': 'ছাদ ও সিলিং সামগ্রী সরবরাহ',
+    'Roofing sheets, false ceiling boards, gypsum and insulation materials for roofs and ceilings.':
+        'ছাদ ও সিলিংয়ের জন্য রুফিং শিট, ফলস সিলিং বোর্ড, জিপসাম ও ইনসুলেশন সামগ্রী।',
+    'Construction Hardware & Accessories Supply':
+        'নির্মাণ হার্ডওয়্যার ও অ্যাক্সেসরিজ সরবরাহ',
+    'Nails, bolts, binding wire, tools, locks, hinges and all the small items every site needs.':
+        'পেরেক, বোল্ট, বাইন্ডিং তার, যন্ত্রপাতি, তালা, কব্জা এবং প্রতিটি সাইটের প্রয়োজনীয় সব ছোট সামগ্রী।',
+    'Ready-Mix Concrete & Precast Materials Supply':
+        'রেডি-মিক্স কংক্রিট ও প্রিকাস্ট সামগ্রী সরবরাহ',
+    'Ready-mix concrete and precast items such as pipes, slabs and kerbs for faster, consistent work.':
+        'দ্রুত ও একই মানের কাজের জন্য রেডি-মিক্স কংক্রিট এবং পাইপ, স্ল্যাব ও কার্বের মতো প্রিকাস্ট সামগ্রী।',
+    'Fire Safety & HVAC Materials Supply': 'অগ্নি নিরাপত্তা ও এইচভিএসি সামগ্রী সরবরাহ',
+    'Fire extinguishers, alarms, sprinkler materials and air-conditioning and ventilation supplies.':
+        'অগ্নিনির্বাপক যন্ত্র, অ্যালার্ম, স্প্রিংকলার সামগ্রী এবং এয়ার কন্ডিশনিং ও ভেন্টিলেশনের সরঞ্জাম।',
+    'Construction Equipment & Machinery Supply':
+        'নির্মাণ যন্ত্রপাতি ও মেশিনারি সরবরাহ',
+    'Mixers, vibrators, scaffolding, lifting equipment and other machinery for sale or rent.':
+        'মিক্সার, ভাইব্রেটর, স্ক্যাফোল্ডিং, উত্তোলন যন্ত্র ও অন্যান্য মেশিনারি, বিক্রয় বা ভাড়ায়।',
+    'Material Procurement, Transportation & Delivery':
+        'সামগ্রী ক্রয়, পরিবহন ও ডেলিভারি',
+    'We source, compare, buy and transport materials for you, and deliver them to your site on schedule.':
+        'আমরা আপনার হয়ে সামগ্রী খুঁজে, তুলনা করে, কিনে ও পরিবহন করে নির্ধারিত সময়ে আপনার সাইটে পৌঁছে দিই।',
+
+    // ───────────── Business products ─────────────
+    'Our Business Products': 'আমাদের ব্যবসায়িক সেবাসমূহ',
+    'Land and flat solutions for owners, buyers and investors in and around Dhaka.':
+        'ঢাকা ও আশেপাশে জমির মালিক, ক্রেতা ও বিনিয়োগকারীদের জন্য জমি ও ফ্ল্যাট সংক্রান্ত সমাধান।',
+    'Hello, I would like to know more about {service}.':
+        'হ্যালো, আমি {service} সম্পর্কে আরও জানতে চাই।',
+    'Interested in {service}?': '{service}-এ আগ্রহী?',
+    'Tell us what you need. Our team will get back to you with advice and the next steps.':
+        'আপনার প্রয়োজন আমাদের জানান। আমাদের টিম পরামর্শ ও পরবর্তী ধাপসহ আপনার সাথে যোগাযোগ করবে।',
+    'How we help you': 'আমরা যেভাবে সাহায্য করি',
+
+    // Joint venture land development
+    'Joint Venture Land Development': 'জয়েন্ট ভেঞ্চার ভূমি উন্নয়ন',
+    'Partner with us to build on your land and receive a share of the finished apartments.':
+        'আমাদের সাথে যৌথভাবে আপনার জমিতে ভবন নির্মাণ করুন এবং তৈরি অ্যাপার্টমেন্টের অংশ বুঝে নিন।',
+    'Own land in Dhaka but not the time or budget to build? In a joint venture, you provide the land and we design, get approvals for and construct a modern building on it. When it is finished, you receive your agreed share of the apartments or commercial space, without spending on construction.':
+        'ঢাকায় জমি আছে, কিন্তু ভবন নির্মাণের সময় বা বাজেট নেই? জয়েন্ট ভেঞ্চারে আপনি জমি দেন, আর আমরা সেখানে একটি আধুনিক ভবনের নকশা, অনুমোদন ও নির্মাণ করি। নির্মাণ শেষে নির্মাণ খরচ ছাড়াই আপনি চুক্তি অনুযায়ী অ্যাপার্টমেন্ট বা বাণিজ্যিক স্পেসের অংশ পান।',
+    'Free land assessment': 'বিনামূল্যে জমি মূল্যায়ন',
+    'We visit your land and check its size, road access, papers and building rules to see what can be built there.':
+        'আমরা আপনার জমি সরেজমিনে দেখে এর আয়তন, রাস্তার সুবিধা, কাগজপত্র ও ইমারত বিধিমালা যাচাই করি, যাতে বোঝা যায় সেখানে কী নির্মাণ করা সম্ভব।',
+    'Fair sharing agreement': 'ন্যায্য ভাগাভাগির চুক্তি',
+    'A clear, written agreement on your share of the apartments or space, and any signing money, agreed with you in advance.':
+        'অ্যাপার্টমেন্ট বা স্পেসে আপনার অংশ এবং সাইনিং মানি (যদি থাকে) নিয়ে আগে থেকেই আপনার সাথে স্পষ্ট লিখিত চুক্তি।',
+    'Legal documentation': 'আইনি কাগজপত্র',
+    'Registered joint venture agreement and power of attorney, prepared with experienced legal advisers.':
+        'অভিজ্ঞ আইন উপদেষ্টাদের মাধ্যমে প্রস্তুতকৃত রেজিস্টার্ড জয়েন্ট ভেঞ্চার চুক্তি ও পাওয়ার অব অ্যাটর্নি।',
+    'Design & approvals': 'নকশা ও অনুমোদন',
+    'Our team prepares the architectural and structural design and handles RAJUK and other approvals.':
+        'আমাদের টিম স্থাপত্য ও স্ট্রাকচারাল নকশা তৈরি করে এবং রাজউকসহ অন্যান্য অনুমোদনের কাজ সম্পন্ন করে।',
+    'Quality construction': 'মানসম্মত নির্মাণ',
+    'Construction with quality materials under engineer supervision, with regular progress updates for you.':
+        'প্রকৌশলীর তত্ত্বাবধানে মানসম্মত সামগ্রী দিয়ে নির্মাণ, এবং নিয়মিত অগ্রগতির তথ্য আপনাকে জানানো।',
+    'On-time handover': 'সময়মতো হস্তান্তর',
+    'Your apartments are handed over as agreed, with utility connections ready to move in or rent out.':
+        'চুক্তি অনুযায়ী আপনার অ্যাপার্টমেন্ট হস্তান্তর করা হয়, ইউটিলিটি সংযোগসহ বসবাস বা ভাড়া দেওয়ার উপযোগী অবস্থায়।',
+
+    // Land buy & sell
+    'Land Buy & Sell': 'জমি ক্রয়-বিক্রয়',
+    'Buy or sell land safely, with verified papers and support until registration.':
+        'যাচাইকৃত কাগজপত্র ও রেজিস্ট্রেশন পর্যন্ত সহায়তাসহ নিরাপদে জমি কিনুন বা বিক্রি করুন।',
+    'Buying or selling land in Bangladesh needs care. We help buyers find the right plot and help owners sell at a fair price, with every document checked and the whole process handled transparently from first visit to registration.':
+        'বাংলাদেশে জমি কেনা-বেচায় সতর্কতা প্রয়োজন। আমরা ক্রেতাদের সঠিক প্লট খুঁজে পেতে এবং মালিকদের ন্যায্য মূল্যে বিক্রি করতে সাহায্য করি, প্রতিটি কাগজ যাচাই করে এবং প্রথম পরিদর্শন থেকে রেজিস্ট্রেশন পর্যন্ত পুরো প্রক্রিয়া স্বচ্ছভাবে সম্পন্ন করে।',
+    'Verified land listings': 'যাচাইকৃত জমির তালিকা',
+    'Residential and commercial plots in and around Dhaka, visited and checked by our team.':
+        'ঢাকা ও আশেপাশে আবাসিক ও বাণিজ্যিক প্লট, আমাদের টিম সরেজমিনে দেখে যাচাই করেছে।',
+    'Document & ownership check': 'কাগজপত্র ও মালিকানা যাচাই',
+    'We check the deed, khatian, porcha, mutation and land tax records so you know the land is clean.':
+        'দলিল, খতিয়ান, পর্চা, নামজারি ও খাজনার রেকর্ড আমরা যাচাই করি, যাতে আপনি নিশ্চিত হন জমিটি নিষ্কণ্টক।',
+    'Fair price guidance': 'ন্যায্য মূল্যের পরামর্শ',
+    'Advice on the market value of the land based on location, size, road access and recent sales.':
+        'অবস্থান, আয়তন, রাস্তার সুবিধা ও সাম্প্রতিক বিক্রয়ের ভিত্তিতে জমির বাজারমূল্য সম্পর্কে পরামর্শ।',
+    'Marketing for sellers': 'বিক্রেতাদের জন্য মার্কেটিং',
+    'We present your land to genuine buyers through our website, network and marketing.':
+        'আমাদের ওয়েবসাইট, নেটওয়ার্ক ও মার্কেটিংয়ের মাধ্যমে আপনার জমি প্রকৃত ক্রেতাদের সামনে তুলে ধরি।',
+    'Negotiation & deal support': 'দরদাম ও চুক্তিতে সহায়তা',
+    'We help both sides agree on price, payment terms and timeline in a clear, written way.':
+        'মূল্য, পরিশোধের শর্ত ও সময়সীমা নিয়ে উভয় পক্ষকে স্পষ্ট লিখিত সমঝোতায় পৌঁছাতে সাহায্য করি।',
+    'Registration & mutation': 'রেজিস্ট্রেশন ও নামজারি',
+    'Support with deed registration at the sub-registry office and mutation in the new owner’s name.':
+        'সাব-রেজিস্ট্রি অফিসে দলিল রেজিস্ট্রেশন এবং নতুন মালিকের নামে নামজারিতে সহায়তা।',
+
+    // Land share sell
+    'Land Share Sell': 'জমির শেয়ার বিক্রয়',
+    'Own a share of land in a good location with a smaller budget.':
+        'কম বাজেটে ভালো লোকেশনে জমির একটি অংশের মালিক হোন।',
+    'Buying a full plot in Dhaka is out of reach for many families. With a land share, you buy a defined portion of a larger plot together with other owners, so you can own land in a good location with a smaller budget and benefit as its value grows.':
+        'ঢাকায় পুরো একটি প্লট কেনা অনেক পরিবারের সাধ্যের বাইরে। জমির শেয়ারে আপনি অন্য মালিকদের সাথে মিলে একটি বড় প্লটের নির্দিষ্ট অংশ কেনেন, ফলে কম বাজেটে ভালো লোকেশনে জমির মালিক হতে পারেন এবং জমির মূল্য বাড়ার সুফল পান।',
+    'Smaller budget, real ownership': 'কম বাজেট, প্রকৃত মালিকানা',
+    'Buy only the share you can afford, while owning a real part of land in a good area.':
+        'সামর্থ্য অনুযায়ী শুধু আপনার অংশটুকু কিনুন, আর ভালো এলাকায় জমির প্রকৃত অংশের মালিক হোন।',
+    'Registered share documents': 'রেজিস্টার্ড শেয়ারের কাগজপত্র',
+    'Your share is clearly written in a registered deed, so your ownership is legally protected.':
+        'রেজিস্টার্ড দলিলে আপনার অংশ স্পষ্টভাবে লেখা থাকে, তাই আপনার মালিকানা আইনগতভাবে সুরক্ষিত।',
+    'Verified land': 'যাচাইকৃত জমি',
+    'Every plot offered in shares is checked for clean ownership papers and access before sale.':
+        'শেয়ারে বিক্রি হওয়া প্রতিটি প্লটের মালিকানার কাগজপত্র ও যাতায়াত সুবিধা বিক্রির আগে যাচাই করা হয়।',
+    'Transparent information': 'স্বচ্ছ তথ্য',
+    'Clear details on the plot size, number of shares, price per share and other owners.':
+        'প্লটের আয়তন, শেয়ারের সংখ্যা, প্রতি শেয়ারের মূল্য ও অন্য মালিকদের সম্পর্কে স্পষ্ট তথ্য।',
+    'Future development': 'ভবিষ্যৎ উন্নয়ন',
+    'Share owners can later develop the land together, for example through a joint venture building.':
+        'শেয়ার মালিকরা পরবর্তীতে একসাথে জমিটি উন্নয়ন করতে পারেন, যেমন জয়েন্ট ভেঞ্চারে ভবন নির্মাণের মাধ্যমে।',
+    'Resale support': 'পুনঃবিক্রয়ে সহায়তা',
+    'If you want to sell your share later, we help you find a buyer and complete the transfer.':
+        'পরে আপনার শেয়ার বিক্রি করতে চাইলে আমরা ক্রেতা খুঁজে দিতে ও হস্তান্তর সম্পন্ন করতে সাহায্য করি।',
+
+    // Secondary flat buy & sell
+    'Secondary Flat Buy & Sell': 'সেকেন্ডারি ফ্ল্যাট ক্রয়-বিক্রয়',
+    'Buy or sell a ready, used apartment with valuation and full paperwork support.':
+        'মূল্যায়ন ও পূর্ণ কাগজপত্র সহায়তাসহ রেডি (পুরাতন) অ্যাপার্টমেন্ট কিনুন বা বিক্রি করুন।',
+    'Looking for a ready flat you can move into now, or want to sell your existing apartment? We handle secondary (resale) flats from start to finish: valuation, finding the right buyer or flat, checking documents and completing the registration.':
+        'এখনই ওঠার মতো রেডি ফ্ল্যাট খুঁজছেন, নাকি আপনার বর্তমান অ্যাপার্টমেন্ট বিক্রি করতে চান? সেকেন্ডারি (পুনঃবিক্রয়) ফ্ল্যাটের পুরো কাজ আমরা শুরু থেকে শেষ পর্যন্ত করি: মূল্যায়ন, সঠিক ক্রেতা বা ফ্ল্যাট খোঁজা, কাগজপত্র যাচাই এবং রেজিস্ট্রেশন সম্পন্ন করা।',
+    'Flat valuation': 'ফ্ল্যাটের মূল্যায়ন',
+    'A realistic price for the flat based on location, size, building age, condition and recent sales.':
+        'অবস্থান, আয়তন, ভবনের বয়স, অবস্থা ও সাম্প্রতিক বিক্রয়ের ভিত্তিতে ফ্ল্যাটের বাস্তবসম্মত মূল্য।',
+    'Verified flat listings': 'যাচাইকৃত ফ্ল্যাটের তালিকা',
+    'Ready apartments across Dhaka, visited and checked by our team before we show them to you.':
+        'ঢাকা জুড়ে রেডি অ্যাপার্টমেন্ট, আপনাকে দেখানোর আগে আমাদের টিম সরেজমিনে দেখে যাচাই করে।',
+    'Legal & document check': 'আইনি ও কাগজপত্র যাচাই',
+    'We check the deed, mutation, building approval, utility bills and service charge dues.':
+        'দলিল, নামজারি, ভবনের অনুমোদন, ইউটিলিটি বিল এবং সার্ভিস চার্জের বকেয়া আমরা যাচাই করি।',
+    'Buyer search & marketing': 'ক্রেতা খোঁজা ও মার্কেটিং',
+    'For sellers: photos, listing on our website and promotion to genuine, interested buyers.':
+        'বিক্রেতাদের জন্য: ছবি তোলা, আমাদের ওয়েবসাইটে তালিকাভুক্তি এবং প্রকৃত আগ্রহী ক্রেতাদের কাছে প্রচার।',
+    'We help agree the price, payment schedule and handover date, and put it all in writing.':
+        'মূল্য, পরিশোধের সময়সূচি ও হস্তান্তরের তারিখ নির্ধারণে সাহায্য করি এবং সবকিছু লিখিত আকারে রাখি।',
+    'Registration & handover': 'রেজিস্ট্রেশন ও হস্তান্তর',
+    'Support with deed registration, transfer of utilities and handing over the keys.':
+        'দলিল রেজিস্ট্রেশন, ইউটিলিটি হস্তান্তর ও চাবি বুঝিয়ে দেওয়ায় সহায়তা।',
+
+    // ───────────── Projects ─────────────
+    'Our projects': 'আমাদের প্রকল্প',
+    '{status} projects': '{status} প্রকল্প',
+    '{status} project': '{status} প্রকল্প',
+    'No projects to show here yet.': 'এখানে দেখানোর মতো কোনো প্রকল্প এখনও নেই।',
+    'Interested in one of our projects?': 'আমাদের কোনো প্রকল্পে আগ্রহী?',
+    'Project not found': 'প্রকল্পটি পাওয়া যায়নি',
+    'This project does not exist or has been removed.':
+        'এই প্রকল্পটির অস্তিত্ব নেই অথবা সরিয়ে ফেলা হয়েছে।',
+    'See all projects': 'সকল প্রকল্প দেখুন',
+    'All projects': 'সকল প্রকল্প',
+    'Hello, I am interested in the {project} project.':
+        'হ্যালো, আমি {project} প্রকল্পটিতে আগ্রহী।',
+    'Radient Housing project': 'Radient Housing-এর প্রকল্প',
+    'Interested in {project}?': '{project}-এ আগ্রহী?',
+    'Talk to our team about prices, floor plans and booking.':
+        'মূল্য, ফ্লোর প্ল্যান ও বুকিং সম্পর্কে আমাদের টিমের সাথে কথা বলুন।',
+    'About the project': 'প্রকল্প সম্পর্কে',
+    'Land area': 'জমির পরিমাণ',
+    Floors: 'তলা',
+    'Apartment size': 'অ্যাপার্টমেন্টের আয়তন',
+    'Project type': 'প্রকল্পের ধরন',
+    Residential: 'আবাসিক',
+    'Block-N (Ext), Bashundhara R/A, Dhaka': 'ব্লক-এন (এক্সটেনশন), বসুন্ধরা আ/এ, ঢাকা',
+    '30 Katha': '৩০ কাঠা',
+    'B+G+15': 'বি+জি+১৫',
+    '2500 sft': '২৫০০ বর্গফুট',
+    'Project name to be added': 'প্রকল্পের নাম যোগ করা হবে',
+    'Add a short description of this ongoing project here.':
+        'এই চলমান প্রকল্পের একটি সংক্ষিপ্ত বিবরণ এখানে যোগ করুন।',
+    'Add a short description of this completed project here.':
+        'এই সম্পন্ন প্রকল্পের একটি সংক্ষিপ্ত বিবরণ এখানে যোগ করুন।',
+
+    // ───────────── About ─────────────
+    'Your trusted partner for property in Dhaka':
+        'ঢাকায় প্রপার্টির জন্য আপনার বিশ্বস্ত সঙ্গী',
+    'We help families, expatriates and companies find the right place to live and work. Whether you want to rent, buy or list a property, our local team makes the process transparent and stress-free across Gulshan, Banani, Baridhara and nearby areas.':
+        'আমরা পরিবার, প্রবাসী ও প্রতিষ্ঠানকে থাকা ও কাজের সঠিক জায়গা খুঁজে পেতে সাহায্য করি। আপনি ভাড়া নিতে, কিনতে বা প্রপার্টি তালিকাভুক্ত করতে চান, গুলশান, বনানী, বারিধারা ও আশেপাশের এলাকায় আমাদের স্থানীয় টিম পুরো প্রক্রিয়াটি স্বচ্ছ ও চাপমুক্ত করে তোলে।',
+    'Browse properties': 'প্রপার্টি দেখুন',
+    'What we stand for': 'আমাদের মূল্যবোধ',
+    'Verified properties': 'যাচাইকৃত প্রপার্টি',
+    'We visit and check every listing so what you see is what you get.':
+        'আমরা প্রতিটি প্রপার্টি সরেজমিনে দেখে যাচাই করি, তাই আপনি যা দেখেন তা-ই পান।',
+    'Honest advice': 'সৎ পরামর্শ',
+    'Clear prices, fair agreements and no hidden charges, ever.':
+        'স্পষ্ট মূল্য, ন্যায্য চুক্তি এবং কখনোই কোনো লুকানো খরচ নেই।',
+    'Easy lease terms': 'সহজ ভাড়ার শর্ত',
+    'Flexible contracts for families, expatriates and companies.':
+        'পরিবার, প্রবাসী ও প্রতিষ্ঠানের জন্য নমনীয় চুক্তি।',
+    'Free listing': 'বিনামূল্যে তালিকাভুক্তি',
+    'Property owners can list with us at no upfront cost.':
+        'প্রপার্টির মালিকরা কোনো অগ্রিম খরচ ছাড়াই আমাদের কাছে তালিকাভুক্ত করতে পারেন।',
+
+    // Our Story
+    'Building homes, and trust, in Dhaka': 'ঢাকায় বাড়ি গড়ি, আস্থাও গড়ি',
+    'Radient Housing Limited is a property and construction company based in Shantinagar, Dhaka. We help people rent, buy, design and build, with one local team that stays with you at every step.':
+        'Radient Housing Limited ঢাকার শান্তিনগরে অবস্থিত একটি প্রপার্টি ও নির্মাণ প্রতিষ্ঠান। ভাড়া, কেনা, ডিজাইন ও নির্মাণে আমরা মানুষকে সাহায্য করি, আর প্রতিটি ধাপে আপনার পাশে থাকে আমাদের একটি স্থানীয় টিম।',
+    'Meet our management': 'আমাদের ব্যবস্থাপনা পরিষদ',
+    'Radient Housing residential tower': 'Radient Housing আবাসিক টাওয়ার',
+    'Our journey': 'আমাদের যাত্রা',
+    'Where we come from': 'আমাদের পথচলা',
+    'How it started': 'যেভাবে শুরু',
+    'Radient Housing Limited began with a simple idea: finding or building a home in Dhaka should be honest, clear and stress-free.':
+        'Radient Housing Limited-এর শুরু একটি সহজ ভাবনা থেকে: ঢাকায় বাড়ি খোঁজা বা নির্মাণ হওয়া উচিত সৎ, স্পষ্ট ও চাপমুক্ত।',
+    'Growing our services': 'সেবার পরিধি বৃদ্ধি',
+    'From rentals and sales we grew into architecture, engineering, interior design, construction consulting and material supply.':
+        'ভাড়া ও বিক্রয় থেকে আমরা স্থাপত্য, প্রকৌশল, ইন্টেরিয়র ডিজাইন, নির্মাণ পরামর্শ ও নির্মাণ সামগ্রী সরবরাহে প্রসারিত হয়েছি।',
+    'Built on trust': 'আস্থার ভিত্তিতে গড়া',
+    'Families, expatriates, companies and property owners rely on our local team for verified properties and fair advice.':
+        'যাচাইকৃত প্রপার্টি ও ন্যায্য পরামর্শের জন্য পরিবার, প্রবাসী, প্রতিষ্ঠান ও প্রপার্টির মালিকরা আমাদের স্থানীয় টিমের উপর নির্ভর করেন।',
+    'Our mission': 'আমাদের লক্ষ্য',
+    'To make every property journey in Bangladesh transparent, safe and simple, from the first design to handing over the keys.':
+        'প্রথম নকশা থেকে চাবি হস্তান্তর পর্যন্ত, বাংলাদেশে প্রতিটি প্রপার্টি যাত্রাকে স্বচ্ছ, নিরাপদ ও সহজ করে তোলা।',
+    'Our vision': 'আমাদের স্বপ্ন',
+    'To be the most trusted housing and construction partner in Dhaka, known for quality, honesty and customer care.':
+        'মান, সততা ও গ্রাহকসেবার জন্য পরিচিত ঢাকার সবচেয়ে বিশ্বস্ত আবাসন ও নির্মাণ সঙ্গী হওয়া।',
+
+    // Management
+    'The people behind Radient Housing': 'Radient Housing-এর নেপথ্যের মানুষেরা',
+    'An experienced leadership team that brings together property, engineering and customer service.':
+        'প্রপার্টি, প্রকৌশল ও গ্রাহকসেবার সমন্বয়ে গঠিত একটি অভিজ্ঞ নেতৃত্ব দল।',
+    'Read our story': 'আমাদের গল্প পড়ুন',
+    Chairman: 'চেয়ারম্যান',
+    'Vice Chairman': 'ভাইস চেয়ারম্যান',
+    'Managing Director': 'ব্যবস্থাপনা পরিচালক',
+    'Deputy Managing Director': 'উপ-ব্যবস্থাপনা পরিচালক',
+    'Sets the long-term direction of Radient Housing Limited.':
+        'Radient Housing Limited-এর দীর্ঘমেয়াদী দিকনির্দেশনা ঠিক করেন।',
+    'Supports the Chairman in guiding the company and its growth.':
+        'প্রতিষ্ঠান পরিচালনা ও এর প্রবৃদ্ধিতে চেয়ারম্যানকে সহায়তা করেন।',
+    'Leads the company day to day and oversees every project.':
+        'প্রতিদিনের কার্যক্রমে প্রতিষ্ঠানের নেতৃত্ব দেন এবং প্রতিটি প্রকল্প তত্ত্বাবধান করেন।',
+    'Works with the Managing Director to run operations and projects.':
+        'কার্যক্রম ও প্রকল্প পরিচালনায় ব্যবস্থাপনা পরিচালকের সাথে কাজ করেন।',
+
+    // ───────────── Contact ─────────────
+    'Chat now': 'এখনই চ্যাট করুন',
+    'E-mail': 'ইমেইল',
+    Office: 'অফিস',
+    "We'd love to hear from you": 'আপনার কথা শুনতে আমরা আগ্রহী',
+    "Questions about a property, or want to list yours? Send us a message and we'll reply within a few hours.":
+        'কোনো প্রপার্টি নিয়ে প্রশ্ন আছে, বা আপনার প্রপার্টি তালিকাভুক্ত করতে চান? আমাদের বার্তা পাঠান, কয়েক ঘণ্টার মধ্যেই উত্তর দেব।',
+    'Full name': 'পূর্ণ নাম',
+    'Phone (optional)': 'ফোন (ঐচ্ছিক)',
+    Subject: 'বিষয়',
+    Message: 'বার্তা',
+    'Send message': 'বার্তা পাঠান',
+    'Office location': 'অফিসের অবস্থান',
+
+    // ───────────── For property owners ─────────────
+    'List your property': 'আপনার প্রপার্টি তালিকাভুক্ত করুন',
+    'For property owners': 'প্রপার্টির মালিকদের জন্য',
+    'Have a property to rent or sell?': 'ভাড়া বা বিক্রির জন্য প্রপার্টি আছে?',
+    'Post it on {site} and reach people looking for homes, offices and commercial space in Dhaka. Our team reviews every listing before it goes live.':
+        '{site}-এ পোস্ট করুন এবং ঢাকায় বাড়ি, অফিস ও বাণিজ্যিক স্পেস খুঁজছেন এমন মানুষের কাছে পৌঁছান। প্রকাশের আগে আমাদের টিম প্রতিটি প্রপার্টি যাচাই করে।',
+    'Go to my properties': 'আমার প্রপার্টিতে যান',
+    'Create owner account': 'মালিক অ্যাকাউন্ট খুলুন',
+    'I already have an account': 'আমার অ্যাকাউন্ট আছে',
+    'How it works': 'যেভাবে কাজ করে',
+    'Why list with us': 'কেন আমাদের সাথে তালিকাভুক্ত করবেন',
+    'Prefer to talk to someone?': 'সরাসরি কথা বলতে চান?',
+    'Call or message us and our team can add your property for you.':
+        'আমাদের কল বা মেসেজ করুন, আমাদের টিম আপনার হয়ে প্রপার্টি যোগ করে দেবে।',
+    'Create your owner account': 'আপনার মালিক অ্যাকাউন্ট খুলুন',
+    'Sign up with your name, e-mail and phone number. It takes less than a minute.':
+        'নাম, ইমেইল ও ফোন নম্বর দিয়ে সাইন আপ করুন। এক মিনিটও লাগবে না।',
+    'Add your property': 'আপনার প্রপার্টি যোগ করুন',
+    'Fill in the details: price, size, rooms, location and a few good photos.':
+        'বিস্তারিত তথ্য দিন: মূল্য, আয়তন, রুম, অবস্থান এবং কয়েকটি ভালো ছবি।',
+    'We review and publish': 'আমরা যাচাই করে প্রকাশ করি',
+    'Our team checks every listing (we may call you), then puts it live on the website.':
+        'আমাদের টিম প্রতিটি প্রপার্টি যাচাই করে (আপনাকে কল করা হতে পারে), তারপর ওয়েবসাইটে প্রকাশ করে।',
+    'Reach serious tenants and buyers': 'আগ্রহী ভাড়াটিয়া ও ক্রেতাদের কাছে পৌঁছান',
+    'Families, expats and companies search our site for homes and offices across Dhaka.':
+        'ঢাকা জুড়ে বাড়ি ও অফিসের জন্য পরিবার, প্রবাসী ও প্রতিষ্ঠান আমাদের সাইটে খোঁজেন।',
+    'Every listing is checked': 'প্রতিটি প্রপার্টি যাচাই করা হয়',
+    'We review all properties before they go live, so visitors trust what they see.':
+        'প্রকাশের আগে আমরা সব প্রপার্টি যাচাই করি, তাই দর্শকরা যা দেখেন তাতে আস্থা রাখতে পারেন।',
+    'Track your listing': 'আপনার প্রপার্টির খোঁজ রাখুন',
+    'See the review status and how many people viewed your property in your account.':
+        'আপনার অ্যাকাউন্টে যাচাইয়ের অবস্থা এবং কতজন আপনার প্রপার্টি দেখেছেন তা দেখুন।',
+    'Edit any time': 'যেকোনো সময় সম্পাদনা করুন',
+    'Update the price or photos whenever you want. Changes are reviewed again before going live.':
+        'যখন খুশি মূল্য বা ছবি হালনাগাদ করুন। প্রকাশের আগে পরিবর্তনগুলো আবার যাচাই করা হয়।',
+
+    // ───────────── Saved homes ─────────────
+    'Homes you saved on this device. Tap the ♡ on any listing to add it here.':
+        'এই ডিভাইসে আপনার সংরক্ষিত বাড়ি। যেকোনো প্রপার্টির ♡ চাপলে এখানে যোগ হবে।',
+    "You haven't saved any homes yet.": 'আপনি এখনও কোনো বাড়ি সংরক্ষণ করেননি।',
+};

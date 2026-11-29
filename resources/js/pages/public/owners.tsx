@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { whatsappLink } from '@/lib/format';
+import { useT } from '@/lib/i18n';
 import { dashboard, postProperty } from '@/routes';
 
 /** The three steps of posting a property. */
@@ -67,25 +68,27 @@ const BENEFITS = [
 export default function Owners() {
     const { auth, site, name } = usePage().props;
     const isLoggedIn = !!auth.user;
+    const { t, num } = useT();
 
     return (
         <>
-            <Head title="List your property" />
+            <Head title={t('List your property')} />
 
             {/* ───────────── Hero ───────────── */}
             <section className="bg-primary text-primary-foreground dark:bg-card">
                 <div className="container-page grid items-center gap-10 py-16 lg:grid-cols-[1.4fr_1fr] lg:py-24">
                     <div>
                         <p className="text-sm font-semibold tracking-[0.2em] text-gold uppercase">
-                            For property owners
+                            {t('For property owners')}
                         </p>
                         <h1 className="mt-3 text-4xl font-bold tracking-tight md:text-5xl">
-                            Have a property to rent or sell?
+                            {t('Have a property to rent or sell?')}
                         </h1>
                         <p className="mt-4 max-w-xl text-lg text-white/75">
-                            Post it on {name} and reach people looking for
-                            homes, offices and commercial space in Dhaka. Our
-                            team reviews every listing before it goes live.
+                            {t(
+                                'Post it on {site} and reach people looking for homes, offices and commercial space in Dhaka. Our team reviews every listing before it goes live.',
+                                { site: name },
+                            )}
                         </p>
 
                         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -96,7 +99,7 @@ export default function Owners() {
                                     className="h-12 rounded-xl bg-gold text-gold-foreground hover:bg-gold/90"
                                 >
                                     <Link href={dashboard()}>
-                                        Go to my properties
+                                        {t('Go to my properties')}
                                     </Link>
                                 </Button>
                             ) : (
@@ -108,7 +111,7 @@ export default function Owners() {
                                     >
                                         <Link href={postProperty()}>
                                             <UserPlus className="size-4" />
-                                            Create owner account
+                                            {t('Create owner account')}
                                         </Link>
                                     </Button>
                                     <Button
@@ -122,8 +125,8 @@ export default function Owners() {
                                                 query: { login: 1 },
                                             })}
                                         >
-                                            <LogIn className="size-4" />I
-                                            already have an account
+                                            <LogIn className="size-4" />
+                                            {t('I already have an account')}
                                         </Link>
                                     </Button>
                                 </>
@@ -133,19 +136,19 @@ export default function Owners() {
 
                     {/* Steps summary card */}
                     <div className="rounded-3xl bg-white/5 p-6 ring-1 ring-white/10">
-                        <p className="font-semibold">How it works</p>
+                        <p className="font-semibold">{t('How it works')}</p>
                         <ol className="mt-4 flex flex-col gap-4">
                             {STEPS.map((step, index) => (
                                 <li key={step.title} className="flex gap-3">
                                     <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gold text-sm font-bold text-gold-foreground">
-                                        {index + 1}
+                                        {num(index + 1)}
                                     </span>
                                     <div>
                                         <p className="font-medium">
-                                            {step.title}
+                                            {t(step.title)}
                                         </p>
                                         <p className="text-sm text-white/70">
-                                            {step.text}
+                                            {t(step.text)}
                                         </p>
                                     </div>
                                 </li>
@@ -158,7 +161,7 @@ export default function Owners() {
             {/* ───────────── Benefits ───────────── */}
             <section className="container-page py-16 lg:py-20">
                 <h2 className="text-center text-3xl font-bold tracking-tight">
-                    Why list with us
+                    {t('Why list with us')}
                 </h2>
                 <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                     {BENEFITS.map((benefit) => (
@@ -168,10 +171,10 @@ export default function Owners() {
                         >
                             <benefit.icon className="size-8 text-gold" />
                             <h3 className="mt-4 font-semibold">
-                                {benefit.title}
+                                {t(benefit.title)}
                             </h3>
                             <p className="mt-2 text-sm text-muted-foreground">
-                                {benefit.text}
+                                {t(benefit.text)}
                             </p>
                         </div>
                     ))}
@@ -182,11 +185,12 @@ export default function Owners() {
             <section className="container-page pb-20">
                 <div className="flex flex-col items-center gap-4 rounded-3xl bg-secondary p-8 text-center md:p-12">
                     <h2 className="text-2xl font-bold">
-                        Prefer to talk to someone?
+                        {t('Prefer to talk to someone?')}
                     </h2>
                     <p className="max-w-lg text-muted-foreground">
-                        Call or message us and our team can add your property
-                        for you.
+                        {t(
+                            'Call or message us and our team can add your property for you.',
+                        )}
                     </p>
                     <div className="flex flex-col gap-3 sm:flex-row">
                         <Button
@@ -208,7 +212,8 @@ export default function Owners() {
                                 target="_blank"
                                 rel="noreferrer"
                             >
-                                <MessageCircle className="size-4" /> WhatsApp
+                                <MessageCircle className="size-4" />{' '}
+                                {t('WhatsApp')}
                             </a>
                         </Button>
                     </div>

@@ -18,7 +18,6 @@ Open the first VS Code terminal and run:
 ```bash
 php artisan serve
 ```
-
 Keep this terminal running.
 
 ### 4. Start React Frontend

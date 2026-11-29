@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
 import { whatsappLink } from '@/lib/format';
+import { useT } from '@/lib/i18n';
 import { store } from '@/routes/contact';
 
 /**
@@ -15,6 +16,7 @@ import { store } from '@/routes/contact';
  */
 export default function Contact() {
     const { site } = usePage().props;
+    const { t } = useT();
 
     const form = useForm({
         name: '',
@@ -36,40 +38,46 @@ export default function Contact() {
     const channels = [
         {
             icon: Phone,
-            label: 'Call us',
+            label: t('Call us'),
             value: site.phone,
             href: `tel:${site.phone}`,
         },
         {
             icon: MessageCircle,
-            label: 'WhatsApp',
-            value: 'Chat now',
+            label: t('WhatsApp'),
+            value: t('Chat now'),
             href: whatsappLink(site.whatsapp),
         },
         {
             icon: Mail,
-            label: 'E-mail',
+            label: t('E-mail'),
             value: site.email,
             href: `mailto:${site.email}`,
         },
-        { icon: MapPin, label: 'Office', value: site.address, href: null },
+        {
+            icon: MapPin,
+            label: t('Office'),
+            value: t(site.address),
+            href: null,
+        },
     ];
 
     return (
         <>
-            <Head title="Contact us" />
+            <Head title={t('Contact us')} />
 
             <section className="border-b bg-gradient-to-b from-secondary to-background">
                 <div className="container-page py-14">
                     <p className="text-sm font-semibold tracking-[0.2em] text-gold uppercase">
-                        Contact
+                        {t('Contact')}
                     </p>
                     <h1 className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">
-                        We'd love to hear from you
+                        {t("We'd love to hear from you")}
                     </h1>
                     <p className="mt-3 max-w-2xl text-muted-foreground">
-                        Questions about a property, or want to list yours? Send
-                        us a message and we'll reply within a few hours.
+                        {t(
+                            "Questions about a property, or want to list yours? Send us a message and we'll reply within a few hours.",
+                        )}
                     </p>
                 </div>
             </section>
@@ -122,11 +130,13 @@ export default function Contact() {
                     onSubmit={submit}
                     className="rounded-3xl border bg-card p-6 shadow-sm md:p-8"
                 >
-                    <h2 className="mb-6 text-xl font-bold">Send a message</h2>
+                    <h2 className="mb-6 text-xl font-bold">
+                        {t('Send a message')}
+                    </h2>
                     <div className="grid gap-5 sm:grid-cols-2">
                         <Field
                             id="name"
-                            label="Full name"
+                            label={t('Full name')}
                             error={form.errors.name}
                         >
                             <Input
@@ -140,7 +150,7 @@ export default function Contact() {
                         </Field>
                         <Field
                             id="email"
-                            label="E-mail"
+                            label={t('E-mail')}
                             error={form.errors.email}
                         >
                             <Input
@@ -155,7 +165,7 @@ export default function Contact() {
                         </Field>
                         <Field
                             id="phone"
-                            label="Phone (optional)"
+                            label={t('Phone (optional)')}
                             error={form.errors.phone}
                         >
                             <Input
@@ -169,7 +179,7 @@ export default function Contact() {
                         </Field>
                         <Field
                             id="subject"
-                            label="Subject"
+                            label={t('Subject')}
                             error={form.errors.subject}
                         >
                             <Input
@@ -184,7 +194,7 @@ export default function Contact() {
                         <div className="sm:col-span-2">
                             <Field
                                 id="message"
-                                label="Message"
+                                label={t('Message')}
                                 error={form.errors.message}
                             >
                                 <Textarea
@@ -224,7 +234,7 @@ export default function Contact() {
                         ) : (
                             <Send className="size-4" />
                         )}
-                        Send message
+                        {t('Send message')}
                     </Button>
                 </form>
             </section>
@@ -232,7 +242,7 @@ export default function Contact() {
             {/* Map */}
             <section className="container-page pb-16">
                 <iframe
-                    title="Office location"
+                    title={t('Office location')}
                     src={`https://maps.google.com/maps?q=${encodeURIComponent(site.address)}&z=15&output=embed`}
                     loading="lazy"
                     className="h-96 w-full rounded-3xl border"

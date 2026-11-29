@@ -44,6 +44,9 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'name' => config('app.name'),
+
+            // Current website language: 'en' or 'bn' (see SetLocale middleware)
+            'locale' => app()->getLocale(),
             'auth' => [
                 'user' => $user,
             ],

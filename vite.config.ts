@@ -16,6 +16,11 @@ export default defineConfig({
                 bunny('Plus Jakarta Sans', {
                     weights: [400, 500, 600, 700, 800],
                 }),
+                // Bangla letters (Plus Jakarta Sans has none); used automatically
+                // for Bangla text because it comes second in --font-sans (app.css)
+                bunny('Hind Siliguri', {
+                    weights: [400, 500, 600, 700],
+                }),
             ],
         }),
         inertia(),

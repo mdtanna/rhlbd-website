@@ -34,7 +34,7 @@ class InquiryController extends Controller
             actionUrl: route('admin.inquiries.index'),
         ));
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Thank you! We will contact you shortly.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('Thank you! We will contact you shortly.')]);
 
         return back();
     }

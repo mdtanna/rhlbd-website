@@ -7,6 +7,7 @@ use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\Owner\PropertyController as OwnerPropertyController;
 use App\Http\Controllers\PropertyController;
 use App\Http\Controllers\SubscriberController;
+use App\Http\Middleware\SetLocale;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -20,6 +21,12 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
 
+// Language switch in the top menu: remembers the choice for a year, then
+// returns to the page the visitor was on.
+Route::get('/language/{locale}', function (string $locale) {
+    return back()->withCookie(cookie()->forever('locale', $locale));
+})->whereIn('locale', SetLocale::SUPPORTED)->name('language.switch');
+
 // Listings & search
 Route::get('/properties', [PropertyController::class, 'index'])->name('properties.index');
 Route::get('/properties/{property}', [PropertyController::class, 'show'])->name('properties.show');
@@ -28,6 +35,33 @@ Route::get('/categories/{category}', [PropertyController::class, 'byCategory'])-
 
 // Static pages
 Route::inertia('/about', 'public/about')->name('about');
+// Projects (one page, filtered by status; the list itself lives in
+// resources/js/pages/public/projects.tsx)
+Route::inertia('/projects', 'public/projects', ['status' => null])->name('projects.index');
+Route::inertia('/projects/upcoming', 'public/projects', ['status' => 'upcoming'])->name('projects.upcoming');
+Route::inertia('/projects/ongoing', 'public/projects', ['status' => 'ongoing'])->name('projects.ongoing');
+Route::inertia('/projects/completed', 'public/projects', ['status' => 'completed'])->name('projects.completed');
+// One project's own page, e.g. /projects/friends-park ("slug" matches the project's slug in projects.ts)
+Route::get('/projects/{slug}', fn (string $slug) => inertia('public/project-show', ['slug' => $slug]))
+    ->where('slug', '[a-z0-9-]+')
+    ->name('projects.show');
+
+// One service's own page, e.g. /services/architectural-engineering
+// ("slug" matches the service's slug in resources/js/lib/services.ts)
+Route::get('/services/{slug}', fn (string $slug) => inertia('public/service-show', ['slug' => $slug]))
+    ->where('slug', '[a-z0-9-]+')
+    ->name('services.show');
+
+// One business product's page, e.g. /business/land-buy-sell ("Our Business
+// Products" on the home page; data in resources/js/lib/business.ts).
+// It reuses the service page layout.
+Route::get('/business/{slug}', fn (string $slug) => inertia('public/service-show', ['slug' => $slug, 'group' => 'business']))
+    ->where('slug', '[a-z0-9-]+')
+    ->name('business.show');
+
+// Pages in the "About" drop-down menu
+Route::inertia('/about/our-story', 'public/our-story')->name('our-story');
+Route::inertia('/about/management', 'public/management')->name('management');
 Route::get('/contact', [ContactController::class, 'show'])->name('contact.show');
 
 // Forms (rate-limited to 5 submissions per minute per visitor to stop spam)

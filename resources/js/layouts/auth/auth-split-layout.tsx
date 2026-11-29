@@ -1,5 +1,5 @@
-import { Link, usePage } from '@inertiajs/react';
-import AppLogoIcon from '@/components/app-logo-icon';
+import { Link } from '@inertiajs/react';
+import SiteLogo from '@/components/site-logo';
 import { home } from '@/routes';
 import type { AuthLayoutProps } from '@/types';
 
@@ -12,8 +12,6 @@ export default function AuthSplitLayout({
     title,
     description,
 }: AuthLayoutProps) {
-    const { name } = usePage().props;
-
     return (
         <div className="relative grid min-h-dvh lg:grid-cols-2">
             {/* Left: photo + brand (hidden on small screens) */}
@@ -25,14 +23,8 @@ export default function AuthSplitLayout({
                 />
                 <div className="absolute inset-0 bg-gradient-to-br from-[#0b1530]/90 to-[#0b1530]/40" />
 
-                <Link
-                    href={home()}
-                    className="relative z-10 flex items-center gap-2.5 text-lg font-bold"
-                >
-                    <span className="flex size-9 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/30">
-                        <AppLogoIcon className="size-5" />
-                    </span>
-                    {name}
+                <Link href={home()} className="relative z-10 flex items-center">
+                    <SiteLogo variant="light" className="h-9" />
                 </Link>
 
                 <blockquote className="relative z-10 max-w-md">
@@ -51,12 +43,9 @@ export default function AuthSplitLayout({
                 <div className="flex w-full max-w-sm flex-col gap-6">
                     <Link
                         href={home()}
-                        className="flex items-center justify-center gap-2 font-bold lg:hidden"
+                        className="flex items-center justify-center lg:hidden"
                     >
-                        <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-                            <AppLogoIcon className="size-5" />
-                        </span>
-                        {name}
+                        <SiteLogo className="h-8" />
                     </Link>
                     <div className="flex flex-col gap-2 text-center">
                         <h1 className="text-2xl font-bold">{title}</h1>

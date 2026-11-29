@@ -11,6 +11,8 @@ declare module '@inertiajs/core' {
     export interface InertiaConfig {
         sharedPageProps: {
             name: string;
+            /** Website language chosen in the top menu (SetLocale middleware) */
+            locale: 'en' | 'bn';
             auth: Auth;
             sidebarOpen: boolean;
             /** Business contact details (config/site.php) */

@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
+import { useT } from '@/lib/i18n';
 import { store } from '@/routes/inquiries';
 
 type Props = {
@@ -19,13 +20,17 @@ type Props = {
  */
 export function InquiryForm({ propertyId, propertyTitle }: Props) {
     const { auth } = usePage().props;
+    const { t } = useT();
 
     const form = useForm({
         property_id: propertyId,
         name: auth.user?.name ?? '',
         email: auth.user?.email ?? '',
         phone: auth.user?.phone ?? '',
-        message: `Hi, I am interested in "${propertyTitle}". Please contact me with more details.`,
+        message: t(
+            'Hi, I am interested in "{title}". Please contact me with more details.',
+            { title: propertyTitle },
+        ),
         website: '', // honeypot: stays empty for real visitors
     });
 
@@ -41,7 +46,7 @@ export function InquiryForm({ propertyId, propertyTitle }: Props) {
         <form onSubmit={submit} className="flex flex-col gap-3">
             <div>
                 <Input
-                    placeholder="Your name"
+                    placeholder={t('Your name')}
                     value={form.data.name}
                     onChange={(e) => form.setData('name', e.target.value)}
                     aria-invalid={!!form.errors.name}
@@ -52,7 +57,7 @@ export function InquiryForm({ propertyId, propertyTitle }: Props) {
             <div>
                 <Input
                     type="tel"
-                    placeholder="Phone number"
+                    placeholder={t('Phone number')}
                     value={form.data.phone}
                     onChange={(e) => form.setData('phone', e.target.value)}
                     aria-invalid={!!form.errors.phone}
@@ -63,7 +68,7 @@ export function InquiryForm({ propertyId, propertyTitle }: Props) {
             <div>
                 <Input
                     type="email"
-                    placeholder="E-mail address"
+                    placeholder={t('E-mail address')}
                     value={form.data.email}
                     onChange={(e) => form.setData('email', e.target.value)}
                     aria-invalid={!!form.errors.email}
@@ -100,7 +105,7 @@ export function InquiryForm({ propertyId, propertyTitle }: Props) {
                 className="h-11"
             >
                 {form.processing ? <Spinner /> : <Send className="size-4" />}
-                Send inquiry
+                {t('Send inquiry')}
             </Button>
         </form>
     );

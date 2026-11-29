@@ -2,6 +2,7 @@ import { Link } from '@inertiajs/react';
 import { Bath, BedDouble, Car, MapPin, Maximize } from 'lucide-react';
 import { FavoriteButton } from '@/components/site/favorite-button';
 import { formatNumber, formatPrice } from '@/lib/format';
+import { useT } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { show } from '@/routes/properties';
 import type { PropertyCard as PropertyCardType } from '@/types';
@@ -16,6 +17,8 @@ type Props = {
  * The whole card is a link to the property detail page.
  */
 export function PropertyCard({ property, className }: Props) {
+    const { t, num } = useT();
+
     return (
         <Link
             href={show(property.slug)}
@@ -46,11 +49,11 @@ export function PropertyCard({ property, className }: Props) {
                                 : 'bg-emerald-600 text-white',
                         )}
                     >
-                        {property.listing_label}
+                        {t(property.listing_label)}
                     </span>
                     {property.is_featured && (
                         <span className="rounded-full bg-gold px-3 py-1 text-xs font-semibold text-gold-foreground">
-                            Featured
+                            {t('Featured')}
                         </span>
                     )}
                 </div>
@@ -63,13 +66,15 @@ export function PropertyCard({ property, className }: Props) {
 
                 {/* Price on top of the photo */}
                 <p className="absolute bottom-3 left-4 text-xl font-bold text-white drop-shadow">
-                    {formatPrice(
-                        property.price,
-                        property.listing_type === 'sale',
+                    {num(
+                        formatPrice(
+                            property.price,
+                            property.listing_type === 'sale',
+                        ),
                     )}
                     <span className="text-sm font-medium text-white/80">
                         {' '}
-                        {property.price_suffix}
+                        {t(property.price_suffix)}
                     </span>
                 </p>
             </div>
@@ -77,14 +82,14 @@ export function PropertyCard({ property, className }: Props) {
             {/* Details */}
             <div className="flex flex-1 flex-col gap-3 p-5">
                 <p className="text-xs font-semibold tracking-wide text-gold-foreground/80 uppercase dark:text-gold">
-                    {property.category.name}
+                    {t(property.category.name)}
                 </p>
                 <h3 className="line-clamp-1 text-lg leading-snug font-semibold group-hover:text-primary dark:group-hover:text-gold">
                     {property.title}
                 </h3>
                 <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
                     <MapPin className="size-4 shrink-0" />
-                    {property.area.name}, {property.area.city}
+                    {t(property.area.name)}, {t(property.area.city)}
                 </p>
 
                 {/* Key facts */}
@@ -92,21 +97,27 @@ export function PropertyCard({ property, className }: Props) {
                     {property.bedrooms > 0 && (
                         <Fact
                             icon={BedDouble}
-                            label={`${property.bedrooms} Beds`}
+                            label={t('{count} Beds', {
+                                count: property.bedrooms,
+                            })}
                         />
                     )}
                     {property.bathrooms > 0 && (
                         <Fact
                             icon={Bath}
-                            label={`${property.bathrooms} Baths`}
+                            label={t('{count} Baths', {
+                                count: property.bathrooms,
+                            })}
                         />
                     )}
                     <Fact
                         icon={Maximize}
-                        label={`${formatNumber(property.size_sqft)} sqft`}
+                        label={t('{size} sqft', {
+                            size: formatNumber(property.size_sqft),
+                        })}
                     />
                     {property.parking > 0 && (
-                        <Fact icon={Car} label={`${property.parking}`} />
+                        <Fact icon={Car} label={num(property.parking)} />
                     )}
                 </div>
             </div>

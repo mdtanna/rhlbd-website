@@ -41,7 +41,7 @@ class ContactController extends Controller
             actionUrl: route('admin.messages.index'),
         ));
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Message sent! We will get back to you soon.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('Message sent! We will get back to you soon.')]);
 
         return back();
     }

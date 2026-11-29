@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Enums\ListingType;
 use App\Enums\PropertyStatus;
 use App\Models\Inquiry;
 use App\Models\Property;
@@ -28,16 +29,141 @@ class PublicSiteTest extends TestCase
         $this->seed([LookupSeeder::class, PropertySeeder::class]);
     }
 
-    public function test_home_page_shows_featured_and_latest_properties(): void
+    public function test_home_page_shows_for_sale_properties(): void
     {
         $this->get('/')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('public/home')
-                ->has('featured.data')
-                ->has('latest.data', 8)
+                ->missing('featured')
+                ->missing('latest')
+                ->has('forSale.data')
+                ->where('forSale.data', fn ($items) => collect($items)->every(
+                    fn ($item) => $item['listing_type'] === 'sale'
+                ))
                 ->has('categories')
-                ->where('stats.properties', Property::published()->count()));
+                ->where('stats.properties', Property::published()->where('listing_type', ListingType::Sale)->count()));
+    }
+
+    public function test_about_drop_down_pages_load(): void
+    {
+        $this->get('/about/our-story')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('public/our-story'));
+
+        $this->get('/about/management')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('public/management'));
+    }
+
+    public function test_projects_pages_load_with_the_right_status(): void
+    {
+        $this->get('/projects')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('public/projects')
+                ->where('status', null));
+
+        foreach (['upcoming', 'ongoing', 'completed'] as $status) {
+            $this->get("/projects/{$status}")
+                ->assertOk()
+                ->assertInertia(fn (Assert $page) => $page
+                    ->component('public/projects')
+                    ->where('status', $status));
+        }
+    }
+
+    public function test_project_page_receives_its_slug(): void
+    {
+        $this->get('/projects/friends-park')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('public/project-show')
+                ->where('slug', 'friends-park'));
+
+        // The status tabs still win over the {slug} route
+        $this->get('/projects/upcoming')
+            ->assertInertia(fn (Assert $page) => $page->component('public/projects'));
+    }
+
+    public function test_service_page_receives_its_slug(): void
+    {
+        $this->get('/services/architectural-engineering')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('public/service-show')
+                ->where('slug', 'architectural-engineering'));
+
+        $this->get('/services/construction-consulting')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('public/service-show')
+                ->where('slug', 'construction-consulting'));
+
+        $this->get('/services/home-interior-design')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('public/service-show')
+                ->where('slug', 'home-interior-design'));
+
+        $this->get('/services/construction-material-supply')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('public/service-show')
+                ->where('slug', 'construction-material-supply'));
+    }
+
+    public function test_language_switch_remembers_bangla(): void
+    {
+        // English by default
+        $this->get('/')->assertInertia(fn (Assert $page) => $page->where('locale', 'en'));
+
+        // Choosing Bangla stores the cookie and goes back to the previous page
+        $this->from('/contact')
+            ->get('/language/bn')
+            ->assertRedirect('/contact')
+            ->assertCookie('locale', 'bn', encrypted: false);
+
+        // With the cookie, pages are served in Bangla
+        $this->withUnencryptedCookie('locale', 'bn')
+            ->get('/')
+            ->assertSee('lang="bn"', false)
+            ->assertInertia(fn (Assert $page) => $page->where('locale', 'bn'));
+
+        // Unknown languages are not accepted
+        $this->get('/language/fr')->assertNotFound();
+    }
+
+    public function test_business_product_pages_load(): void
+    {
+        $slugs = [
+            'joint-venture-land-development',
+            'land-buy-sell',
+            'land-share-sell',
+            'secondary-flat-buy-sell',
+        ];
+
+        foreach ($slugs as $slug) {
+            $this->get("/business/{$slug}")
+                ->assertOk()
+                ->assertInertia(fn (Assert $page) => $page
+                    ->component('public/service-show')
+                    ->where('slug', $slug)
+                    ->where('group', 'business'));
+        }
+    }
+
+    public function test_listings_only_show_properties_for_sale(): void
+    {
+        // Even when asking for rentals, only sale listings come back
+        $this->get('/properties?type=rent')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('heading', 'Properties for sale')
+                ->where('filters.type', 'sale')
+                ->where('properties.data', fn ($items) => count($items) > 0 && collect($items)->every(
+                    fn ($item) => $item['listing_type'] === 'sale'
+                )));
     }
 
     public function test_listing_can_be_filtered_by_type_and_bedrooms(): void
@@ -61,9 +187,9 @@ class PublicSiteTest extends TestCase
         $this->get('/areas/gulshan')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
-                ->where('lockedFilters', ['area'])
+                ->where('lockedFilters', ['area', 'type'])
                 ->where('properties.data', fn ($items) => collect($items)->every(
-                    fn ($item) => $item['area']['slug'] === 'gulshan'
+                    fn ($item) => $item['area']['slug'] === 'gulshan' && $item['listing_type'] === 'sale'
                 )));
     }
 

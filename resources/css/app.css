@@ -8,11 +8,12 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-    /* Brand font, loaded from Bunny Fonts in vite.config.ts */
+    /* Brand font, loaded from Bunny Fonts in vite.config.ts.
+       Hind Siliguri covers Bangla letters; Nirmala UI is the Windows fallback. */
     --font-sans:
-        'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif,
-        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-        'Noto Color Emoji';
+        'Plus Jakarta Sans', 'Hind Siliguri', 'Nirmala UI', ui-sans-serif,
+        system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
@@ -174,4 +175,34 @@
 /* Smooth scrolling for in-page anchors */
 html {
     scroll-behavior: smooth;
+}
+
+/*
+ * Home page cover: slowly drifting clouds.
+ * Use with e.g. "animate-[cloud-drift_60s_ease-in-out_infinite_alternate]".
+ * Turned off for visitors who ask their device for reduced motion.
+ */
+@keyframes cloud-drift {
+    from {
+        transform: translateX(-8%);
+    }
+    to {
+        transform: translateX(8%);
+    }
+}
+
+@keyframes cloud-float {
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+    50% {
+        transform: translate(4%, -6%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cloud {
+        animation: none !important;
+    }
 }
