@@ -259,8 +259,6 @@ export const bn: Record<string, string> = {
     "Our team's favourite listings this week.":
         'এই সপ্তাহে আমাদের টিমের পছন্দের প্রপার্টি।',
     'Bright modern living room': 'উজ্জ্বল আধুনিক বসার ঘর',
-    '10+ yrs': '১০+ বছর',
-    'helping families in Dhaka': 'ঢাকায় পরিবারগুলোর পাশে',
     'Why choose us': 'কেন আমাদের বেছে নেবেন',
     'Building homes you can trust': 'আস্থার সাথে গড়া আপনার বাড়ি',
     'From land to keys, we handle every step with care, quality and honesty, so you can invest with confidence.':

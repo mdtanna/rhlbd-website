@@ -376,14 +376,6 @@ export default function Home({
                         loading="lazy"
                         className="aspect-[4/5] w-full rounded-3xl object-cover shadow-2xl sm:aspect-[4/3] lg:aspect-[4/5]"
                     />
-                    <div className="absolute -right-4 -bottom-6 hidden rounded-2xl bg-card p-5 shadow-xl ring-1 ring-border sm:block">
-                        <p className="text-3xl font-extrabold text-primary dark:text-gold">
-                            {t('10+ yrs')}
-                        </p>
-                        <p className="text-sm text-muted-foreground">
-                            {t('helping families in Dhaka')}
-                        </p>
-                    </div>
                 </div>
                 <div>
                     <SectionHeading
