@@ -30,6 +30,10 @@ export type Project = {
      * Extra details for the project's own page. Every one is optional:
      * a row or section only appears once it has a value.
      */
+    /** Plot number(s), e.g. "77, 78, 79" */
+    plot?: string;
+    /** A well-known place nearby, e.g. "Near Bashundhara Medical College" */
+    nearby?: string;
     /** Which way the building faces, e.g. "North & East" */
     orientation?: string;
     /** e.g. "60" */
@@ -38,8 +42,18 @@ export type Project = {
     rooms?: string;
     /** e.g. "3" */
     balconies?: string;
+    /** e.g. "January 2027 (tentative)" */
+    registration?: string;
+    /** e.g. "June 2027 (tentative)" */
+    constructionStart?: string;
     /** e.g. "December 2028" */
     handover?: string;
+    /**
+     * Share / payment figures, shown in their own "Share & payment details"
+     * box. Each row is a label and a value, written exactly as the client
+     * gave them (labels and values get Bangla entries in lang/bn.ts).
+     */
+    shareDetails?: { label: string; value: string }[];
     /** More photos for the Gallery section (paths in public/images/) */
     gallery?: string[];
     /**
@@ -64,14 +78,38 @@ export const PROJECTS: Project[] = [
         name: "Friend's Park",
         slug: 'friends-park',
         status: 'upcoming',
-        location: 'Block-N (Ext), Bashundhara R/A, Dhaka',
+        location: 'Block-N (Ext), Road 69, Bashundhara R/A, Dhaka',
         type: 'Residential',
         image: '/images/projects/friends-park.webp',
+        plot: '77, 78, 79, 108, 109, 110',
+        nearby: 'Near Bashundhara Medical College & Stadium',
         landArea: '30 Katha',
-        floors: 'B+G+15',
-        apartmentSize: '2500 sft',
+        floors: 'B+G+13 (15 storied)',
+        apartments: '78',
+        apartmentSize: '2500 sft (approx.)',
+        registration: '10 January 2027 (tentative)',
+        constructionStart: 'June 2027 (tentative)',
+        handover: 'December 2031 (tentative)',
+        shareDetails: [
+            { label: 'Total shares', value: '78' },
+            { label: 'Price per share', value: 'Tk 50,00,000 (50 Lac)' },
+            {
+                label: 'Booking money per share',
+                value: 'Tk 5,00,000 (5 Lac)',
+            },
+            {
+                label: 'Final amount before registration',
+                value: 'Tk 45,00,000 (45 Lac)',
+            },
+            {
+                label: 'Construction cost per share',
+                value: 'Tk 55–60 Lac (approx.)',
+            },
+            { label: 'Land area per share', value: '276.92 sft' },
+            { label: 'Car parking per share', value: '1' },
+        ],
         // The project's address; replace it with exact coordinates when known
-        mapLocation: 'Block N, Bashundhara R/A, Dhaka',
+        mapLocation: 'Road 69, Block N, Bashundhara R/A, Dhaka',
     },
     {
         name: 'Project name to be added',

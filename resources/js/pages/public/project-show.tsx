@@ -6,6 +6,10 @@ import {
     Building2,
     CalendarCheck,
     Compass,
+    FileText,
+    Hammer,
+    Hash,
+    Landmark,
     Layers,
     LandPlot,
     MapPin,
@@ -13,6 +17,7 @@ import {
     Phone,
     Ruler,
     Sun,
+    Wallet,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
@@ -69,6 +74,8 @@ export default function ProjectShow({ slug }: Props) {
 
     // Rows of the "Project details" list; only the ones this project has
     const details = [
+        { icon: Hash, label: 'Plot no.', value: project.plot },
+        { icon: Landmark, label: 'Nearby', value: project.nearby },
         { icon: LandPlot, label: 'Land area', value: project.landArea },
         { icon: Compass, label: 'Orientation', value: project.orientation },
         { icon: Layers, label: 'Floors', value: project.floors },
@@ -84,6 +91,16 @@ export default function ProjectShow({ slug }: Props) {
         },
         { icon: BedDouble, label: 'Room details', value: project.rooms },
         { icon: Sun, label: 'Balconies', value: project.balconies },
+        {
+            icon: FileText,
+            label: 'Registration',
+            value: project.registration,
+        },
+        {
+            icon: Hammer,
+            label: 'Construction start',
+            value: project.constructionStart,
+        },
         { icon: CalendarCheck, label: 'Handover', value: project.handover },
         { icon: Building, label: 'Project type', value: project.type },
     ].filter((detail) => detail.value);
@@ -146,8 +163,11 @@ export default function ProjectShow({ slug }: Props) {
             <div className="container-page space-y-16 py-12 lg:space-y-20 lg:py-16">
                 {/* ───────────── Main photo + Project details ───────────── */}
                 <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-start">
-                    {/* Main photo, shown whole (its own shape, nothing cropped) */}
-                    <div className="overflow-hidden rounded-3xl shadow-2xl">
+                    {/*
+                      Main photo, shown whole (its own shape, nothing cropped).
+                      On large screens it stays in view while the details scroll.
+                    */}
+                    <div className="overflow-hidden rounded-3xl shadow-2xl lg:sticky lg:top-28">
                         <img
                             src={project.image}
                             alt={t(project.name)}
@@ -177,6 +197,34 @@ export default function ProjectShow({ slug }: Props) {
                                 ))}
                             </dl>
                         </div>
+
+                        {/* Share & payment figures, when the project has them */}
+                        {project.shareDetails &&
+                            project.shareDetails.length > 0 && (
+                                <div className="mt-6 rounded-3xl border border-gold/40 bg-gold/5 p-6">
+                                    <h2 className="flex items-center gap-2 text-2xl font-bold">
+                                        <Wallet className="size-5 text-gold" />
+                                        {t('Share & payment details')}
+                                    </h2>
+                                    <dl className="mt-4 divide-y divide-gold/20">
+                                        {project.shareDetails.map(
+                                            ({ label, value }) => (
+                                                <div
+                                                    key={label}
+                                                    className="flex items-center justify-between gap-4 py-3"
+                                                >
+                                                    <dt className="text-muted-foreground">
+                                                        {t(label)}
+                                                    </dt>
+                                                    <dd className="text-right font-semibold">
+                                                        {t(value)}
+                                                    </dd>
+                                                </div>
+                                            ),
+                                        )}
+                                    </dl>
+                                </div>
+                            )}
 
                         {/* Contact buttons */}
                         <div className="mt-6 rounded-3xl bg-secondary/60 p-6 dark:bg-card/60">
