@@ -3,11 +3,13 @@ import {
     ArrowRight,
     BadgeCheck,
     Building2,
-    Clock,
+    HardHat,
     Headset,
+    Layers,
     MessageCircle,
     Phone,
     ShieldCheck,
+    Wallet,
 } from 'lucide-react';
 import { HeroSearch } from '@/components/site/hero-search';
 import { ProjectCard } from '@/components/site/project-card';
@@ -68,27 +70,41 @@ const MEMBERSHIPS = [
     },
 ];
 
-/** Reasons shown in the "Why choose us" section. */
+/**
+ * Reasons shown in the "Why choose us" section.
+ * Written for a developer that builds and sells flats / shares
+ * (drafted by Claude: confirm the wording with the client).
+ */
 const BENEFITS = [
     {
         icon: BadgeCheck,
-        title: 'Verified listings',
-        text: 'Every property is checked by our team before it goes online.',
+        title: 'RAJUK enlisted & REHAB member',
+        text: 'Officially registered, so every project follows approved plans and the rules.',
+    },
+    {
+        icon: HardHat,
+        title: 'Quality construction',
+        text: 'Tested, branded materials and close engineering supervision at every stage.',
     },
     {
         icon: ShieldCheck,
-        title: 'Safe & transparent',
-        text: 'Clear prices, no hidden fees and honest advice at every step.',
+        title: 'Clear land documents',
+        text: 'Land titles and approvals are checked before a project starts, so your investment is safe.',
     },
     {
-        icon: Clock,
-        title: 'Fast move-in',
-        text: 'Furnished homes ready to move in, often within the same week.',
+        icon: Wallet,
+        title: 'Flexible share payments',
+        text: 'Pay for your flat or share in easy instalments that fit your budget.',
+    },
+    {
+        icon: Layers,
+        title: 'Everything in one place',
+        text: 'Architecture, construction, interior design and material supply from one team.',
     },
     {
         icon: Headset,
-        title: '24/7 support',
-        text: 'Talk to a real property expert by phone or WhatsApp any time.',
+        title: 'Support after handover',
+        text: 'We stay with you after you get your keys, by phone or WhatsApp.',
     },
 ];
 
@@ -372,9 +388,9 @@ export default function Home({
                 <div>
                     <SectionHeading
                         eyebrow={t('Why choose us')}
-                        title={t('Renting made simple, safe and fast')}
+                        title={t('Building homes you can trust')}
                         description={t(
-                            'We combine local knowledge with a modern, transparent process so you can focus on moving in.',
+                            'From land to keys, we handle every step with care, quality and honesty, so you can invest with confidence.',
                         )}
                         className="mb-8"
                     />

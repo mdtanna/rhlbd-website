@@ -262,21 +262,27 @@ export const bn: Record<string, string> = {
     '10+ yrs': '১০+ বছর',
     'helping families in Dhaka': 'ঢাকায় পরিবারগুলোর পাশে',
     'Why choose us': 'কেন আমাদের বেছে নেবেন',
-    'Renting made simple, safe and fast': 'সহজ, নিরাপদ ও দ্রুত ভাড়া',
-    'We combine local knowledge with a modern, transparent process so you can focus on moving in.':
-        'আমরা স্থানীয় অভিজ্ঞতা ও আধুনিক, স্বচ্ছ প্রক্রিয়া একসাথে কাজে লাগাই, যাতে আপনি নিশ্চিন্তে নতুন বাড়িতে উঠতে পারেন।',
-    'Verified listings': 'যাচাইকৃত প্রপার্টি',
-    'Every property is checked by our team before it goes online.':
-        'অনলাইনে প্রকাশের আগে প্রতিটি প্রপার্টি আমাদের টিম যাচাই করে।',
-    'Safe & transparent': 'নিরাপদ ও স্বচ্ছ',
-    'Clear prices, no hidden fees and honest advice at every step.':
-        'স্পষ্ট মূল্য, কোনো লুকানো খরচ নেই এবং প্রতিটি ধাপে সৎ পরামর্শ।',
-    'Fast move-in': 'দ্রুত বসবাস শুরু',
-    'Furnished homes ready to move in, often within the same week.':
-        'ফার্নিশড বাড়ি, প্রায়ই একই সপ্তাহে ওঠার জন্য প্রস্তুত।',
-    '24/7 support': '২৪/৭ সহায়তা',
-    'Talk to a real property expert by phone or WhatsApp any time.':
-        'যেকোনো সময় ফোন বা হোয়াটসঅ্যাপে একজন প্রপার্টি বিশেষজ্ঞের সাথে কথা বলুন।',
+    'Building homes you can trust': 'আস্থার সাথে গড়া আপনার বাড়ি',
+    'From land to keys, we handle every step with care, quality and honesty, so you can invest with confidence.':
+        'জমি থেকে চাবি হস্তান্তর পর্যন্ত প্রতিটি ধাপ আমরা যত্ন, মান ও সততার সাথে সম্পন্ন করি, যাতে আপনি নিশ্চিন্তে বিনিয়োগ করতে পারেন।',
+    'RAJUK enlisted & REHAB member': 'রাজউক তালিকাভুক্ত ও রিহ্যাব সদস্য',
+    'Officially registered, so every project follows approved plans and the rules.':
+        'আমরা আনুষ্ঠানিকভাবে নিবন্ধিত, তাই প্রতিটি প্রকল্প অনুমোদিত নকশা ও নিয়ম মেনে তৈরি হয়।',
+    // 'Quality construction' is already translated further down.
+    'Tested, branded materials and close engineering supervision at every stage.':
+        'পরীক্ষিত, ব্র্যান্ডেড নির্মাণসামগ্রী এবং প্রতিটি ধাপে প্রকৌশলীদের নিবিড় তত্ত্বাবধান।',
+    'Clear land documents': 'স্বচ্ছ জমির কাগজপত্র',
+    'Land titles and approvals are checked before a project starts, so your investment is safe.':
+        'প্রকল্প শুরুর আগেই জমির মালিকানা ও অনুমোদন যাচাই করা হয়, তাই আপনার বিনিয়োগ নিরাপদ।',
+    'Flexible share payments': 'সহজ কিস্তিতে শেয়ার মূল্য পরিশোধ',
+    'Pay for your flat or share in easy instalments that fit your budget.':
+        'আপনার বাজেট অনুযায়ী সহজ কিস্তিতে ফ্ল্যাট বা শেয়ারের মূল্য পরিশোধ করুন।',
+    'Everything in one place': 'সব সেবা এক জায়গায়',
+    'Architecture, construction, interior design and material supply from one team.':
+        'স্থাপত্য, নির্মাণ, ইন্টেরিয়র ডিজাইন ও নির্মাণসামগ্রী সরবরাহ: সবই এক টিমের কাছ থেকে।',
+    'Support after handover': 'হস্তান্তরের পরেও সহায়তা',
+    'We stay with you after you get your keys, by phone or WhatsApp.':
+        'চাবি পাওয়ার পরেও ফোন বা হোয়াটসঅ্যাপে আমরা আপনার পাশে থাকি।',
     Locations: 'এলাকাসমূহ',
     'Explore popular areas': 'জনপ্রিয় এলাকাগুলো ঘুরে দেখুন',
     "Find properties in Dhaka's most sought-after neighbourhoods.":
