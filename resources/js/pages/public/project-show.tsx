@@ -186,7 +186,8 @@ export default function ProjectShow({ slug }: Props) {
                                         key={label}
                                         className="flex items-center justify-between gap-4 py-3"
                                     >
-                                        <dt className="flex items-center gap-2.5 text-muted-foreground">
+                                        {/* Labels stay on one line; long values wrap instead */}
+                                        <dt className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-muted-foreground">
                                             <Icon className="size-4 text-gold" />
                                             {t(label)}
                                         </dt>

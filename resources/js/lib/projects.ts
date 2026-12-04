@@ -87,6 +87,7 @@ export const PROJECTS: Project[] = [
         floors: 'B+G+13 (15 storied)',
         apartments: '78',
         apartmentSize: '2500 sft (approx.)',
+        rooms: '4 Bedrooms, 1 Dining room, 1 Living room, 1 Kitchen, 4 Verandas, 4 Toilets',
         registration: '10 January 2027 (tentative)',
         constructionStart: 'June 2027 (tentative)',
         handover: 'December 2031 (tentative)',

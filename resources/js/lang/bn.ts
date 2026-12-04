@@ -650,6 +650,8 @@ export const bn: Record<string, string> = {
     'B+G+13 (15 storied)': 'বি+জি+১৩ (১৫ তলা)',
     '78': '৭৮',
     '2500 sft (approx.)': '২৫০০ বর্গফুট (প্রায়)',
+    '4 Bedrooms, 1 Dining room, 1 Living room, 1 Kitchen, 4 Verandas, 4 Toilets':
+        '৪টি বেডরুম, ১টি ডাইনিং রুম, ১টি লিভিং রুম, ১টি কিচেন, ৪টি বারান্দা, ৪টি টয়লেট',
     '10 January 2027 (tentative)': '১০ জানুয়ারি ২০২৭ (সম্ভাব্য)',
     'June 2027 (tentative)': 'জুন ২০২৭ (সম্ভাব্য)',
     'December 2031 (tentative)': 'ডিসেম্বর ২০৩১ (সম্ভাব্য)',
