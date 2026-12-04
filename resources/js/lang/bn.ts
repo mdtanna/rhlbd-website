@@ -723,6 +723,11 @@ export const bn: Record<string, string> = {
     'Gas supply if possible / cylinder provision':
         'সম্ভব হলে গ্যাস সরবরাহ / সিলিন্ডারের ব্যবস্থা',
     'Water supply': 'পানি সরবরাহ',
+    'Floor plans': 'ফ্লোর প্ল্যান',
+    '(Click a plan to see it full size)': '(পূর্ণ আকারে দেখতে প্ল্যানে ক্লিক করুন)',
+    '1st – 13th floor plan': '১ম – ১৩তম তলার ফ্লোর প্ল্যান',
+    'Ground floor plan': 'নিচতলার ফ্লোর প্ল্যান',
+    'Basement floor plan': 'বেসমেন্টের ফ্লোর প্ল্যান',
 
     'Project name to be added': 'প্রকল্পের নাম যোগ করা হবে',
     'Add a short description of this ongoing project here.':

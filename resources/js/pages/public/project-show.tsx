@@ -16,6 +16,7 @@ import {
     Layers,
     LandPlot,
     MapPin,
+    Maximize2,
     MessageCircle,
     Phone,
     Ruler,
@@ -352,6 +353,41 @@ export default function ProjectShow({ slug }: Props) {
                             />
                         )}
                     </div>
+                )}
+
+                {/* ───────────── Floor plans ───────────── */}
+                {project.floorPlans && project.floorPlans.length > 0 && (
+                    <PageSection
+                        title={t('Floor plans')}
+                        note={t('(Click a plan to see it full size)')}
+                    >
+                        <div className="grid gap-6 md:grid-cols-2">
+                            {project.floorPlans.map((plan, i) => (
+                                // The first plan (typical floor) gets the full width
+                                <a
+                                    key={plan.image}
+                                    href={plan.image}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className={cn(
+                                        'group overflow-hidden rounded-3xl border bg-card transition hover:shadow-lg',
+                                        i === 0 && 'md:col-span-2',
+                                    )}
+                                >
+                                    <img
+                                        src={plan.image}
+                                        alt={t(plan.title)}
+                                        loading="lazy"
+                                        className="block h-auto w-full bg-white"
+                                    />
+                                    <p className="flex items-center justify-between gap-2 border-t px-5 py-3 font-semibold">
+                                        {t(plan.title)}
+                                        <Maximize2 className="size-4 text-muted-foreground transition group-hover:text-gold" />
+                                    </p>
+                                </a>
+                            ))}
+                        </div>
+                    </PageSection>
                 )}
 
                 {/* ───────────── Gallery (when extra photos have been added) ───────────── */}

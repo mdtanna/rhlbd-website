@@ -65,6 +65,11 @@ export type Project = {
     strength?: string;
     /** "Utilities" list, e.g. "Water supply" */
     utilities?: string[];
+    /**
+     * Floor plan drawings for the "Floor plans" section. The first one is
+     * shown full width (the typical floor), the rest side by side.
+     */
+    floorPlans?: { title: string; image: string }[];
     /** More photos for the Gallery section (paths in public/images/) */
     gallery?: string[];
     /**
@@ -191,6 +196,20 @@ export const PROJECTS: Project[] = [
             'Electricity supply',
             'Gas supply if possible / cylinder provision',
             'Water supply',
+        ],
+        floorPlans: [
+            {
+                title: '1st – 13th floor plan',
+                image: '/images/projects/friends-park/floor-plan-typical.jpg',
+            },
+            {
+                title: 'Ground floor plan',
+                image: '/images/projects/friends-park/floor-plan-ground.jpg',
+            },
+            {
+                title: 'Basement floor plan',
+                image: '/images/projects/friends-park/floor-plan-basement.jpg',
+            },
         ],
         // The project's address; replace it with exact coordinates when known
         mapLocation: 'Road 69, Block N, Bashundhara R/A, Dhaka',
