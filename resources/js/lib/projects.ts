@@ -25,6 +25,30 @@ export type Project = {
     landArea?: string;
     floors?: string;
     apartmentSize?: string;
+
+    /*
+     * Extra details for the project's own page. Every one is optional:
+     * a row or section only appears once it has a value.
+     */
+    /** Which way the building faces, e.g. "North & East" */
+    orientation?: string;
+    /** e.g. "60" */
+    apartments?: string;
+    /** e.g. "4 Bed, 4 Bath" */
+    rooms?: string;
+    /** e.g. "3" */
+    balconies?: string;
+    /** e.g. "December 2028" */
+    handover?: string;
+    /** More photos for the Gallery section (paths in public/images/) */
+    gallery?: string[];
+    /**
+     * Shown as a Google Map. An address or "latitude,longitude",
+     * e.g. "23.8156,90.4316". Coordinates give the most exact pin.
+     */
+    mapLocation?: string;
+    /** A YouTube link for the Project Video section */
+    videoUrl?: string;
 };
 
 /**
@@ -42,10 +66,12 @@ export const PROJECTS: Project[] = [
         status: 'upcoming',
         location: 'Block-N (Ext), Bashundhara R/A, Dhaka',
         type: 'Residential',
-        image: '/images/hero-building.webp',
+        image: '/images/projects/friends-park.webp',
         landArea: '30 Katha',
         floors: 'B+G+15',
         apartmentSize: '2500 sft',
+        // The project's address; replace it with exact coordinates when known
+        mapLocation: 'Block N, Bashundhara R/A, Dhaka',
     },
     {
         name: 'Project name to be added',
@@ -89,6 +115,18 @@ export const PROJECT_STATUSES: Record<
         icon: PartyPopper,
     },
 };
+
+/**
+ * Turns a normal YouTube link (watch?v=…, youtu.be/…, shorts/…) into the
+ * address used to play it inside the page. Returns null for other links.
+ */
+export function youtubeEmbedUrl(url: string): string | null {
+    const match = url.match(
+        /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/,
+    );
+
+    return match ? `https://www.youtube.com/embed/${match[1]}` : null;
+}
 
 /** Finds a project by its slug (used by the project page). */
 export function findProject(slug: string): Project | undefined {

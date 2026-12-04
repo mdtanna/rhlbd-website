@@ -47,34 +47,7 @@ type Props = {
  * Photo shown on the right of the home page cover.
  * To use your own photo: put it in public/images/ and change this path.
  */
-const HERO_IMAGE = '/images/hero-building.webp';
-
-/**
- * White clouds in the cover sky: position, size, opacity and drift speed.
- * Negative animation delays start each cloud at a different point.
- */
-const SKY_CLOUDS = [
-    {
-        className:
-            'top-[12%] -left-[4%] w-64 opacity-90 animate-[cloud-float_20s_ease-in-out_infinite]',
-    },
-    {
-        className:
-            'top-[9%] left-[30%] w-44 opacity-80 animate-[cloud-float_26s_ease-in-out_infinite] [animation-delay:-9s]',
-    },
-    {
-        className:
-            'top-[38%] left-[36%] w-36 opacity-70 animate-[cloud-float_22s_ease-in-out_infinite] [animation-delay:-4s]',
-    },
-    {
-        className:
-            'top-[52%] -left-[6%] w-52 opacity-75 animate-[cloud-float_28s_ease-in-out_infinite] [animation-delay:-15s]',
-    },
-    {
-        className:
-            'top-[18%] -right-[3%] w-56 opacity-90 animate-[cloud-float_24s_ease-in-out_infinite] [animation-delay:-6s]',
-    },
-];
+const HERO_IMAGE = '/images/hero-tower.webp';
 
 /**
  * Official registrations shown in the "Registered Accountable" section
@@ -139,44 +112,41 @@ export default function Home({
 
             {/* ───────────────────────── Hero ───────────────────────── */}
             {/*
-              Sky cover: sky-blue background, a building photo fading in from
-              the right and slowly drifting clouds along the bottom.
+              Misty cover: a pale sky with the building rising out of a sea of
+              soft clouds. The photo fills the right side, its edges fade into
+              the sky, and layers of fog cover its lower part.
             */}
-            <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-gradient-to-b from-sky-400 via-sky-200 to-background dark:from-[#0b1530] dark:via-[#0b1530] dark:to-background">
-                {/* White fluffy clouds drifting across the blue sky (behind the photo) */}
-                {SKY_CLOUDS.map((cloud) => (
-                    <img
-                        key={cloud.className}
-                        src="/images/cloud-puffy.svg"
-                        alt=""
-                        className={cn(
-                            'cloud pointer-events-none absolute drop-shadow-sm dark:opacity-10',
-                            cloud.className,
-                        )}
-                    />
-                ))}
-
+            <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-gradient-to-b from-sky-100 via-slate-50 to-background dark:from-[#0b1530] dark:via-[#0b1530] dark:to-background">
                 {/*
-                  Cover photo on the right. It starts below the menu bar and
-                  fades out towards the text (left) and into the sky (top).
+                  Cover photo. It is cropped to show the upper part of the
+                  building; an oval mask fades every edge into the pale sky.
+                  On small screens it sits faintly behind the text.
                 */}
                 <img
                     src={HERO_IMAGE}
                     alt=""
                     style={{
                         maskImage:
-                            'linear-gradient(to right, transparent, black 30%), linear-gradient(to bottom, transparent, black 12%)',
+                            'radial-gradient(ellipse 62% 78% at 58% 38%, black 42%, transparent 80%)',
                         WebkitMaskImage:
-                            'linear-gradient(to right, transparent, black 30%), linear-gradient(to bottom, transparent, black 12%)',
-                        maskComposite: 'intersect',
-                        WebkitMaskComposite: 'source-in',
+                            'radial-gradient(ellipse 62% 78% at 58% 38%, black 42%, transparent 80%)',
                     }}
-                    className="absolute top-16 right-0 bottom-0 h-[calc(100%-4rem)] w-full object-cover object-top opacity-25 sm:opacity-40 lg:top-20 lg:h-[calc(100%-5rem)] lg:w-[58%] lg:opacity-100 dark:lg:opacity-70"
+                    className="pointer-events-none absolute inset-y-0 right-0 h-full w-full object-cover object-[50%_20%] opacity-30 sm:opacity-40 lg:w-[62%] lg:opacity-100 dark:lg:opacity-70"
                     fetchPriority="high"
                 />
 
-                {/* Misty bank of clouds along the bottom */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-background via-background/70 to-transparent" />
+                {/* Light haze so the photo's deep blue sky turns soft and misty */}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/55 via-white/20 to-transparent dark:hidden" />
+
+                {/* Sea of clouds: white fog rising from the bottom over the photo */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-background via-background/85 to-transparent" />
+
+                {/* Soft blurred cloud puffs (white and light blue) inside the fog */}
+                <div className="pointer-events-none absolute right-[8%] bottom-[22%] h-40 w-[45%] rounded-full bg-white/90 blur-3xl dark:bg-white/5" />
+                <div className="pointer-events-none absolute right-[2%] -bottom-6 h-44 w-[48%] rounded-full bg-sky-300/45 blur-3xl dark:bg-sky-800/30" />
+                <div className="pointer-events-none absolute -bottom-10 left-[6%] h-40 w-[42%] rounded-full bg-sky-200/50 blur-3xl dark:bg-sky-900/30" />
+
+                {/* Slowly drifting cloud banks along the bottom */}
                 <img
                     src="/images/cloud.svg"
                     alt=""
