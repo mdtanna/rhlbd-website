@@ -4,8 +4,11 @@ import {
     BedDouble,
     Building,
     Building2,
+    BrickWall,
     CalendarCheck,
+    CircleCheck,
     Compass,
+    Plug,
     FileText,
     Hammer,
     Hash,
@@ -19,6 +22,7 @@ import {
     Sun,
     Wallet,
 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { whatsappLink } from '@/lib/format';
@@ -297,6 +301,59 @@ export default function ProjectShow({ slug }: Props) {
                     </PageSection>
                 )}
 
+                {/* ───────────── General features & amenities ───────────── */}
+                {project.amenities && project.amenities.length > 0 && (
+                    <PageSection
+                        title={t('General features & amenities')}
+                        note={t('(Optional)')}
+                    >
+                        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                            {project.amenities.map(({ label, value }) => (
+                                <div
+                                    key={label}
+                                    className="flex gap-3 rounded-2xl border bg-card p-4"
+                                >
+                                    <CircleCheck className="mt-0.5 size-5 shrink-0 text-gold" />
+                                    <div>
+                                        <p className="font-semibold">
+                                            {t(label)}
+                                        </p>
+                                        <p className="mt-1 text-sm text-muted-foreground">
+                                            {t(value)}
+                                        </p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </PageSection>
+                )}
+
+                {/* ───────────── Construction materials + Utilities ───────────── */}
+                {(project.materials?.length || project.utilities?.length) && (
+                    <div className="grid gap-6 lg:grid-cols-2">
+                        {project.materials && project.materials.length > 0 && (
+                            <ListCard
+                                icon={BrickWall}
+                                title={t('Construction materials')}
+                                items={project.materials.map((item) => t(item))}
+                                footer={
+                                    project.strength &&
+                                    t('Strength: {value}', {
+                                        value: t(project.strength),
+                                    })
+                                }
+                            />
+                        )}
+                        {project.utilities && project.utilities.length > 0 && (
+                            <ListCard
+                                icon={Plug}
+                                title={t('Utilities')}
+                                items={project.utilities.map((item) => t(item))}
+                            />
+                        )}
+                    </div>
+                )}
+
                 {/* ───────────── Gallery (when extra photos have been added) ───────────── */}
                 {project.gallery && project.gallery.length > 0 && (
                     <PageSection title={t('Gallery')}>
@@ -358,18 +415,69 @@ export default function ProjectShow({ slug }: Props) {
     );
 }
 
-/** A titled block on the project page (About, Gallery, Location, Video). */
+/**
+ * A titled block on the project page (About, Amenities, Gallery, Location,
+ * Video). "note" is a small grey word after the title, e.g. "(Optional)".
+ */
 function PageSection({
     title,
+    note,
     children,
 }: {
     title: string;
+    note?: string;
     children: ReactNode;
 }) {
     return (
         <section>
-            <h2 className="mb-6 text-2xl font-bold md:text-3xl">{title}</h2>
+            <h2 className="mb-6 text-2xl font-bold md:text-3xl">
+                {title}
+                {note && (
+                    <span className="ml-2 text-base font-medium text-muted-foreground">
+                        {note}
+                    </span>
+                )}
+            </h2>
             {children}
+        </section>
+    );
+}
+
+/**
+ * A card with an icon, a title and a ticked list
+ * (used for Construction materials and Utilities).
+ */
+function ListCard({
+    icon: Icon,
+    title,
+    items,
+    footer,
+}: {
+    icon: LucideIcon;
+    title: string;
+    items: string[];
+    /** Optional extra line under the list, e.g. "Strength: …" */
+    footer?: string | false;
+}) {
+    return (
+        <section className="rounded-3xl border bg-card p-6">
+            <h2 className="flex items-center gap-2 text-2xl font-bold">
+                <Icon className="size-5 text-gold" />
+                {title}
+            </h2>
+            <ul className="mt-4 space-y-2.5">
+                {items.map((item) => (
+                    <li key={item} className="flex gap-2.5">
+                        <CircleCheck className="mt-0.5 size-4 shrink-0 text-gold" />
+                        <span>{item}</span>
+                    </li>
+                ))}
+            </ul>
+            {footer && (
+                <p className="mt-4 border-t pt-4 text-sm text-muted-foreground">
+                    {footer}
+                </p>
+            )}
         </section>
     );
 }

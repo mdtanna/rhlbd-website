@@ -54,6 +54,17 @@ export type Project = {
      * gave them (labels and values get Bangla entries in lang/bn.ts).
      */
     shareDetails?: { label: string; value: string }[];
+    /**
+     * "General features & amenities": what each part of the building gets
+     * (doors, fittings, tiles, lift ...). Label + value, as given by the client.
+     */
+    amenities?: { label: string; value: string }[];
+    /** "Construction materials" list, e.g. "1st class machine made bricks" */
+    materials?: string[];
+    /** Structural strength note shown under the materials list */
+    strength?: string;
+    /** "Utilities" list, e.g. "Water supply" */
+    utilities?: string[];
     /** More photos for the Gallery section (paths in public/images/) */
     gallery?: string[];
     /**
@@ -108,6 +119,78 @@ export const PROJECTS: Project[] = [
             },
             { label: 'Land area per share', value: '276.92 sft' },
             { label: 'Car parking per share', value: '1' },
+        ],
+        amenities: [
+            {
+                label: 'Main door',
+                value: 'Wooden, imported best quality standard wood',
+            },
+            {
+                label: 'Other doors',
+                value: "Flush door / shareholder's choice",
+            },
+            {
+                label: 'Bathroom doors',
+                value: "Plastic door / shareholder's choice",
+            },
+            {
+                label: 'Windows',
+                value: 'Clear glass aluminium with mosquito net',
+            },
+            {
+                label: 'Grill',
+                value: "Square & flat MS bar combination / shareholder's choice",
+            },
+            {
+                label: 'Bathroom fittings',
+                value: "All Bangladeshi made, best quality / shareholder's choice",
+            },
+            {
+                label: 'Kitchen fittings',
+                value: "All Bangladeshi made, best quality / shareholder's choice",
+            },
+            {
+                label: 'Floor tiles',
+                value: 'Bangladeshi best quality / RAK or equivalent',
+            },
+            {
+                label: 'Stairs',
+                value: 'Best quality Bangladeshi tiles with MS railing',
+            },
+            { label: 'Elevator & lobby', value: 'Floor tiles, wall granite' },
+            {
+                label: 'Painting & polishing',
+                value: 'Outside fair face; inside plastic paint or equivalent',
+            },
+            { label: 'Elevator', value: 'Mitsubishi or equivalent' },
+            {
+                label: 'Generator',
+                value: 'Best quality, Germany made, required capacity (Perkins or equivalent)',
+            },
+            {
+                label: 'Substation',
+                value: 'Standard quality, as per design requirements',
+            },
+            { label: 'Water pump', value: 'Best quality Bangladeshi pump' },
+            { label: 'Ground floor', value: 'Heavy duty parking tiles' },
+            {
+                label: 'Roof top',
+                value: 'Modern facilities with a roof top garden',
+            },
+            { label: 'Other facilities', value: 'As per standards' },
+        ],
+        materials: [
+            'Imported stone chips',
+            '1st class machine made bricks',
+            'Sylhet & white sand',
+            '500W rebar',
+            'Best quality cement (Scan / Holcim / Crown)',
+        ],
+        strength: 'As per design requirements',
+        utilities: [
+            'Electricity supply',
+            'Gas supply if possible / cylinder provision',
+            'Water supply',
         ],
         // The project's address; replace it with exact coordinates when known
         mapLocation: 'Road 69, Block N, Bashundhara R/A, Dhaka',

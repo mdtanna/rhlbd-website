@@ -661,6 +661,69 @@ export const bn: Record<string, string> = {
     'Tk 55–60 Lac (approx.)': '৳ ৫৫–৬০ লাখ (প্রায়)',
     '276.92 sft': '২৭৬.৯২ বর্গফুট',
     '1': '১',
+
+    // Project page: features, materials and utilities (Friend's Park)
+    'General features & amenities': 'সাধারণ বৈশিষ্ট্য ও সুবিধাসমূহ',
+    '(Optional)': '(ঐচ্ছিক)',
+    'Construction materials': 'নির্মাণ সামগ্রী',
+    Utilities: 'ইউটিলিটি সুবিধা',
+    'Strength: {value}': 'শক্তি: {value}',
+    'Main door': 'প্রধান দরজা',
+    'Wooden, imported best quality standard wood':
+        'কাঠের, আমদানিকৃত সেরা মানের স্ট্যান্ডার্ড কাঠ',
+    'Other doors': 'অন্যান্য দরজা',
+    "Flush door / shareholder's choice": 'ফ্লাশ ডোর / শেয়ারহোল্ডারের পছন্দ',
+    'Bathroom doors': 'বাথরুমের দরজা',
+    "Plastic door / shareholder's choice": 'প্লাস্টিক ডোর / শেয়ারহোল্ডারের পছন্দ',
+    Windows: 'জানালা',
+    'Clear glass aluminium with mosquito net':
+        'মশারির নেটসহ স্বচ্ছ কাচের অ্যালুমিনিয়াম',
+    Grill: 'গ্রিল',
+    "Square & flat MS bar combination / shareholder's choice":
+        'স্কয়ার ও ফ্ল্যাট এমএস বারের সমন্বয় / শেয়ারহোল্ডারের পছন্দ',
+    'Bathroom fittings': 'বাথরুম ফিটিংস',
+    'Kitchen fittings': 'কিচেন ফিটিংস',
+    "All Bangladeshi made, best quality / shareholder's choice":
+        'সব বাংলাদেশে তৈরি, সেরা মানের / শেয়ারহোল্ডারের পছন্দ',
+    'Floor tiles': 'ফ্লোর টাইলস',
+    'Bangladeshi best quality / RAK or equivalent':
+        'বাংলাদেশি সেরা মানের / RAK বা সমমানের',
+    Stairs: 'সিঁড়ি',
+    'Best quality Bangladeshi tiles with MS railing':
+        'এমএস রেলিংসহ সেরা মানের বাংলাদেশি টাইলস',
+    'Elevator & lobby': 'লিফট ও লবি',
+    'Floor tiles, wall granite': 'ফ্লোরে টাইলস, দেয়ালে গ্রানাইট',
+    'Painting & polishing': 'রং ও পলিশ',
+    'Outside fair face; inside plastic paint or equivalent':
+        'বাইরে ফেয়ার ফেস; ভেতরে প্লাস্টিক পেইন্ট বা সমমানের',
+    Elevator: 'লিফট',
+    'Mitsubishi or equivalent': 'Mitsubishi বা সমমানের',
+    Generator: 'জেনারেটর',
+    'Best quality, Germany made, required capacity (Perkins or equivalent)':
+        'সেরা মানের, জার্মানিতে তৈরি, প্রয়োজনীয় ক্ষমতাসম্পন্ন (Perkins বা সমমানের)',
+    Substation: 'সাবস্টেশন',
+    'Standard quality, as per design requirements':
+        'ডিজাইনের প্রয়োজন অনুযায়ী মানসম্মত',
+    'Water pump': 'পানির পাম্প',
+    'Best quality Bangladeshi pump': 'সেরা মানের বাংলাদেশি পাম্প',
+    'Ground floor': 'নিচতলা',
+    'Heavy duty parking tiles': 'হেভি ডিউটি পার্কিং টাইলস',
+    'Roof top': 'ছাদ',
+    'Modern facilities with a roof top garden': 'ছাদবাগানসহ আধুনিক সুবিধা',
+    'Other facilities': 'অন্যান্য সুবিধা',
+    'As per standards': 'মান অনুযায়ী',
+    'Imported stone chips': 'আমদানিকৃত পাথরের কুচি',
+    '1st class machine made bricks': 'প্রথম শ্রেণির মেশিনে তৈরি ইট',
+    'Sylhet & white sand': 'সিলেট ও সাদা বালু',
+    '500W rebar': '৫০০W রড',
+    'Best quality cement (Scan / Holcim / Crown)':
+        'সেরা মানের সিমেন্ট (Scan / Holcim / Crown)',
+    'As per design requirements': 'ডিজাইনের প্রয়োজন অনুযায়ী',
+    'Electricity supply': 'বিদ্যুৎ সরবরাহ',
+    'Gas supply if possible / cylinder provision':
+        'সম্ভব হলে গ্যাস সরবরাহ / সিলিন্ডারের ব্যবস্থা',
+    'Water supply': 'পানি সরবরাহ',
+
     'Project name to be added': 'প্রকল্পের নাম যোগ করা হবে',
     'Add a short description of this ongoing project here.':
         'এই চলমান প্রকল্পের একটি সংক্ষিপ্ত বিবরণ এখানে যোগ করুন।',
