@@ -491,6 +491,46 @@ export const bn: Record<string, string> = {
     'We source, compare, buy and transport materials for you, and deliver them to your site on schedule.':
         'আমরা আপনার হয়ে সামগ্রী খুঁজে, তুলনা করে, কিনে ও পরিবহন করে নির্ধারিত সময়ে আপনার সাইটে পৌঁছে দিই।',
 
+    // Project estimate & profile
+    'Before a housing project starts, you need to know what it will cost, how long it will take and whether it will pay off. We prepare detailed cost estimates, BOQs, budgets and timelines, and turn them into professional project and company profiles you can show to landowners, buyers, banks and investors.':
+        'একটি আবাসন প্রকল্প শুরুর আগে জানা দরকার এর খরচ কত হবে, কত সময় লাগবে এবং এটি লাভজনক হবে কি না। আমরা বিস্তারিত খরচের প্রাক্কলন, BOQ, বাজেট ও সময়সূচি তৈরি করি এবং সেগুলোকে পেশাদার প্রকল্প ও কোম্পানি প্রোফাইলে রূপ দিই, যা আপনি জমির মালিক, ক্রেতা, ব্যাংক ও বিনিয়োগকারীদের দেখাতে পারেন।',
+    'Site Survey & Feasibility Study': 'সাইট জরিপ ও সম্ভাব্যতা যাচাই',
+    'We study the land, location, road access, soil and RAJUK rules (FAR, setbacks, height) to see what can be built and whether the project is viable.':
+        'জমি, অবস্থান, রাস্তার সংযোগ, মাটি ও রাজউকের নিয়ম (FAR, সেটব্যাক, উচ্চতা) যাচাই করে আমরা দেখি কী নির্মাণ করা সম্ভব এবং প্রকল্পটি লাভজনক কি না।',
+    'Construction Cost Estimate': 'নির্মাণ খরচের প্রাক্কলন',
+    'A detailed estimate of the full building cost: piling, foundation, structure, brickwork, finishing, electrical, plumbing, lifts and generators.':
+        'পুরো ভবনের খরচের বিস্তারিত হিসাব: পাইলিং, ফাউন্ডেশন, কাঠামো, ইটের কাজ, ফিনিশিং, ইলেকট্রিক্যাল, প্লাম্বিং, লিফট ও জেনারেটর।',
+    'BOQ (Bill of Quantities) Preparation': 'BOQ (বিল অব কোয়ান্টিটিজ) প্রস্তুত',
+    'An item-by-item list of every work and material with quantities and rates, ready for tenders, contractors and cost control.':
+        'প্রতিটি কাজ ও সামগ্রীর পরিমাণ ও দরসহ আইটেমভিত্তিক তালিকা, যা টেন্ডার, ঠিকাদার ও খরচ নিয়ন্ত্রণের জন্য প্রস্তুত।',
+    'Material Quantity & Rate Analysis': 'সামগ্রীর পরিমাণ ও দর বিশ্লেষণ',
+    'Exact quantities of cement, rod, sand, brick, tiles and more, priced at current Dhaka market rates.':
+        'সিমেন্ট, রড, বালু, ইট, টাইলস ইত্যাদির সঠিক পরিমাণ, ঢাকার বর্তমান বাজারদরে হিসাব করা।',
+    'Project Budget & Cash Flow Planning': 'প্রকল্প বাজেট ও নগদ প্রবাহ পরিকল্পনা',
+    'A month-by-month budget showing when money is needed and where it comes from: own funds, share instalments or bank loans.':
+        'মাসভিত্তিক বাজেট, যেখানে দেখা যায় কখন অর্থ লাগবে এবং তা কোথা থেকে আসবে: নিজস্ব তহবিল, শেয়ারের কিস্তি বা ব্যাংক ঋণ।',
+    'Construction Schedule & Timeline': 'নির্মাণ সময়সূচি ও সময়রেখা',
+    'A clear work plan from approval and piling to handover, with milestones linked to payment and instalment dates.':
+        'অনুমোদন ও পাইলিং থেকে হস্তান্তর পর্যন্ত স্পষ্ট কর্মপরিকল্পনা, পেমেন্ট ও কিস্তির তারিখের সাথে মিলিয়ে ধাপসহ।',
+    'Sales Price & Profitability Analysis': 'বিক্রয়মূল্য ও লাভজনকতা বিশ্লেষণ',
+    'Cost per square foot, suggested flat and share prices, expected sales income and profit, so you can price with confidence.':
+        'প্রতি বর্গফুটের খরচ, প্রস্তাবিত ফ্ল্যাট ও শেয়ারের দাম, প্রত্যাশিত বিক্রয় আয় ও লাভ, যাতে আপনি আত্মবিশ্বাসের সাথে দাম নির্ধারণ করতে পারেন।',
+    'Risk Assessment & Cost Control': 'ঝুঁকি মূল্যায়ন ও খরচ নিয়ন্ত্রণ',
+    'We identify risks such as price rises and delays, add contingencies and track actual spending against the estimate.':
+        'দাম বৃদ্ধি ও বিলম্বের মতো ঝুঁকি চিহ্নিত করি, আকস্মিক খরচের সংস্থান রাখি এবং প্রাক্কলনের সাথে প্রকৃত খরচ মিলিয়ে দেখি।',
+    'Project Profile Preparation': 'প্রকল্প প্রোফাইল প্রস্তুত',
+    'A complete project profile: location, plot and building details, floor plans, flat sizes, features, prices and payment schedule.':
+        'সম্পূর্ণ প্রকল্প প্রোফাইল: অবস্থান, প্লট ও ভবনের বিবরণ, ফ্লোর প্ল্যান, ফ্ল্যাটের আকার, সুবিধাসমূহ, দাম ও পেমেন্ট সূচি।',
+    'Company Profile Design': 'কোম্পানি প্রোফাইল ডিজাইন',
+    'A professional company profile showing your history, management, RAJUK and REHAB credentials, completed and ongoing projects.':
+        'পেশাদার কোম্পানি প্রোফাইল, যেখানে থাকে আপনার ইতিহাস, ব্যবস্থাপনা, রাজউক ও রিহ্যাবের স্বীকৃতি, সম্পন্ন ও চলমান প্রকল্পসমূহ।',
+    'Bank Loan & Investor Proposal': 'ব্যাংক ঋণ ও বিনিয়োগকারী প্রস্তাবনা',
+    'Project proposals with cost, cash flow and return figures in the format banks and investors expect.':
+        'খরচ, নগদ প্রবাহ ও আয়ের হিসাবসহ প্রকল্প প্রস্তাবনা, ব্যাংক ও বিনিয়োগকারীরা যে ফরম্যাটে চান।',
+    'Brochure & Presentation Materials': 'ব্রোশিওর ও উপস্থাপনা সামগ্রী',
+    'Brochures, sales presentations and landowner proposals that explain your project clearly and win trust.':
+        'ব্রোশিওর, বিক্রয় উপস্থাপনা ও জমির মালিকদের জন্য প্রস্তাবনা, যা আপনার প্রকল্প স্পষ্টভাবে তুলে ধরে এবং আস্থা অর্জন করে।',
+
     // ───────────── Business products ─────────────
     'Our Business Products': 'আমাদের ব্যবসায়িক সেবাসমূহ',
     'Land and flat solutions for owners, buyers and investors in and around Dhaka.':
