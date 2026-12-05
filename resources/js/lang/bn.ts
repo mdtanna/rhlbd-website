@@ -531,6 +531,74 @@ export const bn: Record<string, string> = {
     'Brochures, sales presentations and landowner proposals that explain your project clearly and win trust.':
         'ব্রোশিওর, বিক্রয় উপস্থাপনা ও জমির মালিকদের জন্য প্রস্তাবনা, যা আপনার প্রকল্প স্পষ্টভাবে তুলে ধরে এবং আস্থা অর্জন করে।',
 
+    // Structural & electrical design
+    'A safe building starts with a strong structure and a well-planned electrical system. Our structural and electrical engineers prepare complete designs and drawings for apartment buildings and housing projects, following the Bangladesh National Building Code (BNBC 2020), RAJUK requirements and DESCO/DPDC rules, so your building is safe, approved and ready to build.':
+        'একটি নিরাপদ ভবনের শুরু মজবুত কাঠামো ও সুপরিকল্পিত বৈদ্যুতিক ব্যবস্থা থেকে। আমাদের স্ট্রাকচারাল ও ইলেকট্রিক্যাল প্রকৌশলীরা বাংলাদেশ জাতীয় ইমারত নির্মাণ বিধিমালা (BNBC 2020), রাজউকের শর্ত এবং ডেসকো/ডিপিডিসির নিয়ম মেনে অ্যাপার্টমেন্ট ভবন ও আবাসন প্রকল্পের সম্পূর্ণ ডিজাইন ও ড্রয়িং প্রস্তুত করেন, যাতে আপনার ভবন নিরাপদ, অনুমোদিত ও নির্মাণের জন্য প্রস্তুত থাকে।',
+    'Structural Design': 'স্ট্রাকচারাল ডিজাইন',
+    'Calculations and drawings that keep your building strong and safe for generations, including against earthquakes.':
+        'হিসাব ও ড্রয়িং, যা ভূমিকম্পসহ সব পরিস্থিতিতে আপনার ভবনকে প্রজন্মের পর প্রজন্ম মজবুত ও নিরাপদ রাখে।',
+    'Soil Test Review & Foundation Design': 'মাটি পরীক্ষা পর্যালোচনা ও ফাউন্ডেশন ডিজাইন',
+    'We study the soil test report and choose the right foundation, whether shallow footing, mat or pile, for your land and building height.':
+        'মাটি পরীক্ষার রিপোর্ট বিশ্লেষণ করে আপনার জমি ও ভবনের উচ্চতা অনুযায়ী সঠিক ফাউন্ডেশন বেছে নিই: শ্যালো ফুটিং, ম্যাট বা পাইল।',
+    'Pile & Pile Cap Design': 'পাইল ও পাইল ক্যাপ ডিজাইন',
+    'Pile type, length, diameter and number worked out from soil data and building load, with pile cap and grade beam details.':
+        'মাটির তথ্য ও ভবনের লোড থেকে পাইলের ধরন, দৈর্ঘ্য, ব্যাস ও সংখ্যা নির্ধারণ, পাইল ক্যাপ ও গ্রেড বিমের বিবরণসহ।',
+    'Column, Beam & Slab Design': 'কলাম, বিম ও স্ল্যাব ডিজাইন',
+    'Sizes and reinforcement of every column, beam and slab, balanced for safety, usable floor space and construction cost.':
+        'প্রতিটি কলাম, বিম ও স্ল্যাবের মাপ ও রড, নিরাপত্তা, ব্যবহারযোগ্য জায়গা ও নির্মাণ খরচের সমন্বয় রেখে।',
+    'Earthquake-Resistant Design': 'ভূমিকম্প-সহনশীল ডিজাইন',
+    'Seismic design to BNBC 2020 with shear walls and ductile detailing, essential for buildings in Dhaka.':
+        'শিয়ার ওয়াল ও ডাক্টাইল ডিটেইলিংসহ BNBC 2020 অনুযায়ী ভূমিকম্প-সহনশীল ডিজাইন, যা ঢাকার ভবনের জন্য অপরিহার্য।',
+    'Structural Analysis & Wind Load': 'স্ট্রাকচারাল বিশ্লেষণ ও বায়ুচাপ',
+    'Full 3D computer analysis (ETABS, SAFE) of dead, live, wind and earthquake loads on the whole building.':
+        'পুরো ভবনের ডেড, লাইভ, বায়ু ও ভূমিকম্প লোডের পূর্ণাঙ্গ 3D কম্পিউটার বিশ্লেষণ (ETABS, SAFE)।',
+    'Basement & Retaining Wall Design': 'বেসমেন্ট ও রিটেইনিং ওয়াল ডিজাইন',
+    'Basements, retaining walls and water-proofing details that hold back soil and water safely.':
+        'বেসমেন্ট, রিটেইনিং ওয়াল ও ওয়াটারপ্রুফিংয়ের বিবরণ, যা মাটি ও পানি নিরাপদে আটকে রাখে।',
+    'Staircase, Lift Core & Water Tank Design':
+        'সিঁড়ি, লিফট কোর ও পানির ট্যাংক ডিজাইন',
+    'Stairs, lift shafts, roof and underground water tanks and septic tanks designed as part of the structure.':
+        'সিঁড়ি, লিফট শ্যাফট, ছাদ ও ভূগর্ভস্থ পানির ট্যাংক এবং সেপটিক ট্যাংক কাঠামোর অংশ হিসেবে ডিজাইন।',
+    'Structural Drawings & Reinforcement Details': 'স্ট্রাকচারাল ড্রয়িং ও রডের বিবরণ',
+    'Clear construction drawings with bar bending details that site engineers and contractors can follow easily.':
+        'বার বেন্ডিং বিবরণসহ স্পষ্ট নির্মাণ ড্রয়িং, যা সাইট প্রকৌশলী ও ঠিকাদাররা সহজে অনুসরণ করতে পারেন।',
+    'Structural Assessment & Retrofitting': 'স্ট্রাকচারাল মূল্যায়ন ও রেট্রোফিটিং',
+    'Checking the strength of existing buildings and designing repairs or strengthening before adding floors.':
+        'বিদ্যমান ভবনের শক্তি যাচাই এবং নতুন তলা যোগ করার আগে মেরামত বা শক্তিবৃদ্ধির ডিজাইন।',
+    'Electrical Design': 'ইলেকট্রিক্যাল ডিজাইন',
+    'Safe, efficient power for every flat and common area, planned from the main supply down to each switch and socket.':
+        'প্রতিটি ফ্ল্যাট ও কমন এরিয়ার জন্য নিরাপদ ও সাশ্রয়ী বিদ্যুৎ, মূল সংযোগ থেকে প্রতিটি সুইচ ও সকেট পর্যন্ত পরিকল্পিত।',
+    'Load Calculation & Power Planning': 'লোড হিসাব ও বিদ্যুৎ পরিকল্পনা',
+    'We calculate the power each flat, lift, pump and common area needs and size the supply and cables to match.':
+        'প্রতিটি ফ্ল্যাট, লিফট, পাম্প ও কমন এরিয়ার বিদ্যুৎ চাহিদা হিসাব করে সেই অনুযায়ী সংযোগ ও ক্যাবলের মাপ ঠিক করি।',
+    'Electrical Layout Design': 'ইলেকট্রিক্যাল লেআউট ডিজাইন',
+    'Positions of lights, fans, switches, sockets and AC points in every room, planned around the furniture layout.':
+        'আসবাবপত্রের বিন্যাস মাথায় রেখে প্রতিটি রুমে লাইট, ফ্যান, সুইচ, সকেট ও এসি পয়েন্টের অবস্থান।',
+    'Substation & Utility Connection': 'সাবস্টেশন ও বিদ্যুৎ সংযোগ',
+    'Transformer, substation room and meter room design, and drawings for DESCO or DPDC connection approval.':
+        'ট্রান্সফরমার, সাবস্টেশন রুম ও মিটার রুমের ডিজাইন এবং ডেসকো বা ডিপিডিসি সংযোগ অনুমোদনের ড্রয়িং।',
+    'Generator & Changeover System': 'জেনারেটর ও চেঞ্জওভার ব্যবস্থা',
+    'Generator size and automatic changeover so lifts, pumps, stairs and essential points keep running during power cuts.':
+        'জেনারেটরের ক্ষমতা ও স্বয়ংক্রিয় চেঞ্জওভার, যাতে লোডশেডিংয়ের সময় লিফট, পাম্প, সিঁড়ি ও জরুরি পয়েন্ট চালু থাকে।',
+    'Lift, Pump & Common Area Power': 'লিফট, পাম্প ও কমন এরিয়ার বিদ্যুৎ',
+    'Power supply for lifts, water pumps, parking, lobby and stair lighting, with separate common meters.':
+        'আলাদা কমন মিটারসহ লিফট, পানির পাম্প, পার্কিং, লবি ও সিঁড়ির আলোর বিদ্যুৎ সরবরাহ।',
+    'Earthing & Lightning Protection': 'আর্থিং ও বজ্রপাত সুরক্ষা',
+    'Earthing for the whole building and lightning arresters on the roof to protect people and equipment.':
+        'মানুষ ও যন্ত্রপাতি সুরক্ষায় পুরো ভবনের আর্থিং এবং ছাদে বজ্রনিরোধক।',
+    'Fire Alarm & Emergency Lighting': 'ফায়ার অ্যালার্ম ও জরুরি আলো',
+    'Fire detection and alarm systems, exit signs and emergency lights designed to fire service requirements.':
+        'ফায়ার সার্ভিসের শর্ত অনুযায়ী অগ্নি শনাক্তকরণ ও অ্যালার্ম ব্যবস্থা, এক্সিট সাইন ও জরুরি আলো।',
+    'Intercom, CCTV, Internet & TV': 'ইন্টারকম, সিসিটিভি, ইন্টারনেট ও টিভি',
+    'Low-voltage wiring for intercom, security cameras, internet and cable TV planned into every flat.':
+        'প্রতিটি ফ্ল্যাটে ইন্টারকম, নিরাপত্তা ক্যামেরা, ইন্টারনেট ও ক্যাবল টিভির লো-ভোল্টেজ ওয়্যারিং পরিকল্পনা।',
+    'Solar Power & Energy Saving': 'সোলার বিদ্যুৎ ও জ্বালানি সাশ্রয়',
+    'Rooftop solar systems as required by RAJUK, and LED lighting and controls that lower electricity bills.':
+        'রাজউকের শর্ত অনুযায়ী ছাদে সোলার ব্যবস্থা এবং বিদ্যুৎ বিল কমাতে এলইডি আলো ও নিয়ন্ত্রণ ব্যবস্থা।',
+    'Single Line Diagrams & DB Schedules': 'সিঙ্গেল লাইন ডায়াগ্রাম ও ডিবি শিডিউল',
+    'Single line diagrams, distribution board schedules and cable sizes for safe installation and easy maintenance.':
+        'নিরাপদ স্থাপন ও সহজ রক্ষণাবেক্ষণের জন্য সিঙ্গেল লাইন ডায়াগ্রাম, ডিস্ট্রিবিউশন বোর্ড শিডিউল ও ক্যাবলের মাপ।',
+
     // ───────────── Business products ─────────────
     'Our Business Products': 'আমাদের ব্যবসায়িক সেবাসমূহ',
     'Land and flat solutions for owners, buyers and investors in and around Dhaka.':
