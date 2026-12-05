@@ -27,13 +27,18 @@ export default function AuthSplitLayout({
                     <SiteLogo variant="light" className="h-9" />
                 </Link>
 
+                {/*
+                  The company's own promise, not a customer review: a made-up
+                  testimonial would mislead visitors. Swap in a real, approved
+                  client quote here if the company gets one.
+                */}
                 <blockquote className="relative z-10 max-w-md">
                     <p className="text-2xl leading-snug font-semibold">
-                        "Found a beautiful furnished flat in Gulshan within
-                        three days. Smooth, honest and fast."
+                        "Building homes you can trust, from land to keys, with
+                        quality and honesty at every step."
                     </p>
                     <footer className="mt-4 text-sm text-white/70">
-                        Happy tenant, Gulshan-2
+                        Radient Housing Limited
                     </footer>
                 </blockquote>
             </div>
