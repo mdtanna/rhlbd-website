@@ -201,8 +201,56 @@ html {
     }
 }
 
+/*
+ * Home page cover headline.
+ * .headline-rise: a word (or line) slides up into place. Set the inline
+ *   style "--i" to 0, 1, 2 … so each one starts a little after the last.
+ * .headline-shimmer: the blue gradient on the second line slowly moves
+ *   across the letters, like light passing over glass.
+ */
+.headline-rise {
+    display: inline-block;
+    opacity: 0;
+    animation: headline-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    animation-delay: calc(var(--i, 0) * 110ms + 200ms);
+}
+
+.headline-shimmer {
+    opacity: 0;
+    background-size: 200% auto;
+    animation:
+        headline-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards,
+        headline-shimmer 6s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i, 0) * 110ms + 200ms), 1.5s;
+}
+
+@keyframes headline-rise {
+    from {
+        opacity: 0;
+        transform: translateY(0.6em);
+        filter: blur(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes headline-shimmer {
+    from {
+        background-position: 0% center;
+    }
+    to {
+        background-position: 100% center;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .cloud {
+    .cloud,
+    .headline-rise,
+    .headline-shimmer {
         animation: none !important;
+        opacity: 1 !important;
     }
 }

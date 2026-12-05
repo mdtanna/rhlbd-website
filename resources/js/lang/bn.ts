@@ -239,14 +239,14 @@ export const bn: Record<string, string> = {
         '১৩৭, নোবেল হাউজ, শান্তিনগর, ঢাকা-১২১৭, বাংলাদেশ',
 
     // ───────────── Home page ─────────────
-    'Find your next home in Dhaka': 'ঢাকায় আপনার নতুন বাড়ি খুঁজুন',
-    '{count}+ verified properties in Dhaka': 'ঢাকায় {count}+ যাচাইকৃত প্রপার্টি',
-    'Find a home that': 'খুঁজে নিন',
-    'fits your life.': 'আপনার মনের মতো বাড়ি।',
-    'Luxury apartments, furnished homes and office spaces in Gulshan, Banani, Baridhara and beyond, all verified by our local experts.':
-        'গুলশান, বনানী, বারিধারা ও আশেপাশের এলাকায় বিলাসবহুল অ্যাপার্টমেন্ট, ফার্নিশড বাড়ি ও অফিস স্পেস, সবই আমাদের স্থানীয় বিশেষজ্ঞদের দ্বারা যাচাইকৃত।',
+    'Flats, land shares & projects in Dhaka': 'ঢাকায় ফ্ল্যাট, জমির শেয়ার ও প্রকল্প',
+    'RAJUK enlisted · REHAB member': 'রাজউক তালিকাভুক্ত · রিহ্যাব সদস্য',
+    'Your dream home,': 'আপনার স্বপ্নের বাড়ি,',
+    'built with trust.': 'আস্থার সাথে নির্মিত।',
+    'Quality flats, land shares and joint venture projects in Bashundhara R/A and across Dhaka, built with care from land to keys.':
+        'বসুন্ধরা আ/এ সহ ঢাকা জুড়ে মানসম্মত ফ্ল্যাট, জমির শেয়ার ও জয়েন্ট ভেঞ্চার প্রকল্প, জমি থেকে চাবি হস্তান্তর পর্যন্ত যত্নের সাথে নির্মিত।',
     'Areas covered': 'এলাকা',
-    Support: 'সহায়তা',
+    Services: 'সেবা',
     'What we do': 'আমরা যা করি',
     'Our Services': 'আমাদের সেবাসমূহ',
     'Beyond rentals, our team supports you from design and construction to marketing.':

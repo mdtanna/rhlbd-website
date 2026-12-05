@@ -1,4 +1,6 @@
 import { Head, Link, usePage } from '@inertiajs/react';
+import { Fragment } from 'react';
+import type { CSSProperties } from 'react';
 import {
     ArrowRight,
     BadgeCheck,
@@ -122,9 +124,12 @@ export default function Home({
     const { site } = usePage().props;
     const { t, num, locale } = useT();
 
+    // First headline line, split into words so they can rise in one by one
+    const headlineWords = t('Your dream home,').split(' ');
+
     return (
         <>
-            <Head title={t('Find your next home in Dhaka')} />
+            <Head title={t('Flats, land shares & projects in Dhaka')} />
 
             {/* ───────────────────────── Hero ───────────────────────── */}
             {/*
@@ -183,9 +188,7 @@ export default function Home({
                     <div className="max-w-3xl animate-in duration-700 fade-in slide-in-from-bottom-6">
                         <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-sky-100/80 px-4 py-1.5 text-sm font-medium text-sky-700 ring-1 ring-sky-300/70 backdrop-blur dark:bg-white/10 dark:text-sky-200 dark:ring-white/20">
                             <span className="size-2 rounded-full bg-gold" />
-                            {t('{count}+ verified properties in Dhaka', {
-                                count: stats.properties,
-                            })}
+                            {t('RAJUK enlisted · REHAB member')}
                         </p>
                         <h1
                             className={cn(
@@ -196,14 +199,40 @@ export default function Home({
                                     : 'leading-[1.1]',
                             )}
                         >
-                            {t('Find a home that')}
-                            <span className="block bg-gradient-to-r from-sky-700 via-sky-500 to-cyan-400 bg-clip-text text-transparent dark:from-sky-300 dark:to-cyan-200">
-                                {t('fits your life.')}
+                            {/*
+                              Animation (classes in resources/css/app.css):
+                              the words of the first line rise in one by one,
+                              then the blue line rises and its colour slowly
+                              shimmers. The blue line moves as one piece: its
+                              gradient is clipped to the text, which can vanish
+                              if the words inside move on their own.
+                            */}
+                            {headlineWords.map((word, index) => (
+                                <Fragment key={index}>
+                                    <span
+                                        className="headline-rise"
+                                        style={
+                                            { '--i': index } as CSSProperties
+                                        }
+                                    >
+                                        {word}
+                                    </span>{' '}
+                                </Fragment>
+                            ))}
+                            <span
+                                className="headline-shimmer block bg-gradient-to-r from-sky-700 via-cyan-400 to-sky-700 bg-clip-text text-transparent dark:from-sky-300 dark:via-cyan-100 dark:to-sky-300"
+                                style={
+                                    {
+                                        '--i': headlineWords.length,
+                                    } as CSSProperties
+                                }
+                            >
+                                {t('built with trust.')}
                             </span>
                         </h1>
                         <p className="mt-6 max-w-xl text-lg text-foreground/75">
                             {t(
-                                'Luxury apartments, furnished homes and office spaces in Gulshan, Banani, Baridhara and beyond, all verified by our local experts.',
+                                'Quality flats, land shares and joint venture projects in Bashundhara R/A and across Dhaka, built with care from land to keys.',
                             )}
                         </p>
                     </div>
@@ -222,7 +251,10 @@ export default function Home({
                             value={num(stats.areas)}
                             label={t('Areas covered')}
                         />
-                        <Stat value={num('24/7')} label={t('Support')} />
+                        <Stat
+                            value={num(SERVICES.length)}
+                            label={t('Services')}
+                        />
                     </dl>
                 </div>
             </section>
