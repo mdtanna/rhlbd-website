@@ -39,19 +39,19 @@ export const bn: Record<string, string> = {
 
     // ───────────── Footer ─────────────
     'Get new listings in your inbox': 'নতুন প্রপার্টির খবর ইনবক্সে পান',
-    'Be the first to know about verified properties in Dhaka.':
-        'ঢাকার যাচাইকৃত প্রপার্টির খবর সবার আগে জানুন।',
+    'Be the first to know about new projects and flats for sale in Dhaka.':
+        'ঢাকায় আমাদের নতুন প্রকল্প ও বিক্রয়ের ফ্ল্যাটের খবর সবার আগে জানুন।',
     'Your e-mail address': 'আপনার ইমেইল ঠিকানা',
     Subscribe: 'সাবস্ক্রাইব',
-    'Trusted rental and real estate support in Dhaka. Verified properties, expert guidance and hassle-free renting.':
-        'ঢাকায় বিশ্বস্ত ভাড়া ও রিয়েল এস্টেট সহায়তা। যাচাইকৃত প্রপার্টি, অভিজ্ঞ পরামর্শ এবং ঝামেলাহীন ভাড়া।',
+    'RAJUK enlisted real estate developer in Dhaka. Quality flats, land shares and joint venture projects, built with care and honesty.':
+        'ঢাকায় রাজউক তালিকাভুক্ত রিয়েল এস্টেট ডেভেলপার। মানসম্মত ফ্ল্যাট, জমির শেয়ার ও জয়েন্ট ভেঞ্চার প্রকল্প, যত্ন ও সততার সাথে নির্মিত।',
     Explore: 'ঘুরে দেখুন',
     'All properties': 'সকল প্রপার্টি',
     'Properties for rent': 'ভাড়ার প্রপার্টি',
     'Properties for sale': 'বিক্রয়ের প্রপার্টি',
     'About us': 'আমাদের সম্পর্কে',
     'Popular areas': 'জনপ্রিয় এলাকা',
-    'Apartments in {area}': '{area}-এ অ্যাপার্টমেন্ট',
+    'Flats for sale in {area}': '{area}-এ বিক্রয়ের ফ্ল্যাট',
     'All rights reserved.': 'সর্বস্বত্ব সংরক্ষিত।',
     'Built by {name}': 'তৈরি করেছেন {name}',
     Facebook: 'ফেসবুক',

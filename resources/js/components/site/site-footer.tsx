@@ -65,7 +65,7 @@ export function SiteFooter() {
                         </h3>
                         <p className="mt-1 text-sm text-white/70">
                             {t(
-                                'Be the first to know about verified properties in Dhaka.',
+                                'Be the first to know about new projects and flats for sale in Dhaka.',
                             )}
                         </p>
                     </div>
@@ -105,7 +105,7 @@ export function SiteFooter() {
                     </Link>
                     <p className="mt-4 text-sm leading-relaxed text-white/70">
                         {t(
-                            'Trusted rental and real estate support in Dhaka. Verified properties, expert guidance and hassle-free renting.',
+                            'RAJUK enlisted real estate developer in Dhaka. Quality flats, land shares and joint venture projects, built with care and honesty.',
                         )}
                     </p>
                     {/* Social media icons (URLs come from SITE_*_URL in .env) */}
@@ -165,7 +165,7 @@ export function SiteFooter() {
                             key={area.slug}
                             href={areaPage.url(area.slug)}
                         >
-                            {t('Apartments in {area}', {
+                            {t('Flats for sale in {area}', {
                                 area: t(area.name),
                             })}
                         </FooterLink>
