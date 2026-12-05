@@ -18,6 +18,7 @@ import {
     SheetTrigger,
 } from '@/components/ui/sheet';
 import { LanguageSwitch } from '@/components/site/language-switch';
+import { ThemeSwitch } from '@/components/site/theme-switch';
 import { useT } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { useFavorites } from '@/hooks/use-favorites';
@@ -186,7 +187,7 @@ export function SiteHeader({ transparent = false }: Props) {
                     <a
                         href={`tel:${site.phone}`}
                         className={cn(
-                            'hidden items-center gap-2 text-sm font-semibold xl:flex',
+                            'hidden items-center gap-2 text-sm font-semibold whitespace-nowrap xl:flex',
                             'text-foreground',
                         )}
                     >
@@ -196,6 +197,9 @@ export function SiteHeader({ transparent = false }: Props) {
 
                     {/* English / Bangla switch */}
                     <LanguageSwitch />
+
+                    {/* Light / Dark colours (inside the mobile menu on phones) */}
+                    <ThemeSwitch className="hidden md:inline-flex" />
 
                     {/* Saved homes (kept in this browser, no login needed) */}
                     <Link
@@ -310,6 +314,7 @@ export function SiteHeader({ transparent = false }: Props) {
                                 ))}
                             </nav>
                             <div className="mt-auto flex flex-col gap-2 p-4">
+                                <ThemeSwitch className="self-start" />
                                 <Button asChild variant="outline">
                                     <Link href={saved()}>
                                         <Heart className="size-4" />{' '}

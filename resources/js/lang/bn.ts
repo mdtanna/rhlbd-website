@@ -25,6 +25,10 @@ export const bn: Record<string, string> = {
     Management: 'ব্যবস্থাপনা',
     Contact: 'যোগাযোগ',
     'Saved homes': 'সংরক্ষিত বাড়ি',
+    // Light / Dark switch in the top menu
+    'Colour theme': 'রঙের থিম',
+    Light: 'লাইট',
+    Dark: 'ডার্ক',
     Admin: 'অ্যাডমিন',
     'Admin panel': 'অ্যাডমিন প্যানেল',
     'My properties': 'আমার প্রপার্টি',
