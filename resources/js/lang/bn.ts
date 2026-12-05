@@ -53,7 +53,7 @@ export const bn: Record<string, string> = {
     'Popular areas': 'জনপ্রিয় এলাকা',
     'Apartments in {area}': '{area}-এ অ্যাপার্টমেন্ট',
     'All rights reserved.': 'সর্বস্বত্ব সংরক্ষিত।',
-    'Made with care in Dhaka': 'ঢাকায় যত্নের সাথে তৈরি',
+    'Built by {name}': 'তৈরি করেছেন {name}',
     Facebook: 'ফেসবুক',
     Instagram: 'ইনস্টাগ্রাম',
     YouTube: 'ইউটিউব',

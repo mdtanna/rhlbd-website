@@ -204,7 +204,8 @@ export function SiteFooter() {
                         © {new Date().getFullYear()} {name}.{' '}
                         {t('All rights reserved.')}
                     </p>
-                    <p>{t('Made with care in Dhaka')}</p>
+                    {/* Developer credit (the name stays in English in Bangla too) */}
+                    <p>{t('Built by {name}', { name: 'Md Mostafa Tanna' })}</p>
                 </div>
             </div>
         </footer>
