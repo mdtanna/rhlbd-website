@@ -406,7 +406,7 @@ export default function Home({
                         photo, so object-position keeps the sign in view when
                         the box is cropped wide on tablets. */}
                     <img
-                        src="/images/about/office-entrance.jpg"
+                        src="/images/about/office-entrance.webp"
                         alt={t('Radient Housing Limited office entrance')}
                         loading="lazy"
                         className="aspect-[4/5] w-full rounded-3xl object-cover object-[50%_25%] shadow-2xl sm:aspect-[4/3] lg:aspect-[4/5]"
