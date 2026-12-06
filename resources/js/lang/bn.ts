@@ -57,7 +57,7 @@ export const bn: Record<string, string> = {
     Facebook: 'ফেসবুক',
     Instagram: 'ইনস্টাগ্রাম',
     YouTube: 'ইউটিউব',
-    LinkedIn: 'লিংকডইন',
+    TikTok: 'টিকটক',
 
     // ───────────── Shared bits ─────────────
     'Saved to your favourites.': 'আপনার পছন্দের তালিকায় যোগ হয়েছে।',

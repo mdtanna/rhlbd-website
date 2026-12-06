@@ -3,16 +3,15 @@ import {
     ArrowRight,
     Facebook,
     Instagram,
-    Linkedin,
     Mail,
     MapPin,
     Phone,
     Youtube,
 } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
-import type { FormEvent } from 'react';
+import type { ComponentType, FormEvent } from 'react';
 import SiteLogo from '@/components/site-logo';
 import InputError from '@/components/input-error';
+import { TikTokIcon } from '@/components/site/tiktok-icon';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useT } from '@/lib/i18n';
@@ -28,12 +27,13 @@ import type { SiteSettings } from '@/types';
 const SOCIAL_LINKS: {
     key: keyof SiteSettings['social'];
     label: string;
-    icon: LucideIcon;
+    // A lucide icon, or our own TikTok logo (lucide has none)
+    icon: ComponentType<{ className?: string }>;
 }[] = [
     { key: 'facebook', label: 'Facebook', icon: Facebook },
     { key: 'instagram', label: 'Instagram', icon: Instagram },
     { key: 'youtube', label: 'YouTube', icon: Youtube },
-    { key: 'linkedin', label: 'LinkedIn', icon: Linkedin },
+    { key: 'tiktok', label: 'TikTok', icon: TikTokIcon },
 ];
 
 /**

@@ -28,10 +28,10 @@ return [
     // Social media pages shown as icons in the footer.
     // Leave a value empty in .env and its icon is still shown, but not clickable.
     'social' => [
-        'facebook' => env('SITE_FACEBOOK_URL'),
-        'instagram' => env('SITE_INSTAGRAM_URL'),
-        'youtube' => env('SITE_YOUTUBE_URL'),
-        'linkedin' => env('SITE_LINKEDIN_URL'),
+        'facebook' => env('SITE_FACEBOOK_URL', 'https://www.facebook.com/radienthousinglimited'),
+        'instagram' => env('SITE_INSTAGRAM_URL', 'https://www.instagram.com/radienthousinglimited'),
+        'youtube' => env('SITE_YOUTUBE_URL', 'https://www.youtube.com/radienthousinglimited'),
+        'tiktok' => env('SITE_TIKTOK_URL'),
     ],
 
     // Passwords for the demo accounts created by "php artisan db:seed".

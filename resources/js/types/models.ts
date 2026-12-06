@@ -97,7 +97,7 @@ export type SiteSettings = {
         facebook: string | null;
         instagram: string | null;
         youtube: string | null;
-        linkedin: string | null;
+        tiktok: string | null;
     };
     currency: string;
 };
