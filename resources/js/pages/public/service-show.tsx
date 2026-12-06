@@ -54,6 +54,7 @@ export default function ServiceShow({ slug, group = 'services' }: Props) {
     }
 
     const Icon = service.icon;
+    const hasCover = Boolean(service.cover);
 
     // A service either has titled sections, or one plain list of items
     const sections: ServiceSection[] = service.sections ?? [
@@ -75,12 +76,43 @@ export default function ServiceShow({ slug, group = 'services' }: Props) {
         <>
             <Head title={t(service.title)} />
 
-            {/* Intro on a soft sky background, matching the home page cover */}
-            <section className="bg-gradient-to-b from-sky-100 to-background dark:from-[#0b1530] dark:to-background">
-                <div className="container-page py-12 lg:py-20">
+            {/*
+              Intro. With a cover photo: the photo fills the section behind a
+              dark navy overlay so the white text stays readable. Without one:
+              a soft sky background, matching the home page cover.
+            */}
+            <section
+                className={cn(
+                    'relative isolate overflow-hidden',
+                    hasCover
+                        ? 'mb-16 bg-[#0b1530] text-white'
+                        : 'bg-gradient-to-b from-sky-100 to-background dark:from-[#0b1530] dark:to-background',
+                )}
+            >
+                {hasCover && (
+                    <>
+                        <img
+                            src={service.cover}
+                            alt=""
+                            className="absolute inset-0 -z-20 size-full object-cover object-[center_35%]"
+                        />
+                        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#0b1530]/80 via-[#0b1530]/65 to-[#0b1530]/90" />
+                    </>
+                )}
+                <div
+                    className={cn(
+                        'container-page',
+                        hasCover ? 'py-16 lg:py-28' : 'py-12 lg:py-20',
+                    )}
+                >
                     <Link
                         href={home()}
-                        className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"
+                        className={cn(
+                            'inline-flex items-center gap-1.5 text-sm font-medium',
+                            hasCover
+                                ? 'text-white/80 hover:text-white'
+                                : 'text-muted-foreground hover:text-foreground',
+                        )}
                     >
                         <ArrowLeft className="size-4" /> {t('Back to home')}
                     </Link>
@@ -98,7 +130,14 @@ export default function ServiceShow({ slug, group = 'services' }: Props) {
                             {t(service.title)}
                         </h1>
                         {service.intro && (
-                            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+                            <p
+                                className={cn(
+                                    'mt-5 max-w-2xl text-lg leading-relaxed',
+                                    hasCover
+                                        ? 'text-white/85'
+                                        : 'text-muted-foreground',
+                                )}
+                            >
                                 {t(service.intro)}
                             </p>
                         )}

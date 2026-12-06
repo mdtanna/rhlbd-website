@@ -111,6 +111,12 @@ export type Service = {
     summary?: string;
     /** Intro paragraph at the top of the service page */
     intro?: string;
+    /**
+     * Optional cover photo behind the page title, e.g.
+     * "/images/projects/friends-park.webp". Leave it out to keep the plain
+     * sky-blue top section.
+     */
+    cover?: string;
     /** What this service includes, shown as cards on the service page */
     items?: ServiceItem[];
     /** Use instead of "items" to split the page into titled sections */
