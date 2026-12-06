@@ -270,7 +270,8 @@ export const bn: Record<string, string> = {
         'ঢাকা জুড়ে বিক্রয়ের জন্য অ্যাপার্টমেন্ট, পেন্টহাউস ও প্রপার্টি, আমাদের টিম দ্বারা যাচাইকৃত।',
     "Our team's favourite listings this week.":
         'এই সপ্তাহে আমাদের টিমের পছন্দের প্রপার্টি।',
-    'Bright modern living room': 'উজ্জ্বল আধুনিক বসার ঘর',
+    'Radient Housing Limited office entrance':
+        'Radient Housing Limited-এর অফিসের প্রবেশপথ',
     'Why choose us': 'কেন আমাদের বেছে নেবেন',
     'Building homes you can trust': 'আস্থার সাথে গড়া আপনার বাড়ি',
     'From land to keys, we handle every step with care, quality and honesty, so you can invest with confidence.':

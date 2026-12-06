@@ -402,11 +402,14 @@ export default function Home({
             {/* ───────────────────────── Why us ───────────────────────── */}
             <section className="container-page grid items-center gap-12 pb-24 lg:grid-cols-2">
                 <div className="relative">
+                    {/* Photo of the client's own office entrance. It is a tall
+                        photo, so object-position keeps the sign in view when
+                        the box is cropped wide on tablets. */}
                     <img
-                        src="/images/properties/living-5.jpg"
-                        alt={t('Bright modern living room')}
+                        src="/images/about/office-entrance.jpg"
+                        alt={t('Radient Housing Limited office entrance')}
                         loading="lazy"
-                        className="aspect-[4/5] w-full rounded-3xl object-cover shadow-2xl sm:aspect-[4/3] lg:aspect-[4/5]"
+                        className="aspect-[4/5] w-full rounded-3xl object-cover object-[50%_25%] shadow-2xl sm:aspect-[4/3] lg:aspect-[4/5]"
                     />
                 </div>
                 <div>
