@@ -2,9 +2,9 @@ import { Head, Link } from '@inertiajs/react';
 import {
     ArrowRight,
     BadgeCheck,
+    Headset,
     HeartHandshake,
-    KeyRound,
-    Sparkles,
+    Wallet,
 } from 'lucide-react';
 import { SectionHeading } from '@/components/site/section-heading';
 import { Button } from '@/components/ui/button';
@@ -25,14 +25,14 @@ const VALUES = [
         text: 'Clear prices, fair agreements and no hidden charges, ever.',
     },
     {
-        icon: KeyRound,
-        title: 'Easy lease terms',
-        text: 'Flexible contracts for families, expatriates and companies.',
+        icon: Wallet,
+        title: 'Flexible share payments',
+        text: 'Pay for your flat or share in easy instalments that fit your budget.',
     },
     {
-        icon: Sparkles,
-        title: 'Free listing',
-        text: 'Property owners can list with us at no upfront cost.',
+        icon: Headset,
+        title: 'Support after handover',
+        text: 'We stay with you after you get your keys, by phone or WhatsApp.',
     },
 ];
 
@@ -57,7 +57,7 @@ export default function About() {
                     </h1>
                     <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
                         {t(
-                            'We help families, expatriates and companies find the right place to live and work. Whether you want to rent, buy or list a property, our local team makes the process transparent and stress-free across Gulshan, Banani, Baridhara and nearby areas.',
+                            'Radient Housing Limited is a RAJUK-enlisted real estate developer and REHAB member in Dhaka. We build quality apartments, sell flats and land shares, and develop land together with landowners, with clear documents and honest dealing from the first meeting to handover.',
                         )}
                     </p>
                     <div className="mt-8 flex flex-wrap gap-3">
@@ -77,18 +77,23 @@ export default function About() {
                         </Button>
                     </div>
                 </div>
+                {/* Photos of our own office (reception and work area) */}
                 <div className="grid grid-cols-2 gap-4">
                     <img
-                        src="/images/properties/living-6.jpg"
-                        alt=""
+                        src="/images/about/office-reception.jpg"
+                        alt={t(
+                            'Reception of the Radient Housing Limited office',
+                        )}
                         loading="lazy"
-                        className="aspect-[3/4] rounded-3xl object-cover"
+                        className="aspect-[3/4] rounded-3xl object-cover object-[50%_center]"
                     />
                     <img
-                        src="/images/properties/exterior-3.jpg"
-                        alt=""
+                        src="/images/about/office-workspace.jpg"
+                        alt={t(
+                            'Work area in the Radient Housing Limited office',
+                        )}
                         loading="lazy"
-                        className="mt-10 aspect-[3/4] rounded-3xl object-cover"
+                        className="mt-10 aspect-[3/4] rounded-3xl object-cover object-[55%_center]"
                     />
                 </div>
             </section>

@@ -854,22 +854,20 @@ export const bn: Record<string, string> = {
     // ───────────── About ─────────────
     'Your trusted partner for property in Dhaka':
         'ঢাকায় প্রপার্টির জন্য আপনার বিশ্বস্ত সঙ্গী',
-    'We help families, expatriates and companies find the right place to live and work. Whether you want to rent, buy or list a property, our local team makes the process transparent and stress-free across Gulshan, Banani, Baridhara and nearby areas.':
-        'আমরা পরিবার, প্রবাসী ও প্রতিষ্ঠানকে থাকা ও কাজের সঠিক জায়গা খুঁজে পেতে সাহায্য করি। আপনি ভাড়া নিতে, কিনতে বা প্রপার্টি তালিকাভুক্ত করতে চান, গুলশান, বনানী, বারিধারা ও আশেপাশের এলাকায় আমাদের স্থানীয় টিম পুরো প্রক্রিয়াটি স্বচ্ছ ও চাপমুক্ত করে তোলে।',
+    'Radient Housing Limited is a RAJUK-enlisted real estate developer and REHAB member in Dhaka. We build quality apartments, sell flats and land shares, and develop land together with landowners, with clear documents and honest dealing from the first meeting to handover.':
+        'Radient Housing Limited ঢাকার একটি রাজউক তালিকাভুক্ত রিয়েল এস্টেট ডেভেলপার ও রিহ্যাব সদস্য। আমরা মানসম্মত অ্যাপার্টমেন্ট নির্মাণ করি, ফ্ল্যাট ও জমির শেয়ার বিক্রি করি এবং জমির মালিকদের সাথে যৌথভাবে জমি উন্নয়ন করি; প্রথম সাক্ষাৎ থেকে হস্তান্তর পর্যন্ত স্বচ্ছ কাগজপত্র ও সৎ লেনদেনের সাথে।',
     'Browse properties': 'প্রপার্টি দেখুন',
     'What we stand for': 'আমাদের মূল্যবোধ',
+    'Reception of the Radient Housing Limited office':
+        'Radient Housing Limited অফিসের অভ্যর্থনা কক্ষ',
+    'Work area in the Radient Housing Limited office':
+        'Radient Housing Limited অফিসের কর্মস্থল',
     'Verified properties': 'যাচাইকৃত প্রপার্টি',
     'We visit and check every listing so what you see is what you get.':
         'আমরা প্রতিটি প্রপার্টি সরেজমিনে দেখে যাচাই করি, তাই আপনি যা দেখেন তা-ই পান।',
     'Honest advice': 'সৎ পরামর্শ',
     'Clear prices, fair agreements and no hidden charges, ever.':
         'স্পষ্ট মূল্য, ন্যায্য চুক্তি এবং কখনোই কোনো লুকানো খরচ নেই।',
-    'Easy lease terms': 'সহজ ভাড়ার শর্ত',
-    'Flexible contracts for families, expatriates and companies.':
-        'পরিবার, প্রবাসী ও প্রতিষ্ঠানের জন্য নমনীয় চুক্তি।',
-    'Free listing': 'বিনামূল্যে তালিকাভুক্তি',
-    'Property owners can list with us at no upfront cost.':
-        'প্রপার্টির মালিকরা কোনো অগ্রিম খরচ ছাড়াই আমাদের কাছে তালিকাভুক্ত করতে পারেন।',
 
     // Our Story
     'Building homes, and trust, in Dhaka': 'ঢাকায় বাড়ি গড়ি, আস্থাও গড়ি',
