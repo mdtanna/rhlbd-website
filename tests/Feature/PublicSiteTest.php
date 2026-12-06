@@ -134,6 +134,28 @@ class PublicSiteTest extends TestCase
         $this->get('/language/fr')->assertNotFound();
     }
 
+    public function test_unknown_pages_show_the_404_page(): void
+    {
+        // An address that matches no route at all
+        $this->get('/this-page-does-not-exist')
+            ->assertNotFound()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('public/not-found')
+                // The fallback route runs the web middleware, so the footer data is there
+                ->has('site')
+                ->has('locale'));
+
+        // A route that exists, but the record does not
+        $this->get('/properties/no-such-property')
+            ->assertNotFound()
+            ->assertInertia(fn (Assert $page) => $page->component('public/not-found'));
+
+        // JSON requests still get a plain JSON error
+        $this->getJson('/this-page-does-not-exist')
+            ->assertNotFound()
+            ->assertJsonStructure(['message']);
+    }
+
     public function test_business_product_pages_load(): void
     {
         $slugs = [

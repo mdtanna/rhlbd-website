@@ -8,6 +8,7 @@ import { findBusinessProduct } from '@/lib/business';
 import { findService } from '@/lib/services';
 import type { ServiceSection } from '@/lib/services';
 import { cn } from '@/lib/utils';
+import NotFound from '@/pages/public/not-found';
 import { home } from '@/routes';
 import { show as contact } from '@/routes/contact';
 
@@ -33,24 +34,9 @@ export default function ServiceShow({ slug, group = 'services' }: Props) {
     const service = isBusiness ? findBusinessProduct(slug) : findService(slug);
     const { t, num } = useT();
 
-    // Unknown slug, or a service without a page yet
+    // Unknown slug, or a service without a page yet: show the site's 404 page
     if (!service || (!service.items && !service.sections)) {
-        return (
-            <>
-                <Head title={t('Service not found')} />
-                <section className="container-page py-24 text-center">
-                    <h1 className="text-3xl font-bold">
-                        {t('Service not found')}
-                    </h1>
-                    <p className="mt-3 text-muted-foreground">
-                        {t('This service page does not exist yet.')}
-                    </p>
-                    <Button asChild className="mt-6 rounded-full">
-                        <Link href={home()}>{t('Back to home')}</Link>
-                    </Button>
-                </section>
-            </>
-        );
+        return <NotFound />;
     }
 
     const Icon = service.icon;

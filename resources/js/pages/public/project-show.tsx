@@ -30,6 +30,7 @@ import { whatsappLink } from '@/lib/format';
 import { useT } from '@/lib/i18n';
 import { findProject, PROJECT_STATUSES, youtubeEmbedUrl } from '@/lib/projects';
 import { cn } from '@/lib/utils';
+import NotFound from '@/pages/public/not-found';
 import { show as contact } from '@/routes/contact';
 import { index as allProjects } from '@/routes/projects';
 
@@ -52,26 +53,9 @@ export default function ProjectShow({ slug }: Props) {
     const project = findProject(slug);
     const { t } = useT();
 
-    // Unknown slug (e.g. a mistyped link): show a friendly message instead of a broken page
+    // Unknown slug (e.g. a mistyped link): show the site's 404 page
     if (!project) {
-        return (
-            <>
-                <Head title={t('Project not found')} />
-                <section className="container-page py-24 text-center">
-                    <h1 className="text-3xl font-bold">
-                        {t('Project not found')}
-                    </h1>
-                    <p className="mt-3 text-muted-foreground">
-                        {t('This project does not exist or has been removed.')}
-                    </p>
-                    <Button asChild className="mt-6 rounded-full">
-                        <Link href={allProjects()}>
-                            {t('See all projects')}
-                        </Link>
-                    </Button>
-                </section>
-            </>
-        );
+        return <NotFound />;
     }
 
     const meta = PROJECT_STATUSES[project.status];

@@ -121,3 +121,8 @@ Route::middleware('auth')->group(function () {
 
 require __DIR__.'/settings.php';
 require __DIR__.'/admin.php';
+
+// Any other address: show the "404 Page not found" page. Going through a
+// route (instead of letting Laravel fail before any route) means the web
+// middleware runs, so the page gets the language, menu and footer data.
+Route::fallback(fn () => abort(404));

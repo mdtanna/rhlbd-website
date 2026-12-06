@@ -79,6 +79,14 @@ export const bn: Record<string, string> = {
     'Back to home': 'হোমে ফিরে যান',
     'Loading…': 'লোড হচ্ছে…',
 
+    // 404 page
+    'Page not found': 'পেজটি পাওয়া যায়নি',
+    'Error 404': 'ত্রুটি ৪০৪',
+    'This page is still under construction, or it has moved. Let us take you back to solid ground.':
+        'এই পেজটি এখনো নির্মাণাধীন, অথবা এটি সরিয়ে নেওয়া হয়েছে। চলুন, আপনাকে নিরাপদ জায়গায় ফিরিয়ে নিই।',
+    'A crane lifting the number 404, with a truck and road barriers':
+        'একটি ক্রেন ৪০৪ সংখ্যাটি তুলছে, পাশে একটি ট্রাক ও রাস্তার ব্যারিয়ার',
+
     // ───────────── Search box & filters ─────────────
     Rent: 'ভাড়া',
     Buy: 'কিনুন',
@@ -318,8 +326,6 @@ export const bn: Record<string, string> = {
     'Digital Marketing': 'ডিজিটাল মার্কেটিং',
     'Project Estimate & Profile': 'প্রকল্প প্রাক্কলন ও প্রোফাইল',
     'Structural & Electrical Design': 'স্ট্রাকচারাল ও ইলেকট্রিক্যাল ডিজাইন',
-    'Service not found': 'সেবাটি পাওয়া যায়নি',
-    'This service page does not exist yet.': 'এই সেবার পৃষ্ঠাটি এখনও তৈরি হয়নি।',
     'Hello, I would like to know more about your {service} services.':
         'হ্যালো, আমি আপনাদের {service} সেবা সম্পর্কে আরও জানতে চাই।',
     'Our services': 'আমাদের সেবা',
@@ -715,10 +721,6 @@ export const bn: Record<string, string> = {
     '{status} project': '{status} প্রকল্প',
     'No projects to show here yet.': 'এখানে দেখানোর মতো কোনো প্রকল্প এখনও নেই।',
     'Interested in one of our projects?': 'আমাদের কোনো প্রকল্পে আগ্রহী?',
-    'Project not found': 'প্রকল্পটি পাওয়া যায়নি',
-    'This project does not exist or has been removed.':
-        'এই প্রকল্পটির অস্তিত্ব নেই অথবা সরিয়ে ফেলা হয়েছে।',
-    'See all projects': 'সকল প্রকল্প দেখুন',
     'All projects': 'সকল প্রকল্প',
     'Hello, I am interested in the {project} project.':
         'হ্যালো, আমি {project} প্রকল্পটিতে আগ্রহী।',
