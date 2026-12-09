@@ -70,7 +70,7 @@ export default function Management() {
             <section className="container-page py-16 lg:py-24">
                 <SectionHeading
                     eyebrow={t('Management')}
-                    title={t('The people behind Radient Housing')}
+                    title={t('Board of Directors')}
                     description={t(
                         'An experienced leadership team that brings together property, engineering and customer service.',
                     )}

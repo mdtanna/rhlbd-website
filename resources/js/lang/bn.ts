@@ -897,7 +897,7 @@ export const bn: Record<string, string> = {
         'মান, সততা ও গ্রাহকসেবার জন্য পরিচিত ঢাকার সবচেয়ে বিশ্বস্ত আবাসন ও নির্মাণ সঙ্গী হওয়া।',
 
     // Management
-    'The people behind Radient Housing': 'Radient Housing-এর নেপথ্যের মানুষেরা',
+    'Board of Directors': 'পরিচালনা পর্ষদ',
     'An experienced leadership team that brings together property, engineering and customer service.':
         'প্রপার্টি, প্রকৌশল ও গ্রাহকসেবার সমন্বয়ে গঠিত একটি অভিজ্ঞ নেতৃত্ব দল।',
     'Read our story': 'আমাদের গল্প পড়ুন',
