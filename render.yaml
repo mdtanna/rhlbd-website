@@ -62,4 +62,4 @@ services:
           - key: SITE_EMAIL
             value: 'radienthousing@gmail.com'
           - key: SITE_ADDRESS
-            value: '137, Nobel House, Shantinagar, Dhaka-1217, Bangladesh'
+            value: 'House No-137, Nobel House (9th Floor), Shantinagar, Dhaka-1217, Bangladesh'

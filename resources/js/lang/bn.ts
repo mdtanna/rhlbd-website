@@ -243,8 +243,8 @@ export const bn: Record<string, string> = {
         'ঢাকার সেরা এলাকাগুলোতে যাচাইকৃত সম্পূর্ণ ভবন দেখুন।',
 
     // Office address (config/site.php)
-    '137, Nobel House, Shantinagar, Dhaka-1217, Bangladesh':
-        '১৩৭, নোবেল হাউজ, শান্তিনগর, ঢাকা-১২১৭, বাংলাদেশ',
+    'House No-137, Nobel House (9th Floor), Shantinagar, Dhaka-1217, Bangladesh':
+        'বাড়ি নং-১৩৭, নোবেল হাউজ (৯ম তলা), শান্তিনগর, ঢাকা-১২১৭, বাংলাদেশ',
 
     // ───────────── Home page ─────────────
     'Flats, land shares & projects in Dhaka': 'ঢাকায় ফ্ল্যাট, জমির শেয়ার ও প্রকল্প',

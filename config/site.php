@@ -23,7 +23,7 @@ return [
 
     'email' => env('SITE_EMAIL', 'radienthousing@gmail.com'),
 
-    'address' => env('SITE_ADDRESS', '137, Nobel House, Shantinagar, Dhaka-1217, Bangladesh'),
+    'address' => env('SITE_ADDRESS', 'House No-137, Nobel House (9th Floor), Shantinagar, Dhaka-1217, Bangladesh'),
 
     // Social media pages shown as icons in the footer.
     // Leave a value empty in .env and its icon is still shown, but not clickable.
