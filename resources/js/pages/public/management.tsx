@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
-import { ArrowRight, UserRound } from 'lucide-react';
+import { ArrowRight, Minus, Plus, UserRound } from 'lucide-react';
+import { useState } from 'react';
 import { SectionHeading } from '@/components/site/section-heading';
 import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
@@ -7,19 +8,29 @@ import { ourStory } from '@/routes';
 import { show as contact } from '@/routes/contact';
 
 /**
- * The management team, in display order.
+ * The Chairman gets a large profile at the top of the page (photo on one
+ * side, name, role and his message on the other), like many company
+ * "Board of Directors" pages. The message is the client's own text
+ * (2026-12-09); each paragraph is a separate string so it can be translated.
+ */
+const CHAIRMAN = {
+    name: 'MD. Sharif Hossain',
+    role: 'Chairman',
+    photo: '/images/team/chairman.webp',
+    message: [
+        'At Radient Housing Limited, our vision is to redefine the standards of real estate development in Bangladesh by delivering projects that combine modern design, quality construction, and lasting value. We believe that a home is more than just a structure—it is a place where dreams are built and futures are shaped.',
+        'Our commitment to excellence, transparency, and customer satisfaction drives every aspect of our work. With a focus on innovation and sustainability, we aim to create developments that not only meet the needs of today but also stand strong for generations to come.',
+        'We sincerely thank our valued clients and partners for their trust and continued support as we move forward with confidence and ambition.',
+    ],
+};
+
+/**
+ * The rest of the board, shown as cards under the Chairman, in display order.
  *
  * To add a person: copy an entry, put their photo in public/images/team/
  * and set "photo" to its path. Without a photo an icon is shown.
  */
 const TEAM: { name: string; role: string; photo?: string; bio: string }[] = [
-    {
-        // New Chairman (2026-12-09). No photo yet: the old chairman.jpg
-        // shows the previous Chairman, so the card shows a placeholder icon.
-        name: 'MD. Sharif Hossain',
-        role: 'Chairman',
-        bio: 'Sets the long-term direction of Radient Housing Limited.',
-    },
     {
         name: 'Md. Ashaduzzaman',
         role: 'Vice Chairman',
@@ -65,6 +76,9 @@ const TEAM: { name: string; role: string; photo?: string; bio: string }[] = [
  */
 export default function Management() {
     const { t } = useT();
+    // The Chairman's message starts folded (first paragraph, a few lines)
+    // so the page isn't a wall of text; "Show more" opens all of it.
+    const [messageOpen, setMessageOpen] = useState(false);
 
     return (
         <>
@@ -79,6 +93,55 @@ export default function Management() {
                     )}
                     align="center"
                 />
+
+                {/* ───────── Chairman profile ───────── */}
+                <div className="mb-16 grid items-center gap-10 lg:mb-20 lg:grid-cols-2 lg:gap-16">
+                    <img
+                        src={CHAIRMAN.photo}
+                        alt={t(CHAIRMAN.name)}
+                        className="aspect-[4/5] w-full max-w-md justify-self-center rounded-3xl object-cover object-top shadow-2xl lg:max-w-none"
+                    />
+                    <div>
+                        <h2 className="text-2xl font-bold tracking-wide uppercase sm:text-3xl">
+                            {t(CHAIRMAN.name)}
+                        </h2>
+                        <p className="mt-3 text-lg tracking-wide text-gold uppercase">
+                            {t(CHAIRMAN.role)}
+                        </p>
+                        <div
+                            id="chairman-message"
+                            className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg"
+                        >
+                            {(messageOpen
+                                ? CHAIRMAN.message
+                                : CHAIRMAN.message.slice(0, 1)
+                            ).map((paragraph) => (
+                                <p
+                                    key={paragraph}
+                                    className={
+                                        messageOpen ? undefined : 'line-clamp-4'
+                                    }
+                                >
+                                    {t(paragraph)}
+                                </p>
+                            ))}
+                        </div>
+                        <button
+                            type="button"
+                            onClick={() => setMessageOpen((open) => !open)}
+                            aria-expanded={messageOpen}
+                            aria-controls="chairman-message"
+                            className="mt-6 inline-flex items-center gap-2 border-b border-current pb-1 text-sm font-semibold tracking-wide uppercase transition hover:text-gold"
+                        >
+                            {messageOpen ? t('Show less') : t('Show more')}
+                            {messageOpen ? (
+                                <Minus className="size-4" />
+                            ) : (
+                                <Plus className="size-4" />
+                            )}
+                        </button>
+                    </div>
+                </div>
 
                 {/* flex-wrap + justify-center keeps a shorter last row centred */}
                 <div className="flex flex-wrap justify-center gap-6">

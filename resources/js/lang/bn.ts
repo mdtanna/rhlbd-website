@@ -905,8 +905,15 @@ export const bn: Record<string, string> = {
     'Vice Chairman': 'ভাইস চেয়ারম্যান',
     'Managing Director': 'ব্যবস্থাপনা পরিচালক',
     'Deputy Managing Director': 'উপ-ব্যবস্থাপনা পরিচালক',
-    'Sets the long-term direction of Radient Housing Limited.':
-        'Radient Housing Limited-এর দীর্ঘমেয়াদী দিকনির্দেশনা ঠিক করেন।',
+    // Chairman's message (client's text, 2026-12-09)
+    'At Radient Housing Limited, our vision is to redefine the standards of real estate development in Bangladesh by delivering projects that combine modern design, quality construction, and lasting value. We believe that a home is more than just a structure—it is a place where dreams are built and futures are shaped.':
+        'Radient Housing Limited-এ আমাদের লক্ষ্য হলো আধুনিক নকশা, মানসম্পন্ন নির্মাণ ও দীর্ঘস্থায়ী মূল্যের সমন্বয়ে প্রকল্প উপহার দিয়ে বাংলাদেশে আবাসন উন্নয়নের মান নতুনভাবে সংজ্ঞায়িত করা। আমরা বিশ্বাস করি, একটি বাড়ি কেবল একটি স্থাপনা নয়—এটি এমন একটি জায়গা যেখানে স্বপ্ন গড়ে ওঠে এবং ভবিষ্যৎ রূপ পায়।',
+    'Our commitment to excellence, transparency, and customer satisfaction drives every aspect of our work. With a focus on innovation and sustainability, we aim to create developments that not only meet the needs of today but also stand strong for generations to come.':
+        'শ্রেষ্ঠত্ব, স্বচ্ছতা ও গ্রাহক সন্তুষ্টির প্রতি আমাদের অঙ্গীকার আমাদের কাজের প্রতিটি ক্ষেত্রকে এগিয়ে নেয়। উদ্ভাবন ও টেকসই উন্নয়নের ওপর গুরুত্ব দিয়ে আমরা এমন প্রকল্প গড়তে চাই, যা শুধু আজকের প্রয়োজনই মেটাবে না, প্রজন্মের পর প্রজন্ম দৃঢ়ভাবে টিকে থাকবে।',
+    'We sincerely thank our valued clients and partners for their trust and continued support as we move forward with confidence and ambition.':
+        'আত্মবিশ্বাস ও উচ্চাকাঙ্ক্ষা নিয়ে এগিয়ে চলার পথে আস্থা ও অব্যাহত সহযোগিতার জন্য আমাদের সম্মানিত গ্রাহক ও অংশীদারদের আন্তরিক ধন্যবাদ জানাই।',
+    'Show more': 'আরও দেখুন',
+    'Show less': 'কম দেখুন',
     'Supports the Chairman in guiding the company and its growth.':
         'প্রতিষ্ঠান পরিচালনা ও এর প্রবৃদ্ধিতে চেয়ারম্যানকে সহায়তা করেন।',
     'Leads the company day to day and oversees every project.':
