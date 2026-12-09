@@ -38,11 +38,12 @@ const TEAM: { name: string; role: string; photo?: string; bio: string }[] = [
         photo: '/images/team/deputy-managing-director.jpg',
         bio: 'Works with the Managing Director to run operations and projects.',
     },
-    // Directors added 2026-12-09. No photos yet, so their cards show a
+    // Directors added 2026-12-09. A Director without a photo shows a
     // placeholder icon; the bio is a general line until the client gives one.
     {
         name: 'Muhammad Munif Ammar',
         role: 'Director',
+        photo: '/images/team/director-munif-ammar.jpg',
         bio: 'Serves on the board and helps guide the company and its projects.',
     },
     {
