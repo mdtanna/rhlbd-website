@@ -49,11 +49,13 @@ const TEAM: { name: string; role: string; photo?: string; bio: string }[] = [
     {
         name: 'Sanjida Tasmeem',
         role: 'Director',
+        photo: '/images/team/director-sanjida-tasmeem.jpg',
         bio: 'Serves on the board and helps guide the company and its projects.',
     },
     {
         name: 'Dina Akter',
         role: 'Director',
+        photo: '/images/team/director-dina-akter.jpg',
         bio: 'Serves on the board and helps guide the company and its projects.',
     },
 ];
