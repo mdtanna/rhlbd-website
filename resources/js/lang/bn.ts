@@ -913,6 +913,9 @@ export const bn: Record<string, string> = {
         'প্রতিদিনের কার্যক্রমে প্রতিষ্ঠানের নেতৃত্ব দেন এবং প্রতিটি প্রকল্প তত্ত্বাবধান করেন।',
     'Works with the Managing Director to run operations and projects.':
         'কার্যক্রম ও প্রকল্প পরিচালনায় ব্যবস্থাপনা পরিচালকের সাথে কাজ করেন।',
+    Director: 'পরিচালক',
+    'Serves on the board and helps guide the company and its projects.':
+        'পরিচালনা পর্ষদের সদস্য হিসেবে প্রতিষ্ঠান ও এর প্রকল্পগুলো পরিচালনায় সহায়তা করেন।',
 
     // ───────────── Contact ─────────────
     'Chat now': 'এখনই চ্যাট করুন',

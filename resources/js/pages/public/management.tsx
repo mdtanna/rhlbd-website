@@ -14,9 +14,10 @@ import { show as contact } from '@/routes/contact';
  */
 const TEAM: { name: string; role: string; photo?: string; bio: string }[] = [
     {
-        name: 'Mr. MD Anwar Hossain Babu',
+        // New Chairman (2026-12-09). No photo yet: the old chairman.jpg
+        // shows the previous Chairman, so the card shows a placeholder icon.
+        name: 'MD. Sharif Hossain',
         role: 'Chairman',
-        photo: '/images/team/chairman.jpg',
         bio: 'Sets the long-term direction of Radient Housing Limited.',
     },
     {
@@ -36,6 +37,23 @@ const TEAM: { name: string; role: string; photo?: string; bio: string }[] = [
         role: 'Deputy Managing Director',
         photo: '/images/team/deputy-managing-director.jpg',
         bio: 'Works with the Managing Director to run operations and projects.',
+    },
+    // Directors added 2026-12-09. No photos yet, so their cards show a
+    // placeholder icon; the bio is a general line until the client gives one.
+    {
+        name: 'Muhammad Munif Ammar',
+        role: 'Director',
+        bio: 'Serves on the board and helps guide the company and its projects.',
+    },
+    {
+        name: 'Sanjida Tasmeem',
+        role: 'Director',
+        bio: 'Serves on the board and helps guide the company and its projects.',
+    },
+    {
+        name: 'Dina Akter',
+        role: 'Director',
+        bio: 'Serves on the board and helps guide the company and its projects.',
     },
 ];
 
@@ -63,7 +81,9 @@ export default function Management() {
                 <div className="flex flex-wrap justify-center gap-6">
                     {TEAM.map((member) => (
                         <div
-                            key={member.role}
+                            // Several people share the role "Director",
+                            // so the name is the unique key.
+                            key={member.name}
                             className="group w-full overflow-hidden rounded-2xl border bg-card text-center transition hover:-translate-y-1 hover:shadow-lg sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)]"
                         >
                             <div className="flex aspect-[4/5] items-center justify-center bg-gradient-to-b from-sky-100 to-secondary dark:from-[#0b1530] dark:to-card">
