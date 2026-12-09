@@ -29,7 +29,7 @@ const TEAM: { name: string; role: string; photo?: string; bio: string }[] = [
     {
         name: 'MD Polash',
         role: 'Managing Director',
-        photo: '/images/team/managing-director.jpg',
+        photo: '/images/team/managing-director.webp',
         bio: 'Leads the company day to day and oversees every project.',
     },
     {
