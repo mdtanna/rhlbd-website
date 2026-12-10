@@ -4,6 +4,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InquiryController;
+use App\Http\Controllers\ManagementController;
 use App\Http\Controllers\Owner\PropertyController as OwnerPropertyController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\PropertyController;
@@ -60,7 +61,8 @@ Route::get('/business/{slug}', fn (string $slug) => inertia('public/service-show
 
 // Pages in the "About" drop-down menu
 Route::inertia('/about/our-story', 'public/our-story')->name('our-story');
-Route::inertia('/about/management', 'public/management')->name('management');
+// Directors and employees on this page are managed at /admin/team
+Route::get('/about/management', ManagementController::class)->name('management');
 Route::get('/contact', [ContactController::class, 'show'])->name('contact.show');
 
 // Forms (rate-limited to 5 submissions per minute per visitor to stop spam)

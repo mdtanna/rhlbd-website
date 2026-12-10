@@ -1,5 +1,17 @@
 import { Head, Link } from '@inertiajs/react';
-import { ArrowRight, Minus, Plus, UserRound } from 'lucide-react';
+import {
+    ArrowRight,
+    Facebook,
+    Instagram,
+    Linkedin,
+    Mail,
+    MessageCircle,
+    Minus,
+    Phone,
+    Plus,
+    UserRound,
+} from 'lucide-react';
+import type { ComponentType } from 'react';
 import { useState } from 'react';
 import { SectionHeading } from '@/components/site/section-heading';
 import { Button } from '@/components/ui/button';
@@ -25,12 +37,16 @@ const CHAIRMAN = {
 };
 
 /**
- * The rest of the board, shown as cards under the Chairman, in display order.
- *
- * To add a person: copy an entry, put their photo in public/images/team/
- * and set "photo" to its path. Without a photo an icon is shown.
+ * The top 3 positions under the Chairman, shown as the first board cards.
+ * They are fixed here; the Directors after them come from the database
+ * (admin → Team), so the admin can add or remove them without code.
  */
-const TEAM: { name: string; role: string; photo?: string; bio: string }[] = [
+const TOP_POSITIONS: {
+    name: string;
+    role: string;
+    photo?: string;
+    bio: string;
+}[] = [
     {
         name: 'Md. Ashaduzzaman',
         role: 'Vice Chairman',
@@ -49,32 +65,37 @@ const TEAM: { name: string; role: string; photo?: string; bio: string }[] = [
         photo: '/images/team/deputy-managing-director.jpg',
         bio: 'Works with the Managing Director to run operations and projects.',
     },
-    // Directors added 2026-12-09. A Director without a photo shows a
-    // placeholder icon; the bio is a general line until the client gives one.
-    {
-        name: 'Muhammad Munif Ammar',
-        role: 'Director',
-        photo: '/images/team/director-munif-ammar.jpg',
-        bio: 'Serves on the board and helps guide the company and its projects.',
-    },
-    {
-        name: 'Sanjida Tasmeem',
-        role: 'Director',
-        photo: '/images/team/director-sanjida-tasmeem.jpg',
-        bio: 'Serves on the board and helps guide the company and its projects.',
-    },
-    {
-        name: 'Dina Akter',
-        role: 'Director',
-        photo: '/images/team/director-dina-akter.jpg',
-        bio: 'Serves on the board and helps guide the company and its projects.',
-    },
 ];
+
+/**
+ * A Director or employee added in the admin (App\\Models\\TeamMember::toPublicArray).
+ * Empty fields are left out by the server.
+ */
+type TeamMember = {
+    id: number;
+    name: string;
+    role: string;
+    photo?: string;
+    bio?: string;
+    phone?: string;
+    whatsapp?: string;
+    email?: string;
+    facebook?: string;
+    linkedin?: string;
+    instagram?: string;
+};
+
+type Props = {
+    /** Directors from the database, shown after the top 3 positions */
+    directors: TeamMember[];
+    /** Employees (engineers etc.), shown in "Our Team" with contact buttons */
+    employees: TeamMember[];
+};
 
 /**
  * "Management" page ( /about/management ), in the About drop-down menu.
  */
-export default function Management() {
+export default function Management({ directors, employees }: Props) {
     const { t } = useT();
     // The Chairman's message starts folded (first paragraph, a few lines)
     // so the page isn't a wall of text; "Show more" opens all of it.
@@ -145,7 +166,7 @@ export default function Management() {
 
                 {/* flex-wrap + justify-center keeps a shorter last row centred */}
                 <div className="flex flex-wrap justify-center gap-6">
-                    {TEAM.map((member) => (
+                    {[...TOP_POSITIONS, ...directors].map((member) => (
                         <div
                             // Several people share the role "Director",
                             // so the name is the unique key.
@@ -171,13 +192,34 @@ export default function Management() {
                                 <p className="mt-1 text-sm font-semibold text-gold">
                                     {t(member.role)}
                                 </p>
-                                <p className="mt-3 text-sm text-muted-foreground">
-                                    {t(member.bio)}
-                                </p>
+                                {member.bio && (
+                                    <p className="mt-3 text-sm text-muted-foreground">
+                                        {t(member.bio)}
+                                    </p>
+                                )}
                             </div>
                         </div>
                     ))}
                 </div>
+
+                {/* ───────── Our Team (employees from admin → Team) ───────── */}
+                {employees.length > 0 && (
+                    <div className="mt-20 lg:mt-24">
+                        <SectionHeading
+                            eyebrow={t('Our Team')}
+                            title={t('Meet the people who build your home')}
+                            description={t(
+                                'Our engineers and staff are here to help. Call, WhatsApp or email them directly.',
+                            )}
+                            align="center"
+                        />
+                        <div className="flex flex-wrap justify-center gap-6">
+                            {employees.map((member) => (
+                                <EmployeeCard key={member.id} member={member} />
+                            ))}
+                        </div>
+                    </div>
+                )}
 
                 <div className="mt-14 flex flex-wrap justify-center gap-3">
                     <Button asChild size="lg" className="rounded-full">
@@ -197,5 +239,125 @@ export default function Management() {
                 </div>
             </section>
         </>
+    );
+}
+
+/**
+ * WhatsApp link (wa.me needs the number with country code, digits only).
+ * A local Bangladeshi number like 01712-345678 gets the 88 country code.
+ */
+function whatsappUrl(number: string): string {
+    let digits = number.replace(/\D/g, '');
+
+    if (digits.startsWith('0')) {
+        digits = '88' + digits;
+    }
+
+    return `https://wa.me/${digits}`;
+}
+
+/**
+ * Card for an employee: photo, name, job title, bio, and a row of round
+ * buttons for every contact detail the admin filled in.
+ */
+function EmployeeCard({ member }: { member: TeamMember }) {
+    const { t } = useT();
+
+    const contacts: {
+        href?: string;
+        label: string;
+        icon: ComponentType<{ className?: string }>;
+        external?: boolean;
+    }[] = [
+        {
+            href: member.phone && `tel:${member.phone.replace(/[^\d+]/g, '')}`,
+            label: t('Call'),
+            icon: Phone,
+        },
+        {
+            href: member.whatsapp && whatsappUrl(member.whatsapp),
+            label: 'WhatsApp',
+            icon: MessageCircle,
+            external: true,
+        },
+        {
+            href: member.email && `mailto:${member.email}`,
+            label: t('Email'),
+            icon: Mail,
+        },
+        {
+            href: member.facebook,
+            label: 'Facebook',
+            icon: Facebook,
+            external: true,
+        },
+        {
+            href: member.linkedin,
+            label: 'LinkedIn',
+            icon: Linkedin,
+            external: true,
+        },
+        {
+            href: member.instagram,
+            label: 'Instagram',
+            icon: Instagram,
+            external: true,
+        },
+    ].filter((contact) => contact.href);
+
+    return (
+        <div className="group flex w-full flex-col overflow-hidden rounded-2xl border bg-card text-center transition hover:-translate-y-1 hover:shadow-lg sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)]">
+            <div className="flex aspect-[4/5] items-center justify-center bg-gradient-to-b from-sky-100 to-secondary dark:from-[#0b1530] dark:to-card">
+                {member.photo ? (
+                    <img
+                        src={member.photo}
+                        alt={t(member.name)}
+                        loading="lazy"
+                        className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    />
+                ) : (
+                    <UserRound className="size-20 text-sky-700/40 dark:text-sky-200/40" />
+                )}
+            </div>
+            <div className="flex flex-1 flex-col p-6">
+                <h3 className="text-lg font-semibold">{t(member.name)}</h3>
+                <p className="mt-1 text-sm font-semibold text-gold">
+                    {t(member.role)}
+                </p>
+                {member.bio && (
+                    <p className="mt-3 text-sm text-muted-foreground">
+                        {t(member.bio)}
+                    </p>
+                )}
+                {member.phone && (
+                    <p className="mt-3 text-sm font-medium" dir="ltr">
+                        {member.phone}
+                    </p>
+                )}
+                {contacts.length > 0 && (
+                    <div className="mt-auto flex flex-wrap justify-center gap-2 pt-4">
+                        {contacts.map(
+                            ({ href, label, icon: Icon, external }) => (
+                                <a
+                                    key={label}
+                                    href={href}
+                                    aria-label={`${label}: ${member.name}`}
+                                    title={label}
+                                    {...(external
+                                        ? {
+                                              target: '_blank',
+                                              rel: 'noreferrer',
+                                          }
+                                        : {})}
+                                    className="flex size-9 items-center justify-center rounded-full border text-muted-foreground transition hover:border-gold hover:bg-gold hover:text-white"
+                                >
+                                    <Icon className="size-4" />
+                                </a>
+                            ),
+                        )}
+                    </div>
+                )}
+            </div>
+        </div>
     );
 }

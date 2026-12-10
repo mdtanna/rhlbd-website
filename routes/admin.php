@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\FeatureController;
 use App\Http\Controllers\Admin\LeadController;
 use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\PropertyController;
+use App\Http\Controllers\Admin\TeamMemberController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -34,6 +35,11 @@ Route::middleware(['auth', 'admin'])
 
         // Radient Housing's own projects ("Our Projects"): add / edit / delete
         Route::resource('projects', ProjectController::class)->except('show');
+
+        // Directors and employees on the Management page (/about/management)
+        Route::resource('team', TeamMemberController::class)
+            ->parameters(['team' => 'member'])
+            ->except('show');
 
         // Lookup lists (managed on one page each with a pop-up form)
         Route::resource('areas', AreaController::class)->only(['index', 'store', 'update', 'destroy']);

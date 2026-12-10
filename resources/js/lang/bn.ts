@@ -923,6 +923,15 @@ export const bn: Record<string, string> = {
     Director: 'পরিচালক',
     'Serves on the board and helps guide the company and its projects.':
         'পরিচালনা পর্ষদের সদস্য হিসেবে প্রতিষ্ঠান ও এর প্রকল্পগুলো পরিচালনায় সহায়তা করেন।',
+    // Our Team section (employees added in admin → Team)
+    'Our Team': 'আমাদের টিম',
+    'Meet the people who build your home':
+        'যারা আপনার বাড়ি গড়েন, তাদের সাথে পরিচিত হোন',
+    'Our engineers and staff are here to help. Call, WhatsApp or email them directly.':
+        'আমাদের প্রকৌশলী ও কর্মীরা আপনাকে সাহায্য করতে প্রস্তুত। সরাসরি কল, হোয়াটসঅ্যাপ বা ইমেইল করুন।',
+    Email: 'ইমেইল',
+    Engineer: 'প্রকৌশলী',
+    'Civil Engineer': 'সিভিল প্রকৌশলী',
 
     // ───────────── Contact ─────────────
     'Chat now': 'এখনই চ্যাট করুন',

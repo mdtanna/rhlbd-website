@@ -12,6 +12,7 @@ import {
     Newspaper,
     Plus,
     Tags,
+    UsersRound,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
@@ -52,6 +53,8 @@ const adminListings = (pendingCount: number): NavItem[] => [
     },
     // Radient Housing's own projects ("Our Projects" on the website)
     { title: 'Projects', href: admin.projects.index(), icon: HardHat },
+    // Directors and employees on the Management page
+    { title: 'Team', href: admin.team.index(), icon: UsersRound },
     { title: 'Areas', href: admin.areas.index(), icon: MapPin },
     { title: 'Categories', href: admin.categories.index(), icon: Tags },
     { title: 'Features', href: admin.features.index(), icon: ListChecks },

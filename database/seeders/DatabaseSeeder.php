@@ -43,6 +43,7 @@ class DatabaseSeeder extends Seeder
             LookupSeeder::class,
             PropertySeeder::class,
             ProjectSeeder::class,
+            TeamMemberSeeder::class,
         ]);
     }
 }

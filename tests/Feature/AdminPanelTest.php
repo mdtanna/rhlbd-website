@@ -6,6 +6,7 @@ use App\Models\Area;
 use App\Models\Category;
 use App\Models\Project;
 use App\Models\Property;
+use App\Models\TeamMember;
 use App\Models\User;
 use Database\Seeders\LookupSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -47,7 +48,7 @@ class AdminPanelTest extends TestCase
         $this->actingAs(User::factory()->admin()->create());
 
         foreach (['/admin', '/admin/properties', '/admin/properties/create', '/admin/areas',
-            '/admin/projects', '/admin/projects/create', '/admin/categories', '/admin/features', '/admin/inquiries', '/admin/messages', '/admin/subscribers'] as $url) {
+            '/admin/projects', '/admin/projects/create', '/admin/team', '/admin/team/create', '/admin/categories', '/admin/features', '/admin/inquiries', '/admin/messages', '/admin/subscribers'] as $url) {
             $this->get($url)->assertOk();
         }
     }
@@ -195,6 +196,81 @@ class AdminPanelTest extends TestCase
     {
         $this->actingAs(User::factory()->create())
             ->get('/admin/projects')
+            ->assertForbidden();
+    }
+
+    public function test_admin_can_add_an_employee_with_contact_details(): void
+    {
+        Storage::fake('public');
+
+        $this->actingAs(User::factory()->admin()->create())
+            ->post('/admin/team', [
+                'group' => 'employee',
+                'name' => 'Rafiq Islam',
+                'role' => 'Civil Engineer',
+                'phone' => '+880 1711-000000',
+                'whatsapp' => '01711000000',
+                'email' => 'rafiq@example.com',
+                'linkedin_url' => 'https://www.linkedin.com/in/rafiq',
+                'facebook_url' => '',
+                'photo' => UploadedFile::fake()->image('rafiq.jpg'),
+            ])
+            ->assertRedirect('/admin/team');
+
+        $member = TeamMember::where('name', 'Rafiq Islam')->firstOrFail();
+        $this->assertNull($member->facebook_url); // empty fields are saved as null
+        Storage::disk('public')->assertExists($member->photo);
+
+        // Shown in "Our Team" on the Management page, empty links left out
+        $this->get('/about/management')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('public/management')
+                ->where('employees.0.name', 'Rafiq Islam')
+                ->where('employees.0.whatsapp', '01711000000')
+                ->missing('employees.0.facebook')
+                ->has('directors', 0));
+    }
+
+    public function test_team_member_needs_a_valid_group_name_and_job_title(): void
+    {
+        $this->actingAs(User::factory()->admin()->create())
+            ->post('/admin/team', ['group' => 'chairman', 'email' => 'not-an-email', 'phone' => 'call me'])
+            ->assertSessionHasErrors(['group', 'name', 'role', 'email', 'phone']);
+    }
+
+    public function test_admin_can_edit_and_delete_a_director_and_old_photos_are_removed(): void
+    {
+        Storage::fake('public');
+        $old = UploadedFile::fake()->image('old.jpg')->store('team', 'public');
+        $member = new TeamMember(['group' => 'director', 'name' => 'Old Name', 'role' => 'Director']);
+        $member->photo = $old;
+        $member->save();
+
+        $this->actingAs(User::factory()->admin()->create())
+            ->post("/admin/team/{$member->id}", [
+                '_method' => 'put',
+                'group' => 'director',
+                'name' => 'New Name',
+                'role' => 'Director',
+                'photo' => UploadedFile::fake()->image('new.jpg'),
+            ])
+            ->assertRedirect('/admin/team');
+
+        $member->refresh();
+        $this->assertSame('New Name', $member->name);
+        Storage::disk('public')->assertMissing($old);
+        Storage::disk('public')->assertExists($member->photo);
+
+        $this->delete("/admin/team/{$member->id}")->assertRedirect('/admin/team');
+        $this->assertModelMissing($member);
+        Storage::disk('public')->assertMissing($member->photo);
+    }
+
+    public function test_regular_users_cannot_manage_the_team(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->get('/admin/team')
             ->assertForbidden();
     }
 }
