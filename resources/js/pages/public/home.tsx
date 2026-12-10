@@ -21,7 +21,7 @@ import { Button } from '@/components/ui/button';
 import { BUSINESS_PRODUCTS } from '@/lib/business';
 import { whatsappLink } from '@/lib/format';
 import { useT } from '@/lib/i18n';
-import { PROJECTS } from '@/lib/projects';
+import type { Project } from '@/lib/projects';
 import { SERVICES } from '@/lib/services';
 import { cn } from '@/lib/utils';
 import { owners } from '@/routes';
@@ -41,6 +41,8 @@ import type {
 type Props = {
     /** Newest properties for sale ("For Sale" section) */
     forSale: ResourceList<PropertyCardType>;
+    /** "Our Projects" section: the first three projects (admin → Projects) */
+    projects: Project[];
     categories: Category[];
     popularAreas: Area[];
     areas: { name: string; slug: string }[];
@@ -116,6 +118,7 @@ const BENEFITS = [
  */
 export default function Home({
     forSale,
+    projects,
     categories,
     popularAreas,
     areas,
@@ -349,26 +352,29 @@ export default function Home({
             </section>
 
             {/* ───────────────────────── Our projects ───────────────────────── */}
-            {/* Shows the first 3 projects from resources/js/lib/projects.ts */}
-            <section className="container-page pb-20">
-                <SectionHeading
-                    eyebrow={t('What we build')}
-                    title={t('Our Projects')}
-                    description={t(
-                        'Residential and commercial developments by Radient Housing Limited across Dhaka.',
-                    )}
-                    action={<ViewAllLink href={projectsIndex.url()} />}
-                />
-                <div className="flex flex-wrap justify-center gap-6">
-                    {PROJECTS.slice(0, 3).map((project, i) => (
-                        <ProjectCard
-                            key={`${project.name}-${i}`}
-                            project={project}
-                            className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
-                        />
-                    ))}
-                </div>
-            </section>
+            {/* The first 3 projects in display order (admin → Projects);
+                hidden when there are none */}
+            {projects.length > 0 && (
+                <section className="container-page pb-20">
+                    <SectionHeading
+                        eyebrow={t('What we build')}
+                        title={t('Our Projects')}
+                        description={t(
+                            'Residential and commercial developments by Radient Housing Limited across Dhaka.',
+                        )}
+                        action={<ViewAllLink href={projectsIndex.url()} />}
+                    />
+                    <div className="flex flex-wrap justify-center gap-6">
+                        {projects.map((project) => (
+                            <ProjectCard
+                                key={project.slug}
+                                project={project}
+                                className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
+                            />
+                        ))}
+                    </div>
+                </section>
+            )}
 
             {/* ───────────────────────── For sale ───────────────────────── */}
             {/* Newest sale listings (HomeController "forSale") */}

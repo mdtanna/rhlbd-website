@@ -42,6 +42,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             LookupSeeder::class,
             PropertySeeder::class,
+            ProjectSeeder::class,
         ]);
     }
 }

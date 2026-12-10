@@ -2,8 +2,8 @@ import { Head, Link } from '@inertiajs/react';
 import { ProjectCard } from '@/components/site/project-card';
 import { SectionHeading } from '@/components/site/section-heading';
 import { Button } from '@/components/ui/button';
-import { PROJECT_STATUSES, PROJECTS } from '@/lib/projects';
-import type { ProjectStatus } from '@/lib/projects';
+import { PROJECT_STATUSES } from '@/lib/projects';
+import type { Project, ProjectStatus } from '@/lib/projects';
 import { useT } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { show as contact } from '@/routes/contact';
@@ -12,22 +12,22 @@ import { index as allProjects } from '@/routes/projects';
 type Props = {
     /** Which tab is open; null = all projects */
     status: ProjectStatus | null;
+    /** The projects for this tab, in display order (from the database) */
+    projects: Project[];
 };
 
 /**
  * "Projects" page ( /projects, /projects/upcoming, /projects/ongoing, /projects/completed ).
- * The list of projects lives in resources/js/lib/projects.ts.
+ * The projects come from the database (admin → Projects); the server
+ * already filters them by the open tab.
  */
-export default function Projects({ status }: Props) {
+export default function Projects({ status, projects }: Props) {
     const current = status ? PROJECT_STATUSES[status] : null;
     const { t } = useT();
     // e.g. "Upcoming projects" / "আসন্ন প্রকল্প"
     const heading = current
         ? t('{status} projects', { status: t(current.label) })
         : null;
-    const list = status
-        ? PROJECTS.filter((project) => project.status === status)
-        : PROJECTS;
 
     const tabs = [
         { label: 'All Projects', href: allProjects.url(), active: !status },
@@ -72,12 +72,12 @@ export default function Projects({ status }: Props) {
                     ))}
                 </nav>
 
-                {list.length > 0 ? (
+                {projects.length > 0 ? (
                     // flex-wrap + justify-center keeps a shorter last row centred
                     <div className="flex flex-wrap justify-center gap-6">
-                        {list.map((project, i) => (
+                        {projects.map((project) => (
                             <ProjectCard
-                                key={`${project.name}-${i}`}
+                                key={project.slug}
                                 project={project}
                                 className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
                             />

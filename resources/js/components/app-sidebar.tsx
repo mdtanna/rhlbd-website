@@ -2,6 +2,7 @@ import { Link, usePage } from '@inertiajs/react';
 import {
     Building2,
     Globe,
+    HardHat,
     Home,
     Inbox,
     LayoutGrid,
@@ -49,6 +50,8 @@ const adminListings = (pendingCount: number): NavItem[] => [
         icon: Building2,
         badge: pendingCount,
     },
+    // Radient Housing's own projects ("Our Projects" on the website)
+    { title: 'Projects', href: admin.projects.index(), icon: HardHat },
     { title: 'Areas', href: admin.areas.index(), icon: MapPin },
     { title: 'Categories', href: admin.categories.index(), icon: Tags },
     { title: 'Features', href: admin.features.index(), icon: ListChecks },

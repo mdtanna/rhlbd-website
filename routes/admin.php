@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FeatureController;
 use App\Http\Controllers\Admin\LeadController;
+use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\PropertyController;
 use Illuminate\Support\Facades\Route;
 
@@ -30,6 +31,9 @@ Route::middleware(['auth', 'admin'])
         // Review listings submitted by property owners
         Route::patch('properties/{property}/approve', [PropertyController::class, 'approve'])->name('properties.approve');
         Route::patch('properties/{property}/reject', [PropertyController::class, 'reject'])->name('properties.reject');
+
+        // Radient Housing's own projects ("Our Projects"): add / edit / delete
+        Route::resource('projects', ProjectController::class)->except('show');
 
         // Lookup lists (managed on one page each with a pop-up form)
         Route::resource('areas', AreaController::class)->only(['index', 'store', 'update', 'destroy']);

@@ -5,6 +5,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\Owner\PropertyController as OwnerPropertyController;
+use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\PropertyController;
 use App\Http\Controllers\SubscriberController;
 use App\Http\Middleware\SetLocale;
@@ -35,16 +36,14 @@ Route::get('/categories/{category}', [PropertyController::class, 'byCategory'])-
 
 // Static pages
 Route::inertia('/about', 'public/about')->name('about');
-// Projects (one page, filtered by status; the list itself lives in
-// resources/js/pages/public/projects.tsx)
-Route::inertia('/projects', 'public/projects', ['status' => null])->name('projects.index');
-Route::inertia('/projects/upcoming', 'public/projects', ['status' => 'upcoming'])->name('projects.upcoming');
-Route::inertia('/projects/ongoing', 'public/projects', ['status' => 'ongoing'])->name('projects.ongoing');
-Route::inertia('/projects/completed', 'public/projects', ['status' => 'completed'])->name('projects.completed');
-// One project's own page, e.g. /projects/friends-park ("slug" matches the project's slug in projects.ts)
-Route::get('/projects/{slug}', fn (string $slug) => inertia('public/project-show', ['slug' => $slug]))
-    ->where('slug', '[a-z0-9-]+')
-    ->name('projects.show');
+// Projects (one page, filtered by status). The projects are stored in the
+// database and managed by the admin at /admin/projects.
+Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
+Route::get('/projects/upcoming', [ProjectController::class, 'index'])->defaults('status', 'upcoming')->name('projects.upcoming');
+Route::get('/projects/ongoing', [ProjectController::class, 'index'])->defaults('status', 'ongoing')->name('projects.ongoing');
+Route::get('/projects/completed', [ProjectController::class, 'index'])->defaults('status', 'completed')->name('projects.completed');
+// One project's own page, e.g. /projects/friends-park (unknown slugs → 404 page)
+Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('projects.show');
 
 // One service's own page, e.g. /services/architectural-engineering
 // ("slug" matches the service's slug in resources/js/lib/services.ts)

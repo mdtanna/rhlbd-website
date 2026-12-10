@@ -28,35 +28,30 @@ import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { whatsappLink } from '@/lib/format';
 import { useT } from '@/lib/i18n';
-import { findProject, PROJECT_STATUSES, youtubeEmbedUrl } from '@/lib/projects';
+import { PROJECT_STATUSES, youtubeEmbedUrl } from '@/lib/projects';
+import type { Project } from '@/lib/projects';
 import { cn } from '@/lib/utils';
-import NotFound from '@/pages/public/not-found';
 import { show as contact } from '@/routes/contact';
 import { index as allProjects } from '@/routes/projects';
 
 type Props = {
-    /** From the URL, e.g. "friends-park" for /projects/friends-park */
-    slug: string;
+    /** The project, from the database (admin → Projects) */
+    project: Project;
 };
 
 /**
  * One project's own page ( /projects/{slug} ).
- * The project details come from resources/js/lib/projects.ts.
+ * The project details come from the database (admin → Projects). An
+ * unknown slug never reaches this page: the server shows the 404 page.
  *
  * Sections, top to bottom: banner (type, status, name, address), main photo
  * with the Project Details list and contact buttons, About, Gallery,
  * Location map and Project Video. A section only appears when the project
  * has information for it, so nothing empty or made up is shown.
  */
-export default function ProjectShow({ slug }: Props) {
+export default function ProjectShow({ project }: Props) {
     const { site } = usePage().props;
-    const project = findProject(slug);
     const { t } = useT();
-
-    // Unknown slug (e.g. a mistyped link): show the site's 404 page
-    if (!project) {
-        return <NotFound />;
-    }
 
     const meta = PROJECT_STATUSES[project.status];
     const StatusIcon = meta.icon;

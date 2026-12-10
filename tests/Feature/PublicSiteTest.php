@@ -9,6 +9,7 @@ use App\Models\Property;
 use App\Models\Subscriber;
 use App\Models\User;
 use Database\Seeders\LookupSeeder;
+use Database\Seeders\ProjectSeeder;
 use Database\Seeders\PropertySeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -25,8 +26,8 @@ class PublicSiteTest extends TestCase
     {
         parent::setUp();
 
-        // Load the demo areas, categories and listings
-        $this->seed([LookupSeeder::class, PropertySeeder::class]);
+        // Load the demo areas, categories, listings and projects
+        $this->seed([LookupSeeder::class, PropertySeeder::class, ProjectSeeder::class]);
     }
 
     public function test_home_page_shows_for_sale_properties(): void
@@ -42,6 +43,9 @@ class PublicSiteTest extends TestCase
                     fn ($item) => $item['listing_type'] === 'sale'
                 ))
                 ->has('categories')
+                // "Our Projects": the first three projects in display order
+                ->has('projects', 3)
+                ->where('projects.0.slug', 'friends-park')
                 ->where('stats.properties', Property::published()->where('listing_type', ListingType::Sale)->count()));
     }
 
@@ -62,28 +66,42 @@ class PublicSiteTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('public/projects')
-                ->where('status', null));
+                ->where('status', null)
+                ->has('projects', 3));
 
+        // Each tab only gets the projects with that status
         foreach (['upcoming', 'ongoing', 'completed'] as $status) {
             $this->get("/projects/{$status}")
                 ->assertOk()
                 ->assertInertia(fn (Assert $page) => $page
                     ->component('public/projects')
-                    ->where('status', $status));
+                    ->where('status', $status)
+                    ->has('projects', 1)
+                    ->where('projects.0.status', $status));
         }
     }
 
-    public function test_project_page_receives_its_slug(): void
+    public function test_project_page_shows_the_project_from_the_database(): void
     {
         $this->get('/projects/friends-park')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('public/project-show')
-                ->where('slug', 'friends-park'));
+                ->where('project.name', "Friend's Park")
+                ->where('project.floors', 'B+G+13 (15 storied)')
+                ->has('project.shareDetails', 7)
+                ->has('project.floorPlans', 3)
+                // Empty fields are left out, so the page hides them
+                ->missing('project.videoUrl'));
 
-        // The status tabs still win over the {slug} route
+        // The status tabs still win over the {project} route
         $this->get('/projects/upcoming')
             ->assertInertia(fn (Assert $page) => $page->component('public/projects'));
+
+        // Unknown projects get the 404 page
+        $this->get('/projects/no-such-project')
+            ->assertNotFound()
+            ->assertInertia(fn (Assert $page) => $page->component('public/not-found'));
     }
 
     public function test_service_page_receives_its_slug(): void

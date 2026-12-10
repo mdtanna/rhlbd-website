@@ -6,6 +6,7 @@ use App\Enums\ListingType;
 use App\Http\Resources\PropertyCardResource;
 use App\Models\Area;
 use App\Models\Category;
+use App\Models\Project;
 use App\Models\Property;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -25,6 +26,8 @@ class HomeController extends Controller
             'forSale' => PropertyCardResource::collection(
                 Property::published()->where('listing_type', ListingType::Sale)->with($cardRelations)->latest()->take(6)->get()
             ),
+            // "Our Projects" section: the first three projects in display order
+            'projects' => Project::ordered()->take(3)->get()->map->toPublicArray(),
             'categories' => Category::query()
                 ->withCount(['properties' => fn ($q) => $q->published()->where('listing_type', ListingType::Sale)])
                 ->orderBy('sort_order')

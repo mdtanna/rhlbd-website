@@ -4,19 +4,24 @@ import { completed, ongoing, upcoming } from '@/routes/projects';
 
 export type ProjectStatus = 'upcoming' | 'ongoing' | 'completed';
 
+/**
+ * One project as the website shows it. The projects are stored in the
+ * database and managed by the admin at /admin/projects; the server sends
+ * them in this shape (App\Models\Project::toPublicArray), leaving out
+ * empty fields so the pages simply hide those rows and sections.
+ */
 export type Project = {
     name: string;
     /**
      * Web address of the project page, e.g. "friends-park" → /projects/friends-park.
-     * Leave it out and the card is not clickable (useful for placeholders).
-     * Use only lowercase letters, numbers and dashes.
+     * Made automatically from the name.
      */
     slug?: string;
     status: ProjectStatus;
     location: string;
     /** e.g. "Residential", "Commercial" */
     type: string;
-    /** Path of a photo in public/images/ */
+    /** Web address of the cover photo */
     image: string;
     summary?: string;
     /** Longer text shown on the project page (each item is one paragraph) */
@@ -81,157 +86,6 @@ export type Project = {
     videoUrl?: string;
 };
 
-/**
- * All Radient Housing projects. Used on the /projects page and in the
- * "Our Projects" section of the home page.
- *
- * PLACEHOLDERS: the Ongoing and Completed entries are examples; replace them
- * with real projects. Put each project photo in public/images/projects/ and
- * set "image" to its path. "status" decides which tab it appears under.
- */
-export const PROJECTS: Project[] = [
-    {
-        name: "Friend's Park",
-        slug: 'friends-park',
-        status: 'upcoming',
-        location: 'Block-N (Ext), Road 69, Bashundhara R/A, Dhaka',
-        type: 'Residential',
-        image: '/images/projects/friends-park.webp',
-        plot: '77, 78, 79, 108, 109, 110',
-        nearby: 'Near Bashundhara Medical College & Stadium',
-        landArea: '30 Katha',
-        floors: 'B+G+13 (15 storied)',
-        apartments: '78',
-        apartmentSize: '2500 sft (approx.)',
-        rooms: '4 Bedrooms, 1 Dining room, 1 Living room, 1 Kitchen, 4 Verandas, 4 Toilets',
-        registration: '10 January 2027 (tentative)',
-        constructionStart: 'June 2027 (tentative)',
-        handover: 'December 2031 (tentative)',
-        shareDetails: [
-            { label: 'Total shares', value: '78' },
-            { label: 'Price per share', value: 'Tk 50,00,000 (50 Lac)' },
-            {
-                label: 'Booking money per share',
-                value: 'Tk 5,00,000 (5 Lac)',
-            },
-            {
-                label: 'Final amount before registration',
-                value: 'Tk 45,00,000 (45 Lac)',
-            },
-            {
-                label: 'Construction cost per share',
-                value: 'Tk 55–60 Lac (approx.)',
-            },
-            { label: 'Land area per share', value: '276.92 sft' },
-            { label: 'Car parking per share', value: '1' },
-        ],
-        amenities: [
-            {
-                label: 'Main door',
-                value: 'Wooden, imported best quality standard wood',
-            },
-            {
-                label: 'Other doors',
-                value: "Flush door / shareholder's choice",
-            },
-            {
-                label: 'Bathroom doors',
-                value: "Plastic door / shareholder's choice",
-            },
-            {
-                label: 'Windows',
-                value: 'Clear glass aluminium with mosquito net',
-            },
-            {
-                label: 'Grill',
-                value: "Square & flat MS bar combination / shareholder's choice",
-            },
-            {
-                label: 'Bathroom fittings',
-                value: "All Bangladeshi made, best quality / shareholder's choice",
-            },
-            {
-                label: 'Kitchen fittings',
-                value: "All Bangladeshi made, best quality / shareholder's choice",
-            },
-            {
-                label: 'Floor tiles',
-                value: 'Bangladeshi best quality / RAK or equivalent',
-            },
-            {
-                label: 'Stairs',
-                value: 'Best quality Bangladeshi tiles with MS railing',
-            },
-            { label: 'Elevator & lobby', value: 'Floor tiles, wall granite' },
-            {
-                label: 'Painting & polishing',
-                value: 'Outside fair face; inside plastic paint or equivalent',
-            },
-            { label: 'Elevator', value: 'Mitsubishi or equivalent' },
-            {
-                label: 'Generator',
-                value: 'Best quality, Germany made, required capacity (Perkins or equivalent)',
-            },
-            {
-                label: 'Substation',
-                value: 'Standard quality, as per design requirements',
-            },
-            { label: 'Water pump', value: 'Best quality Bangladeshi pump' },
-            { label: 'Ground floor', value: 'Heavy duty parking tiles' },
-            {
-                label: 'Roof top',
-                value: 'Modern facilities with a roof top garden',
-            },
-            { label: 'Other facilities', value: 'As per standards' },
-        ],
-        materials: [
-            'Imported stone chips',
-            '1st class machine made bricks',
-            'Sylhet & white sand',
-            '500W rebar',
-            'Best quality cement (Scan / Holcim / Crown)',
-        ],
-        strength: 'As per design requirements',
-        utilities: [
-            'Electricity supply',
-            'Gas supply if possible / cylinder provision',
-            'Water supply',
-        ],
-        floorPlans: [
-            {
-                title: '1st – 13th floor plan',
-                image: '/images/projects/friends-park/floor-plan-typical.jpg',
-            },
-            {
-                title: 'Ground floor plan',
-                image: '/images/projects/friends-park/floor-plan-ground.jpg',
-            },
-            {
-                title: 'Basement floor plan',
-                image: '/images/projects/friends-park/floor-plan-basement.jpg',
-            },
-        ],
-        // The project's address; replace it with exact coordinates when known
-        mapLocation: 'Road 69, Block N, Bashundhara R/A, Dhaka',
-    },
-    {
-        name: 'Project name to be added',
-        status: 'ongoing',
-        location: 'Dhaka',
-        type: 'Residential',
-        image: '/images/properties/building-1.jpg',
-        summary: 'Add a short description of this ongoing project here.',
-    },
-    {
-        name: 'Project name to be added',
-        status: 'completed',
-        location: 'Dhaka',
-        type: 'Residential',
-        image: '/images/properties/building-2.jpg',
-        summary: 'Add a short description of this completed project here.',
-    },
-];
-
 /** Label, page link, badge colour and icon for each status. */
 export const PROJECT_STATUSES: Record<
     ProjectStatus,
@@ -267,9 +121,4 @@ export function youtubeEmbedUrl(url: string): string | null {
     );
 
     return match ? `https://www.youtube.com/embed/${match[1]}` : null;
-}
-
-/** Finds a project by its slug (used by the project page). */
-export function findProject(slug: string): Project | undefined {
-    return PROJECTS.find((project) => project.slug === slug);
 }
