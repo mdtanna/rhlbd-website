@@ -53,13 +53,3 @@ services:
             generateValue: true
           - key: DEMO_OWNER_PASSWORD
             value: password
-
-          # Business details shown on the website (edit in the Render dashboard)
-          - key: SITE_PHONE
-            value: '+880 1343-227711'
-          - key: SITE_WHATSAPP
-            value: '8801343227711'
-          - key: SITE_EMAIL
-            value: 'radienthousing@gmail.com'
-          - key: SITE_ADDRESS
-            value: 'House No-137, Nobel House (9th Floor), Shantinagar, Dhaka-1217, Bangladesh'

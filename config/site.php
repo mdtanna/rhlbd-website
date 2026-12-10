@@ -6,8 +6,10 @@
 |--------------------------------------------------------------------------
 |
 | Business contact details shown across the public website (header,
-| footer, floating WhatsApp button, property pages). The values come
-| from the .env file so they can differ between local and production.
+| footer, floating WhatsApp button, property pages). Phone, WhatsApp,
+| email and address are written here directly (not in .env) so they are
+| the same everywhere: change them in this file. Social links still come
+| from .env, with the values below as defaults.
 |
 | Usage in PHP:   config('site.phone')
 | Usage in React: usePage().props.site.phone  (shared in HandleInertiaRequests)
@@ -16,14 +18,14 @@
 
 return [
 
-    'phone' => env('SITE_PHONE', '+880 1343-227711'),
+    'phone' => '+880 1343-227711',
 
     // WhatsApp number in international format WITHOUT "+" or spaces (used in wa.me links)
-    'whatsapp' => env('SITE_WHATSAPP', '8801343227711'),
+    'whatsapp' => '8801343227711',
 
-    'email' => env('SITE_EMAIL', 'radienthousing@gmail.com'),
+    'email' => 'radienthousing@gmail.com',
 
-    'address' => env('SITE_ADDRESS', 'House No-137, Nobel House (9th Floor), Shantinagar, Dhaka-1217, Bangladesh'),
+    'address' => 'House No-137, Nobel House (9th Floor), Shantinagar, Dhaka-1217, Bangladesh',
 
     // Social media pages shown as icons in the footer.
     // Leave a value empty in .env and its icon is still shown, but not clickable.
