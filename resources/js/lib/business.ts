@@ -37,8 +37,8 @@ export const BUSINESS_PRODUCTS: Service[] = [
         slug: 'joint-venture-land-development',
         summary:
             'Partner with us to build on your land and receive a share of the finished apartments.',
-        // Our own Friend's Park project: land that became apartments
-        cover: '/images/projects/friends-park.webp',
+        // Hands joining puzzle pieces: partners building together (from the client, 2026-12-12)
+        cover: '/images/business/joint-venture.webp',
         intro: 'Own land in Dhaka but not the time or budget to build? In a joint venture, you provide the land and we design, get approvals for and construct a modern building on it. When it is finished, you receive your agreed share of the apartments or commercial space, without spending on construction.',
         items: [
             {
@@ -77,8 +77,8 @@ export const BUSINESS_PRODUCTS: Service[] = [
         icon: LandPlot,
         title: 'Land Buy & Sell',
         slug: 'land-buy-sell',
-        // Placeholder: replace with a real photo of a land plot when available
-        cover: '/images/properties/exterior-3.jpg',
+        // Green land plot marked out with boundary posts (from the client, 2026-12-12)
+        cover: '/images/business/land-buy-sell.jpg',
         summary:
             'Buy or sell land safely, with verified papers and support until registration.',
         intro: 'Buying or selling land in Bangladesh needs care. We help buyers find the right plot and help owners sell at a fair price, with every document checked and the whole process handled transparently from first visit to registration.',
@@ -119,8 +119,8 @@ export const BUSINESS_PRODUCTS: Service[] = [
         icon: ChartPie,
         title: 'Land Share Sell',
         slug: 'land-share-sell',
-        // A finished apartment tower: what share buyers end up owning a part of
-        cover: '/images/hero-building.webp',
+        // Signing the papers for a marked-out plot (from the client, 2026-12-12)
+        cover: '/images/business/land-share-sell.jpg',
         summary:
             'Own a share of land in a good location with a smaller budget.',
         intro: 'Buying a full plot in Dhaka is out of reach for many families. With a land share, you buy a defined portion of a larger plot together with other owners, so you can own land in a good location with a smaller budget and benefit as its value grows.',
@@ -161,8 +161,8 @@ export const BUSINESS_PRODUCTS: Service[] = [
         icon: Building2,
         title: 'Secondary Flat Buy & Sell',
         slug: 'secondary-flat-buy-sell',
-        // A bright, move-in-ready flat: what resale buyers are looking for
-        cover: '/images/properties/living-3.jpg',
+        // Keys handed over in front of an apartment building (from the client, 2026-12-12)
+        cover: '/images/business/secondary-flat.webp',
         summary:
             'Buy or sell a ready, used apartment with valuation and full paperwork support.',
         intro: 'Looking for a ready flat you can move into now, or want to sell your existing apartment? We handle secondary (resale) flats from start to finish: valuation, finding the right buyer or flat, checking documents and completing the registration.',
