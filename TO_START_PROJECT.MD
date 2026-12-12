@@ -40,4 +40,12 @@ http://127.0.0.1:8000
 - Keep both terminals running.
 - Don't close the terminals while using the project.
 
+### Git: work on `newupdate`, not `main`
+Pushing to `main` deploys straight to the live site rhlbd.com.
+After cloning, run this once so git warns you before any push to `main`:
+
+```bash
+git config core.hooksPath .githooks
+```
+
 **That's it! RHLBD is ready to use.**

@@ -1,0 +1,33 @@
+#!/bin/sh
+# Guard for pushes to main: main auto-deploys to the live site rhlbd.com.
+# Shows a note and asks for confirmation. Other branches push normally.
+# Approved, non-interactive pushes (e.g. by Claude after the user said yes):
+#   ALLOW_MAIN_PUSH=1 git push origin main
+# Turn it on in a fresh clone (once):  git config core.hooksPath .githooks
+
+pushes_main=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+    [ "$remote_ref" = "refs/heads/main" ] && pushes_main=1
+done
+
+[ "$pushes_main" = 1 ] || exit 0
+
+echo ""
+echo "  ================================================================"
+echo "   STOP: Talk first with Mobarok"
+echo "   Pushing to main deploys straight to the live site rhlbd.com."
+echo "   Work on the newupdate branch instead."
+echo "  ================================================================"
+echo ""
+
+[ "$ALLOW_MAIN_PUSH" = 1 ] && { echo "  ALLOW_MAIN_PUSH=1 set: pushing to main."; exit 0; }
+
+# Ask on the terminal; with no terminal (GUI tools, scripts) the push is blocked
+if [ -t 1 ] && (exec < /dev/tty) 2>/dev/null; then
+    printf "  Did you talk with Mobarok and want to push to main? Type yes: "
+    read -r answer < /dev/tty
+    [ "$answer" = "yes" ] && exit 0
+fi
+
+echo "  Push to main cancelled."
+exit 1
