@@ -1,0 +1,166 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Auto-deploy to the Namecheap shared hosting over SSH.
+#
+# Runs after the "tests" workflow passes on main (so broken code is never
+# deployed), or by hand from the Actions tab ("Run workflow").
+#
+# Setup (once): see DEPLOY_NAMECHEAP.md: SSH key, GitHub secrets, server folders.
+#
+# What it never touches on the server:
+#   .env                  live database password and app key
+#   storage/              uploaded photos, logs, sessions
+#   public/storage        the storage link
+# ─────────────────────────────────────────────────────────────────────────────
+name: deploy
+
+on:
+  workflow_run:
+    workflows: [tests]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never run two deploys at once; a newer push waits for the running one
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # Only after tests passed on a push (not on pull requests), or when run by hand
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    environment: production
+
+    env:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_PORT: ${{ secrets.SSH_PORT || '21098' }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+      DEPLOY_PUBLIC_PATH: ${{ secrets.DEPLOY_PUBLIC_PATH }}
+      PHP_BIN: ${{ secrets.PHP_BIN || 'php' }}
+
+    steps:
+      - name: Check the deploy secrets are set
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          missing=""
+          for name in SSH_HOST SSH_USER DEPLOY_PATH SSH_PRIVATE_KEY; do
+            [ -n "${!name}" ] || missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Missing GitHub secrets:$missing (see DEPLOY_NAMECHEAP.md)"
+            exit 1
+          fi
+
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # the exact commit the tests passed on
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+          coverage: none
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install PHP packages (production only)
+        run: composer install --no-dev --optimize-autoloader --no-interaction --no-progress
+
+      - name: Build the frontend
+        # Wayfinder boots the app during the build, so it needs a throwaway .env.
+        # It is deleted again before upload; the server keeps its own .env.
+        run: |
+          cp .env.example .env
+          php artisan key:generate --force
+          sed -i 's/^CACHE_STORE=.*/CACHE_STORE=array/' .env
+          npm ci
+          npm run build
+          rm -f .env public/hot
+          test -f public/build/manifest.json
+
+      - name: Set up SSH
+        id: ssh
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          if [ -n "$SSH_KNOWN_HOSTS" ]; then
+            printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else
+            echo "::warning::SSH_KNOWN_HOSTS is not set; trusting the server's key as scanned now"
+            ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" > ~/.ssh/known_hosts
+          fi
+          cat > ~/.ssh/config <<EOF
+          Host deploy
+            HostName $SSH_HOST
+            Port $SSH_PORT
+            User $SSH_USER
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            ServerAliveInterval 30
+          EOF
+
+      - name: Put the site in maintenance mode
+        # "|| true": the very first deploy has no artisan on the server yet
+        run: ssh deploy "cd '$DEPLOY_PATH' && $PHP_BIN artisan down --retry=30 || true"
+
+      - name: Upload the code
+        run: |
+          rsync -rlz --delete --omit-dir-times \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='node_modules/' \
+            --exclude='tests/' \
+            --exclude='/.env' \
+            --exclude='/.env.*' \
+            --exclude='/storage/' \
+            --exclude='/public/storage' \
+            --exclude='/public/hot' \
+            --exclude='/bootstrap/cache/*.php' \
+            ./ "deploy:$DEPLOY_PATH/"
+
+      - name: Copy the public folder to public_html
+        # Only when the site's web root is a separate folder (DEPLOY_PUBLIC_PATH).
+        # Its index.php and .htaccess are kept: the server's index.php points at DEPLOY_PATH.
+        if: env.DEPLOY_PUBLIC_PATH != ''
+        run: |
+          rsync -rlz --omit-dir-times \
+            --exclude='/index.php' \
+            --exclude='/.htaccess' \
+            --exclude='/storage' \
+            --exclude='/hot' \
+            public/ "deploy:$DEPLOY_PUBLIC_PATH/"
+          # old build files are replaced, not piled up
+          rsync -rlz --delete --omit-dir-times public/build/ "deploy:$DEPLOY_PUBLIC_PATH/build/"
+
+      - name: Migrate the database and refresh caches
+        run: |
+          ssh deploy "cd '$DEPLOY_PATH' && \
+            mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache && \
+            $PHP_BIN artisan migrate --force && \
+            $PHP_BIN artisan optimize:clear && \
+            $PHP_BIN artisan optimize"
+
+      - name: Bring the site back up
+        if: always() && steps.ssh.outcome == 'success'
+        run: ssh deploy "cd '$DEPLOY_PATH' && $PHP_BIN artisan up || true"
