@@ -76,16 +76,16 @@ If `php -v` shows an older PHP than 8.3, find the 8.3 one (`ls /opt/alt/php83/us
 GitHub → the repository → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**.
 (You need admin access to the repository for this.)
 
-| Secret | Value | Required |
-| --- | --- | --- |
-| `SSH_HOST` | e.g. `server123.web-hosting.com` | yes |
-| `SSH_USER` | your cPanel username | yes |
-| `SSH_PRIVATE_KEY` | the whole contents of the `rhlbd_deploy` file (the one **without** `.pub`) | yes |
-| `DEPLOY_PATH` | the Laravel folder, see step 3 | yes |
-| `DEPLOY_PUBLIC_PATH` | `public_html` path, only for layout A | no |
-| `SSH_PORT` | only if not `21098` | no |
-| `PHP_BIN` | only if `php -v` is older than 8.3 | no |
-| `SSH_KNOWN_HOSTS` | output of `ssh-keyscan -p 21098 SERVER.web-hosting.com` | recommended |
+| Secret               | Value                                                                      | Required    |
+| -------------------- | -------------------------------------------------------------------------- | ----------- |
+| `SSH_HOST`           | e.g. `server123.web-hosting.com`                                           | yes         |
+| `SSH_USER`           | your cPanel username                                                       | yes         |
+| `SSH_PRIVATE_KEY`    | the whole contents of the `rhlbd_deploy` file (the one **without** `.pub`) | yes         |
+| `DEPLOY_PATH`        | the Laravel folder, see step 3                                             | yes         |
+| `DEPLOY_PUBLIC_PATH` | `public_html` path, only for layout A                                      | no          |
+| `SSH_PORT`           | only if not `21098`                                                        | no          |
+| `PHP_BIN`            | only if `php -v` is older than 8.3                                         | no          |
+| `SSH_KNOWN_HOSTS`    | output of `ssh-keyscan -p 21098 SERVER.web-hosting.com`                    | recommended |
 
 `SSH_KNOWN_HOSTS` lets GitHub check it is really talking to your server. Without it, the deploy
 still works but shows a warning.
