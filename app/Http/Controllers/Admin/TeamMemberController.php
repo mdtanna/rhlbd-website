@@ -65,7 +65,7 @@ class TeamMemberController extends Controller
         $member = new TeamMember($this->attributes($request));
 
         if ($request->hasFile('photo')) {
-            $member->photo = $request->file('photo')->store('team', 'public');
+            $member->photo = $this->storePublicUpload($request->file('photo'), 'team');
         }
 
         $member->save();
@@ -101,7 +101,7 @@ class TeamMemberController extends Controller
         $member->fill($this->attributes($request));
 
         if ($request->hasFile('photo')) {
-            $member->photo = $request->file('photo')->store('team', 'public');
+            $member->photo = $this->storePublicUpload($request->file('photo'), 'team');
         } elseif ($request->boolean('remove_photo')) {
             $member->photo = null;
         }

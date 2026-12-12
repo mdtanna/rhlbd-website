@@ -54,7 +54,7 @@ class ProjectController extends Controller
     public function store(ProjectRequest $request): RedirectResponse
     {
         $project = new Project($this->attributes($request));
-        $project->image = $request->file('cover')->store('projects', 'public');
+        $project->image = $this->storePublicUpload($request->file('cover'), 'projects');
         $project->gallery = $this->storeFiles($request->file('new_gallery', []));
         $project->floor_plans = $this->floorPlans($request, []);
         $project->save();
@@ -113,7 +113,7 @@ class ProjectController extends Controller
         }
 
         if ($request->hasFile('cover')) {
-            $project->image = $request->file('cover')->store('projects', 'public');
+            $project->image = $this->storePublicUpload($request->file('cover'), 'projects');
         }
 
         // Gallery: the photos the admin kept (only ones this project already
@@ -181,7 +181,7 @@ class ProjectController extends Controller
         foreach ($request->input('floor_plans', []) as $index => $row) {
             $file = $request->file("floor_plans.{$index}.file");
             $image = $file instanceof UploadedFile
-                ? $file->store('projects', 'public')
+                ? $this->storePublicUpload($file, 'projects')
                 : ($row['image'] ?? null);
 
             // Skip rows without a drawing, or pointing at a file this project doesn't own
@@ -203,7 +203,7 @@ class ProjectController extends Controller
      */
     private function storeFiles(array $files): array
     {
-        return array_map(fn (UploadedFile $file) => $file->store('projects', 'public'), $files);
+        return array_map(fn (UploadedFile $file) => $this->storePublicUpload($file, 'projects'), $files);
     }
 
     /**

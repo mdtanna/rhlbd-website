@@ -75,6 +75,9 @@ class PropertyController extends Controller
             ->take(100)
             ->values();
 
+        // id => position in the visitor's list
+        $position = array_flip($ids->all());
+
         $properties = $ids->isEmpty()
             ? collect()
             : Property::published()
@@ -82,7 +85,7 @@ class PropertyController extends Controller
                 ->with(['coverImage', 'area', 'category'])
                 ->get()
                 // Keep the order the visitor saved them in (newest first)
-                ->sortBy(fn (Property $property) => $ids->search($property->id))
+                ->sortBy(fn (Property $property) => $position[$property->id] ?? PHP_INT_MAX)
                 ->values();
 
         return Inertia::render('public/saved', [

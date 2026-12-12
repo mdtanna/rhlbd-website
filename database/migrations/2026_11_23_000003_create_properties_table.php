@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             // Who added it: the admin, or the property owner who submitted it.
             // Owner listings are deleted together with the owner's account.
-            $table->foreignId('user_id')->nullable()->constrained()->cascadeOnDelete()->comment('Admin or owner who added it');
+            $table->foreignId('user_id')->nullable()->comment('Admin or owner who added it')->constrained()->cascadeOnDelete();
             $table->foreignId('category_id')->constrained()->restrictOnDelete();
             $table->foreignId('area_id')->constrained()->restrictOnDelete();
 
