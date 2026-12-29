@@ -25,7 +25,16 @@ import { show as contact } from '@/routes/contact';
  * "Board of Directors" pages. The message is the client's own text
  * (2026-12-09); each paragraph is a separate string so it can be translated.
  */
-const CHAIRMAN = {
+/** A person with a large profile: the Chairman and the top 3 positions. */
+type Leader = {
+    name: string;
+    role: string;
+    photo: string;
+    /** One string per paragraph, so each can be translated on its own */
+    message: string[];
+};
+
+const CHAIRMAN: Leader = {
     name: 'MD. Sharif Hossain',
     role: 'Chairman',
     photo: '/images/team/chairman.webp',
@@ -37,33 +46,33 @@ const CHAIRMAN = {
 };
 
 /**
- * The top 3 positions under the Chairman, shown as the first board cards.
- * They are fixed here; the Directors after them come from the database
- * (admin → Team), so the admin can add or remove them without code.
+ * The top 3 positions under the Chairman. Each gets the same large profile
+ * as the Chairman (photo, name, role, text). They are fixed here; the
+ * Directors after them come from the database (admin → Team), so the admin
+ * can add or remove those without code.
  */
-const TOP_POSITIONS: {
-    name: string;
-    role: string;
-    photo?: string;
-    bio: string;
-}[] = [
+const TOP_POSITIONS: Leader[] = [
     {
         name: 'Md. Ashaduzzaman',
         role: 'Vice Chairman',
         photo: '/images/team/vice-chairman.jpg',
-        bio: 'Supports the Chairman in guiding the company and its growth.',
+        message: [
+            'Supports the Chairman in guiding the company and its growth.',
+        ],
     },
     {
         name: 'MD Polash',
         role: 'Managing Director',
         photo: '/images/team/managing-director.webp',
-        bio: 'Leads the company day to day and oversees every project.',
+        message: ['Leads the company day to day and oversees every project.'],
     },
     {
         name: 'Md Mezbah Uddin Bhuiyan',
         role: 'Deputy Managing Director',
         photo: '/images/team/deputy-managing-director.jpg',
-        bio: 'Works with the Managing Director to run operations and projects.',
+        message: [
+            'Works with the Managing Director to run operations and projects.',
+        ],
     },
 ];
 
@@ -97,9 +106,6 @@ type Props = {
  */
 export default function Management({ directors, employees }: Props) {
     const { t } = useT();
-    // The Chairman's message starts folded (first paragraph, a few lines)
-    // so the page isn't a wall of text; "Show more" opens all of it.
-    const [messageOpen, setMessageOpen] = useState(false);
 
     return (
         <>
@@ -115,58 +121,17 @@ export default function Management({ directors, employees }: Props) {
                     align="center"
                 />
 
-                {/* ───────── Chairman profile ───────── */}
-                <div className="mb-16 grid items-center gap-10 lg:mb-20 lg:grid-cols-2 lg:gap-16">
-                    <img
-                        src={CHAIRMAN.photo}
-                        alt={t(CHAIRMAN.name)}
-                        className="aspect-[4/5] w-full max-w-md justify-self-center rounded-3xl object-cover object-top shadow-2xl lg:max-w-none"
-                    />
-                    <div>
-                        <h2 className="text-2xl font-bold tracking-wide uppercase sm:text-3xl">
-                            {t(CHAIRMAN.name)}
-                        </h2>
-                        <p className="mt-3 text-lg tracking-wide text-gold uppercase">
-                            {t(CHAIRMAN.role)}
-                        </p>
-                        <div
-                            id="chairman-message"
-                            className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg"
-                        >
-                            {(messageOpen
-                                ? CHAIRMAN.message
-                                : CHAIRMAN.message.slice(0, 1)
-                            ).map((paragraph) => (
-                                <p
-                                    key={paragraph}
-                                    className={
-                                        messageOpen ? undefined : 'line-clamp-4'
-                                    }
-                                >
-                                    {t(paragraph)}
-                                </p>
-                            ))}
-                        </div>
-                        <button
-                            type="button"
-                            onClick={() => setMessageOpen((open) => !open)}
-                            aria-expanded={messageOpen}
-                            aria-controls="chairman-message"
-                            className="mt-6 inline-flex items-center gap-2 border-b border-current pb-1 text-sm font-semibold tracking-wide uppercase transition hover:text-gold"
-                        >
-                            {messageOpen ? t('Show less') : t('Show more')}
-                            {messageOpen ? (
-                                <Minus className="size-4" />
-                            ) : (
-                                <Plus className="size-4" />
-                            )}
-                        </button>
-                    </div>
+                {/* ───────── Chairman + top 3: large profiles ───────── */}
+                <div className="mb-16 space-y-16 lg:mb-20 lg:space-y-20">
+                    {[CHAIRMAN, ...TOP_POSITIONS].map((leader) => (
+                        <LeaderProfile key={leader.name} leader={leader} />
+                    ))}
                 </div>
 
-                {/* flex-wrap + justify-center keeps a shorter last row centred */}
+                {/* Directors from admin → Team, as cards.
+                    flex-wrap + justify-center keeps a shorter last row centred */}
                 <div className="flex flex-wrap justify-center gap-6">
-                    {[...TOP_POSITIONS, ...directors].map((member) => (
+                    {directors.map((member) => (
                         <div
                             // Several people share the role "Director",
                             // so the name is the unique key.
@@ -239,6 +204,72 @@ export default function Management({ directors, employees }: Props) {
                 </div>
             </section>
         </>
+    );
+}
+
+/**
+ * Large profile: photo on one side; name, role and text on the other.
+ * Used for the Chairman and the Vice Chairman, MD and Deputy MD, so they
+ * all look the same.
+ */
+function LeaderProfile({ leader }: { leader: Leader }) {
+    const { t } = useT();
+    // A long message starts folded (first paragraph, a few lines) so the
+    // page isn't a wall of text; "Show more" opens all of it. A one-paragraph
+    // text has nothing to fold, so it gets no button.
+    const [messageOpen, setMessageOpen] = useState(false);
+    const canFold = leader.message.length > 1;
+    const open = messageOpen || !canFold;
+    // Ids can't have spaces: "MD Polash" → "md-polash-message"
+    const messageId = `${leader.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-message`;
+
+    return (
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <img
+                src={leader.photo}
+                alt={t(leader.name)}
+                className="aspect-[4/5] w-full max-w-md justify-self-center rounded-3xl object-cover object-top shadow-2xl lg:max-w-none"
+            />
+            <div>
+                <h2 className="text-2xl font-bold tracking-wide uppercase sm:text-3xl">
+                    {t(leader.name)}
+                </h2>
+                <p className="mt-3 text-lg tracking-wide text-gold uppercase">
+                    {t(leader.role)}
+                </p>
+                <div
+                    id={messageId}
+                    className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg"
+                >
+                    {(open ? leader.message : leader.message.slice(0, 1)).map(
+                        (paragraph) => (
+                            <p
+                                key={paragraph}
+                                className={open ? undefined : 'line-clamp-4'}
+                            >
+                                {t(paragraph)}
+                            </p>
+                        ),
+                    )}
+                </div>
+                {canFold && (
+                    <button
+                        type="button"
+                        onClick={() => setMessageOpen((isOpen) => !isOpen)}
+                        aria-expanded={messageOpen}
+                        aria-controls={messageId}
+                        className="mt-6 inline-flex items-center gap-2 border-b border-current pb-1 text-sm font-semibold tracking-wide uppercase transition hover:text-gold"
+                    >
+                        {messageOpen ? t('Show less') : t('Show more')}
+                        {messageOpen ? (
+                            <Minus className="size-4" />
+                        ) : (
+                            <Plus className="size-4" />
+                        )}
+                    </button>
+                )}
+            </div>
+        </div>
     );
 }
 
